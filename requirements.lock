@@ -77,7 +77,9 @@ requests==2.34.2
 rpds-py==2026.9.1
 scikit-learn==1.9.1
 scipy==1.18.1
+shap==0.54.1
 six==1.17.0
+slicer==0.0.8
 snowflake-id==1.0.2
 SPARQLWrapper==2.0.0
 stats_arrays==5.0.1

@@ -1,0 +1,37 @@
+target,model,n_train,method,surrogate_R2,spearman,top3_match,max_abs_share_error,steel_rank_method,steel_rank_exact,steel_share_method,steel_share_exact
+pv,gradient boosting,300,mean|SHAP|,0.7548,0.8209,1.0000,0.1585,2,3,0.1975,0.1831
+pv,gradient boosting,300,SHAP variance,0.7548,0.7759,1.0000,0.0739,2,3,0.2477,0.1831
+pv,gradient boosting,300,permutation,0.7548,0.9217,1.0000,0.0868,2,3,0.2393,0.1831
+pv,random forest,300,mean|SHAP|,0.6630,0.7076,1.0000,0.1144,2,3,0.2666,0.1831
+pv,random forest,300,SHAP variance,0.6630,0.6927,1.0000,0.1274,2,3,0.3106,0.1831
+pv,random forest,300,permutation,0.6630,0.7511,1.0000,0.0924,2,3,0.2735,0.1831
+pv,gradient boosting,1000,mean|SHAP|,0.8084,0.9516,1.0000,0.1572,2,3,0.1640,0.1831
+pv,gradient boosting,1000,SHAP variance,0.8084,0.9027,1.0000,0.1210,2,3,0.2096,0.1831
+pv,gradient boosting,1000,permutation,0.8084,0.9444,1.0000,0.1008,2,3,0.2162,0.1831
+pv,random forest,1000,mean|SHAP|,0.7112,0.8843,1.0000,0.1134,2,3,0.2279,0.1831
+pv,random forest,1000,SHAP variance,0.7112,0.9040,1.0000,0.1860,2,3,0.2237,0.1831
+pv,random forest,1000,permutation,0.7112,0.8497,1.0000,0.1292,2,3,0.2378,0.1831
+wind,gradient boosting,300,mean|SHAP|,0.9373,0.9515,0.6667,0.1031,1,2,0.3496,0.4065
+wind,gradient boosting,300,SHAP variance,0.9373,0.9636,1.0000,0.0675,1,2,0.4740,0.4065
+wind,gradient boosting,300,permutation,0.9373,1.0000,1.0000,0.0358,2,2,0.4423,0.4065
+wind,random forest,300,mean|SHAP|,0.8359,0.8424,0.6667,0.0493,1,2,0.4520,0.4065
+wind,random forest,300,SHAP variance,0.8359,0.8424,0.6667,0.1036,1,2,0.5101,0.4065
+wind,random forest,300,permutation,0.8359,0.9273,0.6667,0.0698,2,2,0.4763,0.4065
+wind,gradient boosting,1000,mean|SHAP|,0.9799,0.9879,1.0000,0.1054,2,2,0.3040,0.4065
+wind,gradient boosting,1000,SHAP variance,0.9799,1.0000,1.0000,0.0358,2,2,0.4247,0.4065
+wind,gradient boosting,1000,permutation,0.9799,1.0000,1.0000,0.0186,2,2,0.4251,0.4065
+wind,random forest,1000,mean|SHAP|,0.8894,0.9152,0.6667,0.0470,2,2,0.3725,0.4065
+wind,random forest,1000,SHAP variance,0.8894,0.9152,0.6667,0.0901,2,2,0.4503,0.4065
+wind,random forest,1000,permutation,0.8894,0.9152,0.6667,0.0601,2,2,0.4567,0.4065
+pv_minus_wind,gradient boosting,300,mean|SHAP|,0.6885,0.7785,1.0000,0.1382,13,6,0.0129,0.0254
+pv_minus_wind,gradient boosting,300,SHAP variance,0.6885,0.7118,1.0000,0.1008,15,6,0.0017,0.0254
+pv_minus_wind,gradient boosting,300,permutation,0.6885,0.8821,1.0000,0.1016,10,6,0.0032,0.0254
+pv_minus_wind,random forest,300,mean|SHAP|,0.5956,0.7162,1.0000,0.0916,10,6,0.0122,0.0254
+pv_minus_wind,random forest,300,SHAP variance,0.5956,0.7170,1.0000,0.2476,9,6,0.0009,0.0254
+pv_minus_wind,random forest,300,permutation,0.5956,0.8361,1.0000,0.1962,7,6,0.0041,0.0254
+pv_minus_wind,gradient boosting,1000,mean|SHAP|,0.7853,0.9045,1.0000,0.1529,14,6,0.0155,0.0254
+pv_minus_wind,gradient boosting,1000,SHAP variance,0.7853,0.8590,1.0000,0.1211,14,6,0.0027,0.0254
+pv_minus_wind,gradient boosting,1000,permutation,0.7853,0.9563,1.0000,0.0948,10,6,0.0091,0.0254
+pv_minus_wind,random forest,1000,mean|SHAP|,0.6847,0.8420,1.0000,0.1067,9,6,0.0116,0.0254
+pv_minus_wind,random forest,1000,SHAP variance,0.6847,0.7893,1.0000,0.2465,9,6,0.0009,0.0254
+pv_minus_wind,random forest,1000,permutation,0.6847,0.8730,1.0000,0.1796,7,6,0.0075,0.0254

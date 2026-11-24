@@ -65,6 +65,19 @@ def main():
         "ipcc": bench[["ipcc_min", "ipcc_median", "ipcc_max"]].to_dict(orient="index"),
         "sogPerIngot": model.SOG_PER_INGOT,
     }
+    xai_path = RES / "xai_shares.csv"
+    if xai_path.exists():
+        x = pd.read_csv(xai_path)
+        x = x[(x.model == "gradient boosting") & (x.n_train == 1000)]
+        data["xai"] = {}
+        for t, d in x.groupby("target"):
+            w = d.pivot(index="parameter", columns="method", values="share")
+            w["exact"] = d.drop_duplicates("parameter").set_index("parameter").exact_ST_share
+            w = w.sort_values("exact", ascending=False).head(8)
+            data["xai"][t] = {"parameter": w.index.tolist(), **{c: w[c].round(4).tolist() for c in w.columns}}
+        s = pd.read_csv(RES / "xai_summary.csv")
+        s = s[(s.model == "gradient boosting") & (s.n_train == 1000)]
+        data["xaiSummary"] = s[["target", "method", "spearman", "max_abs_share_error"]].round(3).to_dict(orient="records")
     out = ROOT / "figures" / "explorer_data.js"
     out.write_text("window.LCA_DATA = " + json.dumps(data, allow_nan=False) + ";\n", encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size/1e3:.0f} kB)")

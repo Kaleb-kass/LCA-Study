@@ -244,11 +244,55 @@ def fig_surrogates():
     headline(fig, "ML surrogates interpolate well but some break outside their training data",
              "Utility PV: four surrogates trained on 100–1000 model runs, tested against the exact model "
              "(mean of 3 repetitions)")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "fig4_surrogates")
 
 
+# ---------------------------------------------------------------- Figure 5: explainable ML vs exact Sobol
+NICE_P = {"ef_steel": "Steel factor (shared)", "steel_mount": "PV mounting steel", "irradiation": "PV irradiation",
+          "lifetime_wind": "Wind lifetime", "lifetime_pv": "PV lifetime", "cf_wind": "Wind capacity factor",
+          "performance_ratio": "PV performance ratio", "wind_model": "Wind turbine model",
+          "uplift_wind": "Wind non-material", "ef_polymer": "Polymer factor", "cell_per_panel": "Cell area/panel",
+          "ef_aluminium": "Aluminium factor", "si_per_wafer": "Silicon per wafer", "grid_cn": "Chinese grid",
+          "ef_concrete": "Concrete factor", "ef_glass_fibre": "Glass-fibre factor"}
+METHOD_COL = {"mean|SHAP|": PALETTE[3], "SHAP variance": PALETTE[4], "permutation": PALETTE[5]}
+
+
+def fig_xai(model="gradient boosting", n=1000, top=7):
+    sh = pd.read_csv(RES / "xai_shares.csv")
+    sh = sh[(sh.model == model) & (sh.n_train == n)]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.4), sharex=True)
+    for ax, t in zip(axes, ["wind", "pv", "pv_minus_wind"]):
+        d = sh[sh.target == t]
+        ex = d.drop_duplicates("parameter").set_index("parameter").exact_ST_share
+        keep = list(ex.sort_values(ascending=False).index[:top])
+        if "ef_steel" in ex.index and "ef_steel" not in keep:
+            keep.append("ef_steel")
+        keep = keep[::-1]
+        y = np.arange(len(keep))
+        ax.barh(y, ex.loc[keep], color=GRID, height=0.7, label="exact Sobol (ST share)")
+        for k, (meth, col) in enumerate(METHOD_COL.items()):
+            v = d[d.method == meth].set_index("parameter").share.loc[keep]
+            ax.plot(v, y + (k - 1) * 0.2, "o", color=col, markersize=6.5, markeredgecolor=SURFACE,
+                    markeredgewidth=1, label=meth)
+        ax.set_yticks(y, [NICE_P.get(p, p) for p in keep], fontsize=9, color=INK)
+        ax.tick_params(axis="y", length=0)
+        ax.grid(axis="y", visible=False)
+        ax.set_title(LABEL[t], fontsize=10.5)
+        ax.set_xlabel("share of importance")
+        if "ef_steel" in keep:
+            ax.get_yticklabels()[keep.index("ef_steel")].set_fontweight("bold")
+    axes[0].legend(loc="lower right", fontsize=8)
+    headline(fig, "ML explanations find the right drivers, but not their true weight",
+             f"Importance shares from SHAP and permutation importance ({model}, {n} training runs) vs the exact "
+             "variance-based answer (Sobol total-order, normalised)")
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    save(fig, "fig5_xai")
+
+
 if __name__ == "__main__":
+    if (RES / "xai_shares.csv").exists():
+        fig_xai()
     fig_summary_card()
     fig_distributions()
     fig_contributions()

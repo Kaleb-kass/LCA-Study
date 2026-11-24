@@ -167,6 +167,21 @@ footer a { color: inherit; }
       <div class="callout" id="callout"></div>
     </div>
   </section>
+  <section>
+    <h2>Can machine learning explain it?</h2>
+    <p class="sub">A gradient-boosting surrogate trained on 1,000 model runs, explained with SHAP and permutation
+      importance. Grey bars are the exact answer (Sobol). The ML explanations find the right drivers, but their
+      weights can be off by 10–15 percentage points.</p>
+    <div class="card">
+      <div class="row"><label for="xaiSel" class="note">Result:</label>
+        <select id="xaiSel">
+          <option value="pv">Utility-scale PV</option><option value="wind">Onshore wind</option>
+          <option value="pv_minus_wind" selected>PV minus wind (the comparison)</option>
+        </select></div>
+      <div id="xai" class="plot" role="img" aria-label="ML importance shares vs exact Sobol shares"></div>
+      <div class="note" id="xaiNote"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="wrap">
@@ -459,9 +474,31 @@ footer a { color: inherit; }
   }
   document.getElementById("sobolSel").addEventListener("change", drawSobol);
 
+  // ---------- explainable ML ----------
+  const MCOL = { "mean|SHAP|": "#eda100", "SHAP variance": "#e87ba4", "permutation": "#008300" };
+  function drawXai() {
+    if (!D.xai) return;
+    const t = document.getElementById("xaiSel").value, x = D.xai[t];
+    const idx = [...x.parameter.keys()].reverse();
+    const ylab = idx.map(i => PNICE[x.parameter[i]] || x.parameter[i]);
+    const tr = [{ type: "bar", orientation: "h", y: ylab, x: idx.map(i => x.exact[i]), name: "exact (Sobol)",
+      marker: { color: css("--line") }, hovertemplate: "%{y}<br>exact share <b>%{x:.2f}</b><extra></extra>" }];
+    Object.entries(MCOL).forEach(([m, col]) => tr.push({ type: "scatter", mode: "markers", name: m, y: ylab,
+      x: idx.map(i => x[m][i]), marker: { size: 12, color: col, line: { color: css("--card"), width: 1.5 } },
+      hovertemplate: "%{y}<br>" + m + " share <b>%{x:.2f}</b><extra></extra>" }));
+    const lay = Object.assign(base(), { margin: { l: 220, r: 30, t: 30, b: 50 }, legend: { orientation: "h", y: 1.1 } });
+    lay.xaxis = Object.assign(lay.xaxis, { title: { text: "share of importance" }, rangemode: "tozero" });
+    lay.yaxis = Object.assign(lay.yaxis, { showgrid: false, tickfont: { size: 12, color: css("--ink") } });
+    Plotly.react("xai", tr, lay, cfg);
+    const rows = D.xaiSummary.filter(r => r.target === t);
+    document.getElementById("xaiNote").textContent = "Rank agreement with exact Sobol (Spearman): " +
+      rows.map(r => `${r.method} ${r.spearman.toFixed(2)} (max share error ${r.max_abs_share_error.toFixed(2)})`).join(" · ");
+  }
+  document.getElementById("xaiSel").addEventListener("change", drawXai);
+
   // ---------- wiring ----------
   let selected;
-  function drawAll() { drawMap(selected); drawRegions(); update(); drawDist(); drawSobol(); }
+  function drawAll() { drawMap(selected); drawRegions(); update(); drawDist(); drawSobol(); drawXai(); }
   siteInfo();
   drawAll();
   document.getElementById("map").on("plotly_click", ev => {

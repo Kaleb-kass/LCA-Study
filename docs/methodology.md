@@ -51,12 +51,19 @@ for all systems: this is what makes the comparison *joint and correlated*.
    match the exact ones. Report where each surrogate fails. The model is cheap, so the "truth" is always
    available: this is the point of the test.
 
+5. **Explainable-ML check** (`src/xai.py`): gradient-boosting and random-forest surrogates (300 and
+   1,000 training runs) explained with mean |SHAP|, SHAP variance share and permutation importance;
+   each graded against the exact Sobol total-order shares (rank correlation, top-3 match, max share
+   error, and the rank of the shared steel factor in the PV − wind comparison).
+
 ## 4. Originality (to be confirmed by a short literature check before claiming it)
 1. A *joint, correlated* uncertainty comparison of the three technologies for Italy (shared background
    samples, probability of rank reversal), instead of separate per-technology studies.
 2. A *stress-test of ML surrogates* against an exactly computable LCA model, including extrapolation and
    sensitivity-index fidelity, which surrogate studies rarely report.
-3. Fully open and reproducible (every number traceable to a script and an open source).
+3. Grading ML explanations (SHAP, permutation importance) against exact variance-based sensitivity
+   in an LCA model, including whether they detect uncertainty cancellation in a comparison.
+4. Fully open and reproducible (every number traceable to a script and an open source).
 
 **Utility PV, as built:** the silicon chain follows the IEA PVPS 2020 Chinese unit processes
 (MG-Si → solar-grade Si → CZ ingot → wafer → cell → panel), with electricity at the Chinese grid
