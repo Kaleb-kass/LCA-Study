@@ -1,0 +1,20 @@
+# Environment and Brightway data (large, machine-specific, may contain licensed data)
+env/
+brightway-data/
+data/raw/
+
+# Machine-specific snapshots of the global Python (kept locally only)
+docs/global-*.txt
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
