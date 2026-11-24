@@ -99,6 +99,12 @@ worldsteel, International Aluminium Institute, International Copper Association,
 and AR6 values. One candidate source, the IEA PVPS 2026 inventories, was **not used** because its licence
 (CC BY-NC-SA 4.0) prohibits text and data mining. No licensed database (ecoinvent) was used.
 
+**Attributions and disclaimer.** This work contains data from Eurostat, Ember and the IEA (all CC BY 4.0) and from
+PVGIS of the European Commission's Joint Research Centre. Capacity factors, efficiencies, yields and all other
+quantities derived from these sources were calculated or modified by the author; the original providers are not
+responsible for the derived values or for their use. Values from the other reports are cited where used; the
+International Aluminium Institute owns its datasets and may revise them.
+
 ## Limitations (see the manuscript for the full list)
 
 PV inventories describe 2018-2020 technology and the only open ground-mount inventory is a heavy, dated
