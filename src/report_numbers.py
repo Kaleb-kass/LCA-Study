@@ -169,6 +169,39 @@ def main():
     lines_rb.append(chr(92) + "bottomrule")
     (OUT / "robustness_table.tex").write_text("\n".join(lines_rb) + "\n", encoding="utf-8")
 
+    # ---- correlated inputs vs exact Shapley effects
+    shp = RES / "shapley_summary.csv"
+    if shp.exists():
+        sm = pd.read_csv(shp)
+        ex = pd.read_csv(RES / "shapley_exact.csv")
+        mlr = pd.read_csv(RES / "shapley_ml.csv")
+        tag = {"SHAP covariance (path-dependent)": "CovPath", "SHAP covariance (interventional)": "CovInt",
+               "SHAP mean|phi| (path-dependent)": "AbsPath", "SHAP mean|phi| (interventional)": "AbsInt",
+               "permutation importance": "Perm", "Sobol ignoring dependence": "Sobol", "linear rule (analytic)": "Lin"}
+        for meth, k in tag.items():
+            for rho, rk in ((0.0, "Zero"), (0.9, "Nine")):
+                row = sm[(sm.method == meth) & (np.isclose(sm.rho, rho))].iloc[0]
+                m[f"sh{k}Tv{rk}"] = f2(row.tv_distance)
+                m[f"sh{k}Rho{rk}"] = f2(row.spearman)
+                m[f"sh{k}Max{rk}"] = f2(row.max_abs_error)
+                m[f"sh{k}Top{rk}"] = f2(row.top3_match)
+        e0 = ex[np.isclose(ex.rho, 0)].set_index("parameter").shapley_exact
+        e9 = ex[np.isclose(ex.rho, 0.9)].set_index("parameter").shapley_exact
+        for p_, k in (("performance_ratio", "Pr"), ("irradiation", "Irr"), ("steel_mount", "Mount"),
+                      ("lifetime_wind", "LifeW"), ("lifetime_pv", "LifePv")):
+            m[f"shEx{k}Zero"], m[f"shEx{k}Nine"] = f2(e0[p_]), f2(e9[p_])
+        pr = mlr[(np.isclose(mlr.rho, 0.9)) & (mlr.parameter == "performance_ratio")].groupby("method").share.mean()
+        for meth, k in tag.items():
+            if meth in pr.index:
+                m[f"shPr{k}Nine"] = f2(pr[meth])
+        m["shRsqMin"], m["shRsqMax"] = f2(mlr.surrogate_R2.min()), f2(mlr.surrogate_R2.max())
+        sv = pd.read_csv(RES / "shapley_validation.csv").iloc[0]
+        m["shToyErr"] = f2(sv.toy_linear_gaussian_max_abs_error)
+        m["shNoise"] = f2(sv.rho09_seed_noise_max_abs)
+        m["shBracket"] = f2(sv.rho0_bracket_violation)
+        vr = pd.read_csv(RES / "shapley_variance.csv")
+        m["shSdZero"], m["shSdNine"] = f1(vr.iloc[0].sd_diff_mc), f1(vr.iloc[-1].sd_diff_mc)
+
     all_keys = ["surLinIn", "surLinOut", "surRfIn", "surRfOut", "surGbIn", "surGbOut", "surGpIn", "surGpOut",
                 "surLinStErr", "surRfStErr", "surGbStErr", "surGpStErr", "surPceIn", "surPceOut", "surPceStErr", "surPceRsqIn", "surPceRsqOut",
                 "surLinRsqIn", "surLinRsqOut", "surRfRsqIn", "surRfRsqOut", "surGbRsqIn", "surGbRsqOut", "surGpRsqIn", "surGpRsqOut", "surBestRsqIn"]

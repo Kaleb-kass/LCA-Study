@@ -1,0 +1,577 @@
+rho,rep,method,parameter,share,surrogate_R2
+0.00000,0,SHAP mean|phi| (interventional),steel_mount,0.30664,0.86843
+0.00000,0,SHAP mean|phi| (interventional),irradiation,0.17623,0.86843
+0.00000,0,SHAP mean|phi| (interventional),lifetime_wind,0.21510,0.86843
+0.00000,0,SHAP mean|phi| (interventional),lifetime_pv,0.09516,0.86843
+0.00000,0,SHAP mean|phi| (interventional),performance_ratio,0.08909,0.86843
+0.00000,0,SHAP mean|phi| (interventional),cf_wind,0.05907,0.86843
+0.00000,0,SHAP mean|phi| (interventional),ef_steel,0.03356,0.86843
+0.00000,0,SHAP mean|phi| (interventional),ef_aluminium,0.02515,0.86843
+0.00000,0,SHAP covariance (interventional),steel_mount,0.48409,0.86843
+0.00000,0,SHAP covariance (interventional),irradiation,0.19735,0.86843
+0.00000,0,SHAP covariance (interventional),lifetime_wind,0.21321,0.86843
+0.00000,0,SHAP covariance (interventional),lifetime_pv,0.04306,0.86843
+0.00000,0,SHAP covariance (interventional),performance_ratio,0.03236,0.86843
+0.00000,0,SHAP covariance (interventional),cf_wind,0.01381,0.86843
+0.00000,0,SHAP covariance (interventional),ef_steel,0.01296,0.86843
+0.00000,0,SHAP covariance (interventional),ef_aluminium,0.00314,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),steel_mount,0.30294,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),irradiation,0.17616,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),lifetime_wind,0.21478,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),lifetime_pv,0.09864,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),performance_ratio,0.09105,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),cf_wind,0.05805,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),ef_steel,0.03335,0.86843
+0.00000,0,SHAP mean|phi| (path-dependent),ef_aluminium,0.02502,0.86843
+0.00000,0,SHAP covariance (path-dependent),steel_mount,0.48337,0.86843
+0.00000,0,SHAP covariance (path-dependent),irradiation,0.20049,0.86843
+0.00000,0,SHAP covariance (path-dependent),lifetime_wind,0.21434,0.86843
+0.00000,0,SHAP covariance (path-dependent),lifetime_pv,0.04133,0.86843
+0.00000,0,SHAP covariance (path-dependent),performance_ratio,0.03363,0.86843
+0.00000,0,SHAP covariance (path-dependent),cf_wind,0.01402,0.86843
+0.00000,0,SHAP covariance (path-dependent),ef_steel,0.00978,0.86843
+0.00000,0,SHAP covariance (path-dependent),ef_aluminium,0.00305,0.86843
+0.00000,0,permutation importance,steel_mount,0.47041,0.86843
+0.00000,0,permutation importance,irradiation,0.21480,0.86843
+0.00000,0,permutation importance,lifetime_wind,0.19961,0.86843
+0.00000,0,permutation importance,lifetime_pv,0.04477,0.86843
+0.00000,0,permutation importance,performance_ratio,0.03042,0.86843
+0.00000,0,permutation importance,cf_wind,0.01871,0.86843
+0.00000,0,permutation importance,ef_steel,0.01884,0.86843
+0.00000,0,permutation importance,ef_aluminium,0.00244,0.86843
+0.00000,0,Sobol ignoring dependence,steel_mount,0.41738,0.86843
+0.00000,0,Sobol ignoring dependence,irradiation,0.30995,0.86843
+0.00000,0,Sobol ignoring dependence,lifetime_wind,0.14837,0.86843
+0.00000,0,Sobol ignoring dependence,lifetime_pv,0.04014,0.86843
+0.00000,0,Sobol ignoring dependence,performance_ratio,0.03123,0.86843
+0.00000,0,Sobol ignoring dependence,cf_wind,0.02262,0.86843
+0.00000,0,Sobol ignoring dependence,ef_steel,0.02720,0.86843
+0.00000,0,Sobol ignoring dependence,ef_aluminium,0.00312,0.86843
+0.00000,1,SHAP mean|phi| (interventional),steel_mount,0.31178,0.86296
+0.00000,1,SHAP mean|phi| (interventional),irradiation,0.18197,0.86296
+0.00000,1,SHAP mean|phi| (interventional),lifetime_wind,0.19843,0.86296
+0.00000,1,SHAP mean|phi| (interventional),lifetime_pv,0.10242,0.86296
+0.00000,1,SHAP mean|phi| (interventional),performance_ratio,0.08526,0.86296
+0.00000,1,SHAP mean|phi| (interventional),cf_wind,0.05904,0.86296
+0.00000,1,SHAP mean|phi| (interventional),ef_steel,0.03272,0.86296
+0.00000,1,SHAP mean|phi| (interventional),ef_aluminium,0.02838,0.86296
+0.00000,1,SHAP covariance (interventional),steel_mount,0.48418,0.86296
+0.00000,1,SHAP covariance (interventional),irradiation,0.20370,0.86296
+0.00000,1,SHAP covariance (interventional),lifetime_wind,0.18788,0.86296
+0.00000,1,SHAP covariance (interventional),lifetime_pv,0.04956,0.86296
+0.00000,1,SHAP covariance (interventional),performance_ratio,0.03687,0.86296
+0.00000,1,SHAP covariance (interventional),cf_wind,0.01879,0.86296
+0.00000,1,SHAP covariance (interventional),ef_steel,0.01482,0.86296
+0.00000,1,SHAP covariance (interventional),ef_aluminium,0.00421,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),steel_mount,0.30899,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),irradiation,0.18305,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),lifetime_wind,0.19752,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),lifetime_pv,0.10464,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),performance_ratio,0.08548,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),cf_wind,0.06062,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),ef_steel,0.03110,0.86296
+0.00000,1,SHAP mean|phi| (path-dependent),ef_aluminium,0.02860,0.86296
+0.00000,1,SHAP covariance (path-dependent),steel_mount,0.49228,0.86296
+0.00000,1,SHAP covariance (path-dependent),irradiation,0.20340,0.86296
+0.00000,1,SHAP covariance (path-dependent),lifetime_wind,0.18844,0.86296
+0.00000,1,SHAP covariance (path-dependent),lifetime_pv,0.04879,0.86296
+0.00000,1,SHAP covariance (path-dependent),performance_ratio,0.03541,0.86296
+0.00000,1,SHAP covariance (path-dependent),cf_wind,0.01841,0.86296
+0.00000,1,SHAP covariance (path-dependent),ef_steel,0.00887,0.86296
+0.00000,1,SHAP covariance (path-dependent),ef_aluminium,0.00441,0.86296
+0.00000,1,permutation importance,steel_mount,0.49269,0.86296
+0.00000,1,permutation importance,irradiation,0.20637,0.86296
+0.00000,1,permutation importance,lifetime_wind,0.17759,0.86296
+0.00000,1,permutation importance,lifetime_pv,0.04511,0.86296
+0.00000,1,permutation importance,performance_ratio,0.03395,0.86296
+0.00000,1,permutation importance,cf_wind,0.02091,0.86296
+0.00000,1,permutation importance,ef_steel,0.02078,0.86296
+0.00000,1,permutation importance,ef_aluminium,0.00260,0.86296
+0.00000,1,Sobol ignoring dependence,steel_mount,0.41738,0.86296
+0.00000,1,Sobol ignoring dependence,irradiation,0.30995,0.86296
+0.00000,1,Sobol ignoring dependence,lifetime_wind,0.14837,0.86296
+0.00000,1,Sobol ignoring dependence,lifetime_pv,0.04014,0.86296
+0.00000,1,Sobol ignoring dependence,performance_ratio,0.03123,0.86296
+0.00000,1,Sobol ignoring dependence,cf_wind,0.02262,0.86296
+0.00000,1,Sobol ignoring dependence,ef_steel,0.02720,0.86296
+0.00000,1,Sobol ignoring dependence,ef_aluminium,0.00312,0.86296
+0.00000,2,SHAP mean|phi| (interventional),steel_mount,0.30475,0.86125
+0.00000,2,SHAP mean|phi| (interventional),irradiation,0.18922,0.86125
+0.00000,2,SHAP mean|phi| (interventional),lifetime_wind,0.19587,0.86125
+0.00000,2,SHAP mean|phi| (interventional),lifetime_pv,0.10172,0.86125
+0.00000,2,SHAP mean|phi| (interventional),performance_ratio,0.09076,0.86125
+0.00000,2,SHAP mean|phi| (interventional),cf_wind,0.05078,0.86125
+0.00000,2,SHAP mean|phi| (interventional),ef_steel,0.03836,0.86125
+0.00000,2,SHAP mean|phi| (interventional),ef_aluminium,0.02853,0.86125
+0.00000,2,SHAP covariance (interventional),steel_mount,0.46641,0.86125
+0.00000,2,SHAP covariance (interventional),irradiation,0.23439,0.86125
+0.00000,2,SHAP covariance (interventional),lifetime_wind,0.18725,0.86125
+0.00000,2,SHAP covariance (interventional),lifetime_pv,0.05200,0.86125
+0.00000,2,SHAP covariance (interventional),performance_ratio,0.03472,0.86125
+0.00000,2,SHAP covariance (interventional),cf_wind,0.01214,0.86125
+0.00000,2,SHAP covariance (interventional),ef_steel,0.01177,0.86125
+0.00000,2,SHAP covariance (interventional),ef_aluminium,0.00132,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),steel_mount,0.30632,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),irradiation,0.18923,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),lifetime_wind,0.19773,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),lifetime_pv,0.09869,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),performance_ratio,0.09067,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),cf_wind,0.05136,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),ef_steel,0.03791,0.86125
+0.00000,2,SHAP mean|phi| (path-dependent),ef_aluminium,0.02808,0.86125
+0.00000,2,SHAP covariance (path-dependent),steel_mount,0.46959,0.86125
+0.00000,2,SHAP covariance (path-dependent),irradiation,0.23525,0.86125
+0.00000,2,SHAP covariance (path-dependent),lifetime_wind,0.18630,0.86125
+0.00000,2,SHAP covariance (path-dependent),lifetime_pv,0.05222,0.86125
+0.00000,2,SHAP covariance (path-dependent),performance_ratio,0.03468,0.86125
+0.00000,2,SHAP covariance (path-dependent),cf_wind,0.01210,0.86125
+0.00000,2,SHAP covariance (path-dependent),ef_steel,0.00845,0.86125
+0.00000,2,SHAP covariance (path-dependent),ef_aluminium,0.00140,0.86125
+0.00000,2,permutation importance,steel_mount,0.46629,0.86125
+0.00000,2,permutation importance,irradiation,0.22520,0.86125
+0.00000,2,permutation importance,lifetime_wind,0.18772,0.86125
+0.00000,2,permutation importance,lifetime_pv,0.04645,0.86125
+0.00000,2,permutation importance,performance_ratio,0.03566,0.86125
+0.00000,2,permutation importance,cf_wind,0.01477,0.86125
+0.00000,2,permutation importance,ef_steel,0.02065,0.86125
+0.00000,2,permutation importance,ef_aluminium,0.00325,0.86125
+0.00000,2,Sobol ignoring dependence,steel_mount,0.41738,0.86125
+0.00000,2,Sobol ignoring dependence,irradiation,0.30995,0.86125
+0.00000,2,Sobol ignoring dependence,lifetime_wind,0.14837,0.86125
+0.00000,2,Sobol ignoring dependence,lifetime_pv,0.04014,0.86125
+0.00000,2,Sobol ignoring dependence,performance_ratio,0.03123,0.86125
+0.00000,2,Sobol ignoring dependence,cf_wind,0.02262,0.86125
+0.00000,2,Sobol ignoring dependence,ef_steel,0.02720,0.86125
+0.00000,2,Sobol ignoring dependence,ef_aluminium,0.00312,0.86125
+0.30000,0,SHAP mean|phi| (interventional),steel_mount,0.30887,0.86410
+0.30000,0,SHAP mean|phi| (interventional),irradiation,0.18296,0.86410
+0.30000,0,SHAP mean|phi| (interventional),lifetime_wind,0.19349,0.86410
+0.30000,0,SHAP mean|phi| (interventional),lifetime_pv,0.09238,0.86410
+0.30000,0,SHAP mean|phi| (interventional),performance_ratio,0.09266,0.86410
+0.30000,0,SHAP mean|phi| (interventional),cf_wind,0.06528,0.86410
+0.30000,0,SHAP mean|phi| (interventional),ef_steel,0.03674,0.86410
+0.30000,0,SHAP mean|phi| (interventional),ef_aluminium,0.02762,0.86410
+0.30000,0,SHAP covariance (interventional),steel_mount,0.50764,0.86410
+0.30000,0,SHAP covariance (interventional),irradiation,0.22348,0.86410
+0.30000,0,SHAP covariance (interventional),lifetime_wind,0.15587,0.86410
+0.30000,0,SHAP covariance (interventional),lifetime_pv,0.02162,0.86410
+0.30000,0,SHAP covariance (interventional),performance_ratio,0.06192,0.86410
+0.30000,0,SHAP covariance (interventional),cf_wind,0.01949,0.86410
+0.30000,0,SHAP covariance (interventional),ef_steel,0.00616,0.86410
+0.30000,0,SHAP covariance (interventional),ef_aluminium,0.00381,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),steel_mount,0.30856,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),irradiation,0.18393,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),lifetime_wind,0.19330,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),lifetime_pv,0.08897,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),performance_ratio,0.09583,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),cf_wind,0.06385,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),ef_steel,0.03670,0.86410
+0.30000,0,SHAP mean|phi| (path-dependent),ef_aluminium,0.02885,0.86410
+0.30000,0,SHAP covariance (path-dependent),steel_mount,0.49968,0.86410
+0.30000,0,SHAP covariance (path-dependent),irradiation,0.22465,0.86410
+0.30000,0,SHAP covariance (path-dependent),lifetime_wind,0.15264,0.86410
+0.30000,0,SHAP covariance (path-dependent),lifetime_pv,0.02514,0.86410
+0.30000,0,SHAP covariance (path-dependent),performance_ratio,0.06085,0.86410
+0.30000,0,SHAP covariance (path-dependent),cf_wind,0.02089,0.86410
+0.30000,0,SHAP covariance (path-dependent),ef_steel,0.01296,0.86410
+0.30000,0,SHAP covariance (path-dependent),ef_aluminium,0.00319,0.86410
+0.30000,0,permutation importance,steel_mount,0.48793,0.86410
+0.30000,0,permutation importance,irradiation,0.21318,0.86410
+0.30000,0,permutation importance,lifetime_wind,0.17127,0.86410
+0.30000,0,permutation importance,lifetime_pv,0.04037,0.86410
+0.30000,0,permutation importance,performance_ratio,0.03958,0.86410
+0.30000,0,permutation importance,cf_wind,0.02095,0.86410
+0.30000,0,permutation importance,ef_steel,0.02260,0.86410
+0.30000,0,permutation importance,ef_aluminium,0.00412,0.86410
+0.30000,0,Sobol ignoring dependence,steel_mount,0.41738,0.86410
+0.30000,0,Sobol ignoring dependence,irradiation,0.30995,0.86410
+0.30000,0,Sobol ignoring dependence,lifetime_wind,0.14837,0.86410
+0.30000,0,Sobol ignoring dependence,lifetime_pv,0.04014,0.86410
+0.30000,0,Sobol ignoring dependence,performance_ratio,0.03123,0.86410
+0.30000,0,Sobol ignoring dependence,cf_wind,0.02262,0.86410
+0.30000,0,Sobol ignoring dependence,ef_steel,0.02720,0.86410
+0.30000,0,Sobol ignoring dependence,ef_aluminium,0.00312,0.86410
+0.30000,1,SHAP mean|phi| (interventional),steel_mount,0.31002,0.86550
+0.30000,1,SHAP mean|phi| (interventional),irradiation,0.19591,0.86550
+0.30000,1,SHAP mean|phi| (interventional),lifetime_wind,0.19477,0.86550
+0.30000,1,SHAP mean|phi| (interventional),lifetime_pv,0.09511,0.86550
+0.30000,1,SHAP mean|phi| (interventional),performance_ratio,0.09323,0.86550
+0.30000,1,SHAP mean|phi| (interventional),cf_wind,0.05353,0.86550
+0.30000,1,SHAP mean|phi| (interventional),ef_steel,0.02875,0.86550
+0.30000,1,SHAP mean|phi| (interventional),ef_aluminium,0.02868,0.86550
+0.30000,1,SHAP covariance (interventional),steel_mount,0.49926,0.86550
+0.30000,1,SHAP covariance (interventional),irradiation,0.25329,0.86550
+0.30000,1,SHAP covariance (interventional),lifetime_wind,0.14193,0.86550
+0.30000,1,SHAP covariance (interventional),lifetime_pv,0.01894,0.86550
+0.30000,1,SHAP covariance (interventional),performance_ratio,0.06292,0.86550
+0.30000,1,SHAP covariance (interventional),cf_wind,0.01355,0.86550
+0.30000,1,SHAP covariance (interventional),ef_steel,0.00284,0.86550
+0.30000,1,SHAP covariance (interventional),ef_aluminium,0.00727,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),steel_mount,0.30940,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),irradiation,0.19683,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),lifetime_wind,0.19242,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),lifetime_pv,0.09393,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),performance_ratio,0.09422,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),cf_wind,0.05396,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),ef_steel,0.02987,0.86550
+0.30000,1,SHAP mean|phi| (path-dependent),ef_aluminium,0.02936,0.86550
+0.30000,1,SHAP covariance (path-dependent),steel_mount,0.49700,0.86550
+0.30000,1,SHAP covariance (path-dependent),irradiation,0.25014,0.86550
+0.30000,1,SHAP covariance (path-dependent),lifetime_wind,0.14083,0.86550
+0.30000,1,SHAP covariance (path-dependent),lifetime_pv,0.01915,0.86550
+0.30000,1,SHAP covariance (path-dependent),performance_ratio,0.06370,0.86550
+0.30000,1,SHAP covariance (path-dependent),cf_wind,0.01317,0.86550
+0.30000,1,SHAP covariance (path-dependent),ef_steel,0.00888,0.86550
+0.30000,1,SHAP covariance (path-dependent),ef_aluminium,0.00713,0.86550
+0.30000,1,permutation importance,steel_mount,0.47485,0.86550
+0.30000,1,permutation importance,irradiation,0.23913,0.86550
+0.30000,1,permutation importance,lifetime_wind,0.16830,0.86550
+0.30000,1,permutation importance,lifetime_pv,0.04087,0.86550
+0.30000,1,permutation importance,performance_ratio,0.03654,0.86550
+0.30000,1,permutation importance,cf_wind,0.01963,0.86550
+0.30000,1,permutation importance,ef_steel,0.01649,0.86550
+0.30000,1,permutation importance,ef_aluminium,0.00418,0.86550
+0.30000,1,Sobol ignoring dependence,steel_mount,0.41738,0.86550
+0.30000,1,Sobol ignoring dependence,irradiation,0.30995,0.86550
+0.30000,1,Sobol ignoring dependence,lifetime_wind,0.14837,0.86550
+0.30000,1,Sobol ignoring dependence,lifetime_pv,0.04014,0.86550
+0.30000,1,Sobol ignoring dependence,performance_ratio,0.03123,0.86550
+0.30000,1,Sobol ignoring dependence,cf_wind,0.02262,0.86550
+0.30000,1,Sobol ignoring dependence,ef_steel,0.02720,0.86550
+0.30000,1,Sobol ignoring dependence,ef_aluminium,0.00312,0.86550
+0.30000,2,SHAP mean|phi| (interventional),steel_mount,0.30254,0.87025
+0.30000,2,SHAP mean|phi| (interventional),irradiation,0.19585,0.87025
+0.30000,2,SHAP mean|phi| (interventional),lifetime_wind,0.19417,0.87025
+0.30000,2,SHAP mean|phi| (interventional),lifetime_pv,0.09525,0.87025
+0.30000,2,SHAP mean|phi| (interventional),performance_ratio,0.08580,0.87025
+0.30000,2,SHAP mean|phi| (interventional),cf_wind,0.05596,0.87025
+0.30000,2,SHAP mean|phi| (interventional),ef_steel,0.03513,0.87025
+0.30000,2,SHAP mean|phi| (interventional),ef_aluminium,0.03529,0.87025
+0.30000,2,SHAP covariance (interventional),steel_mount,0.51121,0.87025
+0.30000,2,SHAP covariance (interventional),irradiation,0.22067,0.87025
+0.30000,2,SHAP covariance (interventional),lifetime_wind,0.16877,0.87025
+0.30000,2,SHAP covariance (interventional),lifetime_pv,0.02607,0.87025
+0.30000,2,SHAP covariance (interventional),performance_ratio,0.04809,0.87025
+0.30000,2,SHAP covariance (interventional),cf_wind,0.01651,0.87025
+0.30000,2,SHAP covariance (interventional),ef_steel,0.00000,0.87025
+0.30000,2,SHAP covariance (interventional),ef_aluminium,0.00870,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),steel_mount,0.30915,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),irradiation,0.18556,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),lifetime_wind,0.19524,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),lifetime_pv,0.09708,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),performance_ratio,0.08319,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),cf_wind,0.05743,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),ef_steel,0.03696,0.87025
+0.30000,2,SHAP mean|phi| (path-dependent),ef_aluminium,0.03537,0.87025
+0.30000,2,SHAP covariance (path-dependent),steel_mount,0.49910,0.87025
+0.30000,2,SHAP covariance (path-dependent),irradiation,0.22523,0.87025
+0.30000,2,SHAP covariance (path-dependent),lifetime_wind,0.16758,0.87025
+0.30000,2,SHAP covariance (path-dependent),lifetime_pv,0.02796,0.87025
+0.30000,2,SHAP covariance (path-dependent),performance_ratio,0.05031,0.87025
+0.30000,2,SHAP covariance (path-dependent),cf_wind,0.01649,0.87025
+0.30000,2,SHAP covariance (path-dependent),ef_steel,0.00595,0.87025
+0.30000,2,SHAP covariance (path-dependent),ef_aluminium,0.00738,0.87025
+0.30000,2,permutation importance,steel_mount,0.48045,0.87025
+0.30000,2,permutation importance,irradiation,0.22038,0.87025
+0.30000,2,permutation importance,lifetime_wind,0.16708,0.87025
+0.30000,2,permutation importance,lifetime_pv,0.05085,0.87025
+0.30000,2,permutation importance,performance_ratio,0.03156,0.87025
+0.30000,2,permutation importance,cf_wind,0.02015,0.87025
+0.30000,2,permutation importance,ef_steel,0.02491,0.87025
+0.30000,2,permutation importance,ef_aluminium,0.00462,0.87025
+0.30000,2,Sobol ignoring dependence,steel_mount,0.41738,0.87025
+0.30000,2,Sobol ignoring dependence,irradiation,0.30995,0.87025
+0.30000,2,Sobol ignoring dependence,lifetime_wind,0.14837,0.87025
+0.30000,2,Sobol ignoring dependence,lifetime_pv,0.04014,0.87025
+0.30000,2,Sobol ignoring dependence,performance_ratio,0.03123,0.87025
+0.30000,2,Sobol ignoring dependence,cf_wind,0.02262,0.87025
+0.30000,2,Sobol ignoring dependence,ef_steel,0.02720,0.87025
+0.30000,2,Sobol ignoring dependence,ef_aluminium,0.00312,0.87025
+0.60000,0,SHAP mean|phi| (interventional),steel_mount,0.31227,0.86434
+0.60000,0,SHAP mean|phi| (interventional),irradiation,0.19076,0.86434
+0.60000,0,SHAP mean|phi| (interventional),lifetime_wind,0.18827,0.86434
+0.60000,0,SHAP mean|phi| (interventional),lifetime_pv,0.09712,0.86434
+0.60000,0,SHAP mean|phi| (interventional),performance_ratio,0.09967,0.86434
+0.60000,0,SHAP mean|phi| (interventional),cf_wind,0.05464,0.86434
+0.60000,0,SHAP mean|phi| (interventional),ef_steel,0.03091,0.86434
+0.60000,0,SHAP mean|phi| (interventional),ef_aluminium,0.02637,0.86434
+0.60000,0,SHAP covariance (interventional),steel_mount,0.50697,0.86434
+0.60000,0,SHAP covariance (interventional),irradiation,0.25713,0.86434
+0.60000,0,SHAP covariance (interventional),lifetime_wind,0.12233,0.86434
+0.60000,0,SHAP covariance (interventional),lifetime_pv,0.00000,0.86434
+0.60000,0,SHAP covariance (interventional),performance_ratio,0.07925,0.86434
+0.60000,0,SHAP covariance (interventional),cf_wind,0.01829,0.86434
+0.60000,0,SHAP covariance (interventional),ef_steel,0.01073,0.86434
+0.60000,0,SHAP covariance (interventional),ef_aluminium,0.00530,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),steel_mount,0.31820,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),irradiation,0.19368,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),lifetime_wind,0.18159,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),lifetime_pv,0.09252,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),performance_ratio,0.09963,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),cf_wind,0.05546,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),ef_steel,0.03235,0.86434
+0.60000,0,SHAP mean|phi| (path-dependent),ef_aluminium,0.02655,0.86434
+0.60000,0,SHAP covariance (path-dependent),steel_mount,0.50695,0.86434
+0.60000,0,SHAP covariance (path-dependent),irradiation,0.25861,0.86434
+0.60000,0,SHAP covariance (path-dependent),lifetime_wind,0.11680,0.86434
+0.60000,0,SHAP covariance (path-dependent),lifetime_pv,0.00120,0.86434
+0.60000,0,SHAP covariance (path-dependent),performance_ratio,0.07940,0.86434
+0.60000,0,SHAP covariance (path-dependent),cf_wind,0.01868,0.86434
+0.60000,0,SHAP covariance (path-dependent),ef_steel,0.01268,0.86434
+0.60000,0,SHAP covariance (path-dependent),ef_aluminium,0.00567,0.86434
+0.60000,0,permutation importance,steel_mount,0.48130,0.86434
+0.60000,0,permutation importance,irradiation,0.23872,0.86434
+0.60000,0,permutation importance,lifetime_wind,0.15939,0.86434
+0.60000,0,permutation importance,lifetime_pv,0.04198,0.86434
+0.60000,0,permutation importance,performance_ratio,0.04015,0.86434
+0.60000,0,permutation importance,cf_wind,0.01804,0.86434
+0.60000,0,permutation importance,ef_steel,0.01691,0.86434
+0.60000,0,permutation importance,ef_aluminium,0.00351,0.86434
+0.60000,0,Sobol ignoring dependence,steel_mount,0.41738,0.86434
+0.60000,0,Sobol ignoring dependence,irradiation,0.30995,0.86434
+0.60000,0,Sobol ignoring dependence,lifetime_wind,0.14837,0.86434
+0.60000,0,Sobol ignoring dependence,lifetime_pv,0.04014,0.86434
+0.60000,0,Sobol ignoring dependence,performance_ratio,0.03123,0.86434
+0.60000,0,Sobol ignoring dependence,cf_wind,0.02262,0.86434
+0.60000,0,Sobol ignoring dependence,ef_steel,0.02720,0.86434
+0.60000,0,Sobol ignoring dependence,ef_aluminium,0.00312,0.86434
+0.60000,1,SHAP mean|phi| (interventional),steel_mount,0.30893,0.88240
+0.60000,1,SHAP mean|phi| (interventional),irradiation,0.19172,0.88240
+0.60000,1,SHAP mean|phi| (interventional),lifetime_wind,0.19058,0.88240
+0.60000,1,SHAP mean|phi| (interventional),lifetime_pv,0.09100,0.88240
+0.60000,1,SHAP mean|phi| (interventional),performance_ratio,0.09076,0.88240
+0.60000,1,SHAP mean|phi| (interventional),cf_wind,0.05940,0.88240
+0.60000,1,SHAP mean|phi| (interventional),ef_steel,0.03718,0.88240
+0.60000,1,SHAP mean|phi| (interventional),ef_aluminium,0.03042,0.88240
+0.60000,1,SHAP covariance (interventional),steel_mount,0.47541,0.88240
+0.60000,1,SHAP covariance (interventional),irradiation,0.27089,0.88240
+0.60000,1,SHAP covariance (interventional),lifetime_wind,0.12314,0.88240
+0.60000,1,SHAP covariance (interventional),lifetime_pv,0.00016,0.88240
+0.60000,1,SHAP covariance (interventional),performance_ratio,0.08574,0.88240
+0.60000,1,SHAP covariance (interventional),cf_wind,0.01774,0.88240
+0.60000,1,SHAP covariance (interventional),ef_steel,0.01891,0.88240
+0.60000,1,SHAP covariance (interventional),ef_aluminium,0.00803,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),steel_mount,0.31446,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),irradiation,0.19478,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),lifetime_wind,0.18610,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),lifetime_pv,0.08594,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),performance_ratio,0.09548,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),cf_wind,0.06117,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),ef_steel,0.03374,0.88240
+0.60000,1,SHAP mean|phi| (path-dependent),ef_aluminium,0.02834,0.88240
+0.60000,1,SHAP covariance (path-dependent),steel_mount,0.48607,0.88240
+0.60000,1,SHAP covariance (path-dependent),irradiation,0.26675,0.88240
+0.60000,1,SHAP covariance (path-dependent),lifetime_wind,0.11699,0.88240
+0.60000,1,SHAP covariance (path-dependent),lifetime_pv,0.00485,0.88240
+0.60000,1,SHAP covariance (path-dependent),performance_ratio,0.08815,0.88240
+0.60000,1,SHAP covariance (path-dependent),cf_wind,0.01779,0.88240
+0.60000,1,SHAP covariance (path-dependent),ef_steel,0.01273,0.88240
+0.60000,1,SHAP covariance (path-dependent),ef_aluminium,0.00668,0.88240
+0.60000,1,permutation importance,steel_mount,0.46474,0.88240
+0.60000,1,permutation importance,irradiation,0.24028,0.88240
+0.60000,1,permutation importance,lifetime_wind,0.17216,0.88240
+0.60000,1,permutation importance,lifetime_pv,0.03940,0.88240
+0.60000,1,permutation importance,performance_ratio,0.03820,0.88240
+0.60000,1,permutation importance,cf_wind,0.02073,0.88240
+0.60000,1,permutation importance,ef_steel,0.02028,0.88240
+0.60000,1,permutation importance,ef_aluminium,0.00421,0.88240
+0.60000,1,Sobol ignoring dependence,steel_mount,0.41738,0.88240
+0.60000,1,Sobol ignoring dependence,irradiation,0.30995,0.88240
+0.60000,1,Sobol ignoring dependence,lifetime_wind,0.14837,0.88240
+0.60000,1,Sobol ignoring dependence,lifetime_pv,0.04014,0.88240
+0.60000,1,Sobol ignoring dependence,performance_ratio,0.03123,0.88240
+0.60000,1,Sobol ignoring dependence,cf_wind,0.02262,0.88240
+0.60000,1,Sobol ignoring dependence,ef_steel,0.02720,0.88240
+0.60000,1,Sobol ignoring dependence,ef_aluminium,0.00312,0.88240
+0.60000,2,SHAP mean|phi| (interventional),steel_mount,0.30070,0.88315
+0.60000,2,SHAP mean|phi| (interventional),irradiation,0.19022,0.88315
+0.60000,2,SHAP mean|phi| (interventional),lifetime_wind,0.19086,0.88315
+0.60000,2,SHAP mean|phi| (interventional),lifetime_pv,0.08817,0.88315
+0.60000,2,SHAP mean|phi| (interventional),performance_ratio,0.10431,0.88315
+0.60000,2,SHAP mean|phi| (interventional),cf_wind,0.05944,0.88315
+0.60000,2,SHAP mean|phi| (interventional),ef_steel,0.03769,0.88315
+0.60000,2,SHAP mean|phi| (interventional),ef_aluminium,0.02861,0.88315
+0.60000,2,SHAP covariance (interventional),steel_mount,0.44121,0.88315
+0.60000,2,SHAP covariance (interventional),irradiation,0.27098,0.88315
+0.60000,2,SHAP covariance (interventional),lifetime_wind,0.13203,0.88315
+0.60000,2,SHAP covariance (interventional),lifetime_pv,0.00000,0.88315
+0.60000,2,SHAP covariance (interventional),performance_ratio,0.10970,0.88315
+0.60000,2,SHAP covariance (interventional),cf_wind,0.01547,0.88315
+0.60000,2,SHAP covariance (interventional),ef_steel,0.02426,0.88315
+0.60000,2,SHAP covariance (interventional),ef_aluminium,0.00634,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),steel_mount,0.30748,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),irradiation,0.19153,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),lifetime_wind,0.18791,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),lifetime_pv,0.08046,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),performance_ratio,0.10613,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),cf_wind,0.06049,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),ef_steel,0.03689,0.88315
+0.60000,2,SHAP mean|phi| (path-dependent),ef_aluminium,0.02911,0.88315
+0.60000,2,SHAP covariance (path-dependent),steel_mount,0.45621,0.88315
+0.60000,2,SHAP covariance (path-dependent),irradiation,0.27027,0.88315
+0.60000,2,SHAP covariance (path-dependent),lifetime_wind,0.12658,0.88315
+0.60000,2,SHAP covariance (path-dependent),lifetime_pv,0.00000,0.88315
+0.60000,2,SHAP covariance (path-dependent),performance_ratio,0.10671,0.88315
+0.60000,2,SHAP covariance (path-dependent),cf_wind,0.01689,0.88315
+0.60000,2,SHAP covariance (path-dependent),ef_steel,0.01736,0.88315
+0.60000,2,SHAP covariance (path-dependent),ef_aluminium,0.00598,0.88315
+0.60000,2,permutation importance,steel_mount,0.46202,0.88315
+0.60000,2,permutation importance,irradiation,0.25264,0.88315
+0.60000,2,permutation importance,lifetime_wind,0.16433,0.88315
+0.60000,2,permutation importance,lifetime_pv,0.03513,0.88315
+0.60000,2,permutation importance,performance_ratio,0.04646,0.88315
+0.60000,2,permutation importance,cf_wind,0.01930,0.88315
+0.60000,2,permutation importance,ef_steel,0.01581,0.88315
+0.60000,2,permutation importance,ef_aluminium,0.00432,0.88315
+0.60000,2,Sobol ignoring dependence,steel_mount,0.41738,0.88315
+0.60000,2,Sobol ignoring dependence,irradiation,0.30995,0.88315
+0.60000,2,Sobol ignoring dependence,lifetime_wind,0.14837,0.88315
+0.60000,2,Sobol ignoring dependence,lifetime_pv,0.04014,0.88315
+0.60000,2,Sobol ignoring dependence,performance_ratio,0.03123,0.88315
+0.60000,2,Sobol ignoring dependence,cf_wind,0.02262,0.88315
+0.60000,2,Sobol ignoring dependence,ef_steel,0.02720,0.88315
+0.60000,2,Sobol ignoring dependence,ef_aluminium,0.00312,0.88315
+0.90000,0,SHAP mean|phi| (interventional),steel_mount,0.32101,0.86907
+0.90000,0,SHAP mean|phi| (interventional),irradiation,0.20159,0.86907
+0.90000,0,SHAP mean|phi| (interventional),lifetime_wind,0.18020,0.86907
+0.90000,0,SHAP mean|phi| (interventional),lifetime_pv,0.07879,0.86907
+0.90000,0,SHAP mean|phi| (interventional),performance_ratio,0.09580,0.86907
+0.90000,0,SHAP mean|phi| (interventional),cf_wind,0.06396,0.86907
+0.90000,0,SHAP mean|phi| (interventional),ef_steel,0.03442,0.86907
+0.90000,0,SHAP mean|phi| (interventional),ef_aluminium,0.02424,0.86907
+0.90000,0,SHAP covariance (interventional),steel_mount,0.48997,0.86907
+0.90000,0,SHAP covariance (interventional),irradiation,0.28831,0.86907
+0.90000,0,SHAP covariance (interventional),lifetime_wind,0.07271,0.86907
+0.90000,0,SHAP covariance (interventional),lifetime_pv,0.00000,0.86907
+0.90000,0,SHAP covariance (interventional),performance_ratio,0.10719,0.86907
+0.90000,0,SHAP covariance (interventional),cf_wind,0.01458,0.86907
+0.90000,0,SHAP covariance (interventional),ef_steel,0.01654,0.86907
+0.90000,0,SHAP covariance (interventional),ef_aluminium,0.01070,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),steel_mount,0.33742,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),irradiation,0.21290,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),lifetime_wind,0.16063,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),lifetime_pv,0.05943,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),performance_ratio,0.10189,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),cf_wind,0.06588,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),ef_steel,0.03501,0.86907
+0.90000,0,SHAP mean|phi| (path-dependent),ef_aluminium,0.02683,0.86907
+0.90000,0,SHAP covariance (path-dependent),steel_mount,0.48952,0.86907
+0.90000,0,SHAP covariance (path-dependent),irradiation,0.29805,0.86907
+0.90000,0,SHAP covariance (path-dependent),lifetime_wind,0.06129,0.86907
+0.90000,0,SHAP covariance (path-dependent),lifetime_pv,0.00000,0.86907
+0.90000,0,SHAP covariance (path-dependent),performance_ratio,0.10976,0.86907
+0.90000,0,SHAP covariance (path-dependent),cf_wind,0.01525,0.86907
+0.90000,0,SHAP covariance (path-dependent),ef_steel,0.01618,0.86907
+0.90000,0,SHAP covariance (path-dependent),ef_aluminium,0.00995,0.86907
+0.90000,0,permutation importance,steel_mount,0.50323,0.86907
+0.90000,0,permutation importance,irradiation,0.24757,0.86907
+0.90000,0,permutation importance,lifetime_wind,0.14062,0.86907
+0.90000,0,permutation importance,lifetime_pv,0.02645,0.86907
+0.90000,0,permutation importance,performance_ratio,0.04263,0.86907
+0.90000,0,permutation importance,cf_wind,0.02008,0.86907
+0.90000,0,permutation importance,ef_steel,0.01396,0.86907
+0.90000,0,permutation importance,ef_aluminium,0.00546,0.86907
+0.90000,0,Sobol ignoring dependence,steel_mount,0.41738,0.86907
+0.90000,0,Sobol ignoring dependence,irradiation,0.30995,0.86907
+0.90000,0,Sobol ignoring dependence,lifetime_wind,0.14837,0.86907
+0.90000,0,Sobol ignoring dependence,lifetime_pv,0.04014,0.86907
+0.90000,0,Sobol ignoring dependence,performance_ratio,0.03123,0.86907
+0.90000,0,Sobol ignoring dependence,cf_wind,0.02262,0.86907
+0.90000,0,Sobol ignoring dependence,ef_steel,0.02720,0.86907
+0.90000,0,Sobol ignoring dependence,ef_aluminium,0.00312,0.86907
+0.90000,1,SHAP mean|phi| (interventional),steel_mount,0.32550,0.87810
+0.90000,1,SHAP mean|phi| (interventional),irradiation,0.20828,0.87810
+0.90000,1,SHAP mean|phi| (interventional),lifetime_wind,0.16708,0.87810
+0.90000,1,SHAP mean|phi| (interventional),lifetime_pv,0.07253,0.87810
+0.90000,1,SHAP mean|phi| (interventional),performance_ratio,0.09107,0.87810
+0.90000,1,SHAP mean|phi| (interventional),cf_wind,0.06245,0.87810
+0.90000,1,SHAP mean|phi| (interventional),ef_steel,0.03949,0.87810
+0.90000,1,SHAP mean|phi| (interventional),ef_aluminium,0.03361,0.87810
+0.90000,1,SHAP covariance (interventional),steel_mount,0.50588,0.87810
+0.90000,1,SHAP covariance (interventional),irradiation,0.26486,0.87810
+0.90000,1,SHAP covariance (interventional),lifetime_wind,0.08297,0.87810
+0.90000,1,SHAP covariance (interventional),lifetime_pv,0.00000,0.87810
+0.90000,1,SHAP covariance (interventional),performance_ratio,0.09494,0.87810
+0.90000,1,SHAP covariance (interventional),cf_wind,0.02007,0.87810
+0.90000,1,SHAP covariance (interventional),ef_steel,0.01863,0.87810
+0.90000,1,SHAP covariance (interventional),ef_aluminium,0.01264,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),steel_mount,0.33630,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),irradiation,0.20921,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),lifetime_wind,0.15982,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),lifetime_pv,0.05635,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),performance_ratio,0.09876,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),cf_wind,0.06633,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),ef_steel,0.03904,0.87810
+0.90000,1,SHAP mean|phi| (path-dependent),ef_aluminium,0.03419,0.87810
+0.90000,1,SHAP covariance (path-dependent),steel_mount,0.50671,0.87810
+0.90000,1,SHAP covariance (path-dependent),irradiation,0.26607,0.87810
+0.90000,1,SHAP covariance (path-dependent),lifetime_wind,0.07640,0.87810
+0.90000,1,SHAP covariance (path-dependent),lifetime_pv,0.00000,0.87810
+0.90000,1,SHAP covariance (path-dependent),performance_ratio,0.10114,0.87810
+0.90000,1,SHAP covariance (path-dependent),cf_wind,0.02087,0.87810
+0.90000,1,SHAP covariance (path-dependent),ef_steel,0.01651,0.87810
+0.90000,1,SHAP covariance (path-dependent),ef_aluminium,0.01228,0.87810
+0.90000,1,permutation importance,steel_mount,0.52136,0.87810
+0.90000,1,permutation importance,irradiation,0.25359,0.87810
+0.90000,1,permutation importance,lifetime_wind,0.11269,0.87810
+0.90000,1,permutation importance,lifetime_pv,0.02318,0.87810
+0.90000,1,permutation importance,performance_ratio,0.03619,0.87810
+0.90000,1,permutation importance,cf_wind,0.02171,0.87810
+0.90000,1,permutation importance,ef_steel,0.02236,0.87810
+0.90000,1,permutation importance,ef_aluminium,0.00894,0.87810
+0.90000,1,Sobol ignoring dependence,steel_mount,0.41738,0.87810
+0.90000,1,Sobol ignoring dependence,irradiation,0.30995,0.87810
+0.90000,1,Sobol ignoring dependence,lifetime_wind,0.14837,0.87810
+0.90000,1,Sobol ignoring dependence,lifetime_pv,0.04014,0.87810
+0.90000,1,Sobol ignoring dependence,performance_ratio,0.03123,0.87810
+0.90000,1,Sobol ignoring dependence,cf_wind,0.02262,0.87810
+0.90000,1,Sobol ignoring dependence,ef_steel,0.02720,0.87810
+0.90000,1,Sobol ignoring dependence,ef_aluminium,0.00312,0.87810
+0.90000,2,SHAP mean|phi| (interventional),steel_mount,0.35092,0.86994
+0.90000,2,SHAP mean|phi| (interventional),irradiation,0.21471,0.86994
+0.90000,2,SHAP mean|phi| (interventional),lifetime_wind,0.15329,0.86994
+0.90000,2,SHAP mean|phi| (interventional),lifetime_pv,0.05743,0.86994
+0.90000,2,SHAP mean|phi| (interventional),performance_ratio,0.09197,0.86994
+0.90000,2,SHAP mean|phi| (interventional),cf_wind,0.06540,0.86994
+0.90000,2,SHAP mean|phi| (interventional),ef_steel,0.03887,0.86994
+0.90000,2,SHAP mean|phi| (interventional),ef_aluminium,0.02741,0.86994
+0.90000,2,SHAP covariance (interventional),steel_mount,0.52212,0.86994
+0.90000,2,SHAP covariance (interventional),irradiation,0.28504,0.86994
+0.90000,2,SHAP covariance (interventional),lifetime_wind,0.06042,0.86994
+0.90000,2,SHAP covariance (interventional),lifetime_pv,0.00000,0.86994
+0.90000,2,SHAP covariance (interventional),performance_ratio,0.08708,0.86994
+0.90000,2,SHAP covariance (interventional),cf_wind,0.01624,0.86994
+0.90000,2,SHAP covariance (interventional),ef_steel,0.01742,0.86994
+0.90000,2,SHAP covariance (interventional),ef_aluminium,0.01169,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),steel_mount,0.36061,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),irradiation,0.21617,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),lifetime_wind,0.14433,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),lifetime_pv,0.04710,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),performance_ratio,0.09766,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),cf_wind,0.06516,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),ef_steel,0.04097,0.86994
+0.90000,2,SHAP mean|phi| (path-dependent),ef_aluminium,0.02800,0.86994
+0.90000,2,SHAP covariance (path-dependent),steel_mount,0.52283,0.86994
+0.90000,2,SHAP covariance (path-dependent),irradiation,0.27654,0.86994
+0.90000,2,SHAP covariance (path-dependent),lifetime_wind,0.05685,0.86994
+0.90000,2,SHAP covariance (path-dependent),lifetime_pv,0.00000,0.86994
+0.90000,2,SHAP covariance (path-dependent),performance_ratio,0.09701,0.86994
+0.90000,2,SHAP covariance (path-dependent),cf_wind,0.01677,0.86994
+0.90000,2,SHAP covariance (path-dependent),ef_steel,0.01832,0.86994
+0.90000,2,SHAP covariance (path-dependent),ef_aluminium,0.01168,0.86994
+0.90000,2,permutation importance,steel_mount,0.54562,0.86994
+0.90000,2,permutation importance,irradiation,0.26728,0.86994
+0.90000,2,permutation importance,lifetime_wind,0.10271,0.86994
+0.90000,2,permutation importance,lifetime_pv,0.01200,0.86994
+0.90000,2,permutation importance,performance_ratio,0.03242,0.86994
+0.90000,2,permutation importance,cf_wind,0.01782,0.86994
+0.90000,2,permutation importance,ef_steel,0.01544,0.86994
+0.90000,2,permutation importance,ef_aluminium,0.00671,0.86994
+0.90000,2,Sobol ignoring dependence,steel_mount,0.41738,0.86994
+0.90000,2,Sobol ignoring dependence,irradiation,0.30995,0.86994
+0.90000,2,Sobol ignoring dependence,lifetime_wind,0.14837,0.86994
+0.90000,2,Sobol ignoring dependence,lifetime_pv,0.04014,0.86994
+0.90000,2,Sobol ignoring dependence,performance_ratio,0.03123,0.86994
+0.90000,2,Sobol ignoring dependence,cf_wind,0.02262,0.86994
+0.90000,2,Sobol ignoring dependence,ef_steel,0.02720,0.86994
+0.90000,2,Sobol ignoring dependence,ef_aluminium,0.00312,0.86994

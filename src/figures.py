@@ -506,6 +506,73 @@ def fig_tail():
     save(fig, "fig7_tail")
 
 
+# ---------------------------------------------------------------- Figure 8: explanations under correlated inputs
+CORR_NICE = {"steel_mount": "PV mounting steel", "irradiation": "PV irradiation", "lifetime_wind": "Wind lifetime",
+             "lifetime_pv": "PV lifetime", "performance_ratio": "PV performance ratio", "cf_wind": "Wind capacity factor",
+             "ef_steel": "Steel factor", "ef_aluminium": "Aluminium factor"}
+CORR_METHOD_COL = {
+    "SHAP covariance (path-dependent)": PALETTE[3], "SHAP covariance (interventional)": PALETTE[1],
+    "SHAP mean|phi| (path-dependent)": PALETTE[4], "SHAP mean|phi| (interventional)": PALETTE[7],
+    "permutation importance": PALETTE[5], "Sobol ignoring dependence": MUTED, "linear rule (analytic)": INK}
+
+
+def fig_correlated():
+    ex = pd.read_csv(RES / "shapley_exact.csv")
+    ml = pd.read_csv(RES / "shapley_ml.csv")
+    sm = pd.read_csv(RES / "shapley_summary.csv")
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.4), gridspec_kw={"width_ratios": [1.05, 1.1, 1.15]})
+    ax = axes[0]
+    show = {"performance_ratio": PALETTE[1], "lifetime_wind": PALETTE[6], "lifetime_pv": PALETTE[2],
+            "steel_mount": INK2, "irradiation": PALETTE[3]}
+    for nm, g in ex.groupby("parameter"):
+        g = g.sort_values("rho")
+        col = show.get(nm, GRID)
+        ax.plot(g.rho, g.shapley_exact, "-o", color=col, linewidth=2.2 if nm in show else 1.2, markersize=5,
+                markeredgecolor=SURFACE)
+        if nm in show:
+            ax.text(0.92, g.shapley_exact.iloc[-1], CORR_NICE[nm], fontsize=8.3, va="center", color=INK2)
+    ax.set_xlim(-0.02, 1.25)
+    ax.set_xlabel("correlation strength ρ (three assumed pairs)")
+    ax.set_ylabel("exact Shapley effect (share of variance)")
+    ax.set_title("a  Dependence moves credit between inputs", fontsize=10.5)
+    ax = axes[1]
+    order = ["Sobol ignoring dependence", "SHAP mean|phi| (interventional)", "SHAP mean|phi| (path-dependent)",
+             "SHAP covariance (interventional)", "SHAP covariance (path-dependent)", "permutation importance",
+             "linear rule (analytic)"]
+    for meth in order:
+        g = sm[sm.method == meth].sort_values("rho")
+        ax.plot(g.rho, g.tv_distance, "-o", color=CORR_METHOD_COL[meth], linewidth=2.2 if meth.startswith(("SHAP cov", "perm", "linear")) else 1.4,
+                markersize=5, markeredgecolor=SURFACE, linestyle="--" if meth.startswith("linear") else "-", label=meth)
+    ax.set_xlabel("correlation strength ρ")
+    ax.set_ylabel("distance to exact Shapley effects\n(total variation, 0 = identical)")
+    ax.set_ylim(bottom=0)
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, columnspacing=1.0)
+    ax.set_title("b  How far each explanation is from the exact answer", fontsize=10.5)
+    ax = axes[2]
+    hi = ex.rho.max()
+    e = ex[ex.rho == hi].set_index("parameter").shapley_exact
+    names = list(e.sort_values().index)
+    y = np.arange(len(names))
+    ax.barh(y, e.reindex(names), color=GRID, height=0.75, label="exact Shapley effect")
+    pick = ["SHAP covariance (path-dependent)", "SHAP covariance (interventional)", "permutation importance",
+            "Sobol ignoring dependence"]
+    for k, meth in enumerate(pick):
+        s = ml[(ml.rho == hi) & (ml.method == meth)].groupby("parameter").share.mean().reindex(names)
+        ax.plot(s, y + (k - 1.5) * 0.17, "o", color=CORR_METHOD_COL[meth], markersize=6, markeredgecolor=SURFACE,
+                label=meth)
+    ax.set_yticks(y, [CORR_NICE[n] for n in names], fontsize=9, color=INK)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("share of variance")
+    ax.legend(fontsize=7, loc="lower right")
+    ax.set_title(f"c  At ρ = {hi:g}, parameter by parameter", fontsize=10.5)
+    headline(fig, "Correlation changes who gets the credit; SHAP copes better than permutation importance or naive Sobol",
+             "PV − wind, 8 parameters, three assumed correlated pairs; exact = Shapley effects (nested Monte Carlo); the spread of "
+             "PV − wind stays about the same. Gradient boosting explained by SHAP (two modes) and permutation importance; mean of 3 repetitions")
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    save(fig, "fig8_correlated")
+
+
 # ---------------------------------------------------------------- Graphical abstract (13 x 5 cm ratio)
 def fig_graphical_abstract():
     mc = pd.read_csv(RES / "mc_totals.csv")
@@ -562,6 +629,8 @@ if __name__ == "__main__":
         fig_cancellation()
     if (RES / "tail_vs_mean.csv").exists():
         fig_tail()
+    if (RES / "shapley_summary.csv").exists():
+        fig_correlated()
     if (RES / "xai_shares.csv").exists():
         fig_xai()
     fig_summary_card()

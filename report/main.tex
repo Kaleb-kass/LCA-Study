@@ -44,7 +44,9 @@ $R=(a-b)^2/(a^2+b^2)$ explains this ($R=\shareRSteel$ for steel) and predicts th
 machine learning. Five surrogates of the PV model reach at best $R^2=\surBestRsqIn$ with 1{,}000 training runs
 and lose accuracy outside their training range, most for the flexible models. SHAP and permutation
 importance identify the right top drivers (Spearman $\rho=\xaiRhoMin$--$\xaiRhoMax$) but misstate their
-variance shares by up to \xaiMaxErrGbm. An interactive explorer accompanies the paper as supplementary
+variance shares by up to \xaiMaxErrGbm. With correlated inputs, graded against exact Shapley effects, SHAP
+variance shares stay within a total-variation distance of about \shCovPathTvNine, whereas permutation importance
+and Sobol indices that ignore the dependence degrade to \shPermTvNine\ and \shSobolTvNine. An interactive explorer accompanies the paper as supplementary
 material.
 \end{abstract}
 
@@ -77,7 +79,7 @@ and PV in Italy with open data only, including a Sobol decomposition of the \emp
 technologies that quantifies, parameter by parameter, how much of the importance of a shared uncertainty
 disappears in the comparison, together with a first-order sharing factor that predicts which parameters cancel;
 (ii)~a controlled test of how faithfully SHAP and permutation importance reproduce
-exact Sobol shares, motivated by the recent use of SHAP for LCA sensitivity analysis \citep{kim2025}; and
+exact Sobol shares (and, for correlated inputs, exact Shapley effects), motivated by the recent use of SHAP for LCA sensitivity analysis \citep{kim2025}; and
 (iii)~a stress-test of five ML surrogates inside and outside their training range. These claims rest on a
 documented but single-index literature search (protocol in the project repository). All results are
 reproducible from the project repository, and an interactive explorer allows readers to vary the key
@@ -191,6 +193,26 @@ range, (b)~outside it (trained on the central 80\,\% of every parameter's quanti
 one parameter lies outside), and (c)~on the Sobol indices they imply. Separately, gradient-boosting and
 random-forest surrogates are explained with TreeSHAP \citep{lundberg2020tree} (mean $|$SHAP$|$ and SHAP variance
 share) and permutation importance, and each explanation is graded against the exact Sobol total-order shares.
+
+\subsection{Explanations under correlated inputs}
+To test the explanations where they are used in practice, the PV$-$wind model is reduced to its eight most
+influential parameters (the others at central values) and three pairs are made dependent through a Gaussian
+copula with $\rho\in\{0,0.3,0.6,0.9\}$: the steel and aluminium factors ($+\rho$, shared energy mix of materials
+production), site irradiation and performance ratio ($-\rho$, hot sunny sites derate) and the PV and wind
+lifetimes ($+\rho$, common durability assumptions). The pairs are assumptions, not estimates from data; marginals
+are unchanged. The reference answer is the Shapley effects \citep{owen2014}, which are defined for dependent
+inputs, are non-negative and sum to one. They are estimated by nested Monte Carlo with exact Gaussian conditional
+draws (2{,}000 outer and 200 inner samples for each of the 254 subsets). The estimator reproduces the analytic
+effects of a dependent linear-Gaussian model (largest error \shToyErr) and, at $\rho=0$, lies within the
+first- and total-order Sobol indices up to \shBracket; the seed-to-seed noise is \shNoise, so differences below
+about 0.03 are not resolved. Gradient boosting (3{,}000 draws; $R^2$ \shRsqMin--\shRsqMax\ on 1{,}500 test draws;
+three repetitions) is explained with TreeSHAP in the interventional mode and in the path-dependent mode (the
+default of \texttt{shap.TreeExplainer}), each summarised as mean $|\phi|$ shares and as covariance shares
+$\mathrm{Cov}(\phi_i,f)/\mathrm{Var}(f)$, and with permutation importance. The baseline ignores the dependence
+(total-order Sobol indices of the independent model, normalised). Explanations are graded by total-variation
+distance to the exact effects, Spearman correlation and top-three agreement. Shapley effects are one definition of
+the reference answer: interventional SHAP answers a related, marginal question, so gaps are read as differences
+between questions as well as errors.
 
 \subsection{Interactive explorer}
 Results are also provided as a self-contained interactive page (Supplementary material~S1,
@@ -346,6 +368,33 @@ investigate, but not for stating \emph{how much} of the uncertainty each one exp
 \label{fig:xai}
 \end{figure*}
 
+\subsection{Explanations under correlated inputs}
+Correlation changes who receives the credit but not how uncertain the comparison is: the standard deviation of
+PV$-$wind is \shSdZero\ at $\rho=0$ and \shSdNine\ \gwp\ at $\rho=0.9$ (Fig.~\ref{fig:corr}a). The exact Shapley
+effects, however, move. The effect of the performance ratio rises from \shExPrZero\ to \shExPrNine\ because it
+carries information about irradiation, and that of wind lifetime falls from \shExLifeWZero\ to \shExLifeWNine\
+because the effects of the two lifetimes on the difference have opposite signs and offset each other when they are
+positively correlated.
+
+Ignoring the dependence is accurate at $\rho=0$ (distance \shSobolTvZero, within noise) but degrades steadily to
+\shSobolTvNine\ at $\rho=0.9$, and it credits the proxy (performance ratio) with only \shPrSobolNine\ against an
+exact \shExPrNine\ (Fig.~\ref{fig:corr}b,c). Permutation importance degrades in the same way (\shPermTvZero\ to
+\shPermTvNine), because shuffling one feature breaks the correlation and cannot credit its proxy
+(\shPrPermNine). TreeSHAP summarised as covariance shares stays near \shCovPathTvZero--\shCovPathTvNine\ at
+every $\rho$, keeps the top three parameters right at every $\rho$ and credits the proxy (\shPrCovPathNine); this
+supports its use for correlated LCA inputs \citep{kim2025}. Mean $|\phi|$ shares, the usual summary plot,
+are much further from variance shares (\shAbsPathTvZero--\shAbsPathTvNine), and their top-three agreement falls to
+\shAbsPathTopNine\ at $\rho=0.9$. The two TreeSHAP modes are indistinguishable here (differences within the noise),
+so the default path-dependent mode is not worse than the interventional one in this model. The best explanation still
+deviates by up to \shCovPathMaxNine\ for a single parameter. Finally, the linear rule extended to dependent
+inputs fails (distance \shLinTvZero--\shLinTvNine\ from the exact effects), so we do not claim it.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.97\textwidth]{fig8_correlated.pdf}
+\caption{Explanations under correlated inputs for PV$-$wind. (a) Exact Shapley effects against correlation strength. (b) Total-variation distance between each explanation and the exact effects. (c) Shares per parameter at $\rho=0.9$.}
+\label{fig:corr}
+\end{figure*}
+
 \subsection{Interactive explorer}
 The explorer (Fig.~\ref{fig:explorer}) lets readers test the conclusions against their own assumptions. For
 example, moving the site-irradiation slider (or clicking a site on the map) shows the PV footprint ranging by
@@ -368,7 +417,9 @@ available; (iv)~the wind uplift is calibrated on one manufacturer's LCAs; (v)~th
 is a fleet average, conservative for new plants; (vi)~process chemicals, metallisation pastes, transport in the
 silicon chain and gas-plant construction are cut off; (vii)~Italy's LNG share is not modelled separately; (viii)~the sharing rule is first-order and assumes
 independent inputs, so it is least accurate for strongly non-linear parameters such as lifetimes, and the
-degree-2 polynomial surrogate cannot capture the ratio structure of the model. None
+degree-2 polynomial surrogate cannot capture the ratio structure of the model; (ix)~the correlated pairs are assumed, the exact Shapley effects
+carry Monte Carlo noise of about 0.02, and the correlated-input test uses a reduced eight-parameter model and one
+surrogate type. None
 of these changes the gas-versus-renewables conclusion; (ii) affects the certainty of the PV-versus-wind ranking.
 
 %% ------------------------------------------------------------------------------------------------
@@ -379,7 +430,7 @@ technologies jointly reveals that uncertainties shared between them can dominate
 the comparison, which is what decisions depend on; a first-order sharing factor predicts which ones, and the
 conclusions hold when the assumed spreads are halved or doubled. ML surrogates and their explanations are useful for ranking
 drivers but should not be trusted for the size of their contributions, or outside their training range, without
-an exact check.
+an exact check. When inputs are correlated, TreeSHAP summarised as variance shares was the most reliable of the explanations tested.
 
 \section*{Declaration of competing interest}
 The author declares no known competing financial interests or personal relationships that could have appeared to

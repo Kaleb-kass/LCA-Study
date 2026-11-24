@@ -52,6 +52,15 @@ papers using other terms (e.g. "metamodel", "emulator", "regret", "probability o
 the search date, and grey literature (theses, reports), are not covered. Before submission: repeat in Scopus,
 read the full texts of rows 2-5, and snowball from Kim et al. 2025 and Gregory et al. 2016.
 
+## 4b. Update: recheck before the correlated-input test (4 further OpenAlex queries)
+The general theory exists outside LCA: Owen (2014) on Sobol indices and Shapley values, Iooss & Prieur (2019),
+Aas & Jullum (2021) on explanations with dependent features, da Veiga (2021), and Borgonovo & Plischke (2024,
+"The many Shapley values for explainable AI: a sensitivity analysis perspective"). No LCA application of Shapley
+effects, and no controlled grading of SHAP against exact Shapley effects in an LCA model, was found. The claim is
+therefore the LCA-specific controlled test, worded "to our knowledge". Its outcome supports the choice made by
+Kim et al. (2025) of SHAP for correlated inputs, with the caveat that the summary used (variance shares, not
+mean |SHAP|) matters.
+
 ## 5. Key references (verified metadata; see `docs/literature-key-papers.csv`)
 - Henriksson P.J.G., Heijungs R., et al. (2015) Product carbon footprints and their uncertainties in comparative decision contexts. *PLoS ONE*. doi:10.1371/journal.pone.0121221
 - Gregory J.R., Noshadravan A., Olivetti E.A., Kirchain R.E. (2016) A methodology for robust comparative life cycle assessments incorporating uncertainty. *Environ. Sci. Technol.* doi:10.1021/acs.est.5b04969

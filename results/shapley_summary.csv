@@ -1,0 +1,29 @@
+rho,method,surrogate_R2,spearman,tv_distance,max_abs_error,top3_match
+0.0000,SHAP covariance (interventional),0.8642,0.9921,0.1163,0.1114,1.0000
+0.0000,SHAP covariance (path-dependent),0.8642,0.9921,0.1189,0.1101,1.0000
+0.0000,SHAP mean|phi| (interventional),0.8642,0.9762,0.2482,0.1407,1.0000
+0.0000,SHAP mean|phi| (path-dependent),0.8642,0.9762,0.2495,0.1404,1.0000
+0.0000,Sobol ignoring dependence,0.8642,0.9762,0.0279,0.0146,1.0000
+0.0000,linear rule (analytic),,0.8571,0.3682,0.3411,1.0000
+0.0000,permutation importance,0.8642,0.9841,0.1092,0.1077,1.0000
+0.3000,SHAP covariance (interventional),0.8666,0.9841,0.1245,0.1096,1.0000
+0.3000,SHAP covariance (path-dependent),0.8666,0.9921,0.1167,0.1087,1.0000
+0.3000,SHAP mean|phi| (interventional),0.8666,0.9683,0.2605,0.1505,1.0000
+0.3000,SHAP mean|phi| (path-dependent),0.8666,0.9762,0.2614,0.1533,1.0000
+0.3000,Sobol ignoring dependence,0.8666,0.9524,0.0548,0.0321,1.0000
+0.3000,linear rule (analytic),,0.9048,0.3548,0.3002,0.6667
+0.3000,permutation importance,0.8666,0.9603,0.1359,0.1178,1.0000
+0.6000,SHAP covariance (interventional),0.8766,0.8968,0.1045,0.0850,1.0000
+0.6000,SHAP covariance (path-dependent),0.8766,0.9127,0.1022,0.0861,1.0000
+0.6000,SHAP mean|phi| (interventional),0.8766,0.9524,0.2729,0.1604,1.0000
+0.6000,SHAP mean|phi| (path-dependent),0.8766,0.9762,0.2644,0.1580,1.0000
+0.6000,Sobol ignoring dependence,0.8766,0.8810,0.1023,0.0585,1.0000
+0.6000,linear rule (analytic),,0.8571,0.3429,0.2843,0.6667
+0.6000,permutation importance,0.8766,0.9444,0.1558,0.1074,1.0000
+0.9000,SHAP covariance (interventional),0.8724,0.8968,0.1289,0.0834,1.0000
+0.9000,SHAP covariance (path-dependent),0.8724,0.8968,0.1214,0.0831,1.0000
+0.9000,SHAP mean|phi| (interventional),0.8724,0.9603,0.2770,0.1418,0.6667
+0.9000,SHAP mean|phi| (path-dependent),0.8724,0.9762,0.2537,0.1373,0.6667
+0.9000,Sobol ignoring dependence,0.8724,0.8333,0.1530,0.1059,0.6667
+0.9000,linear rule (analytic),,0.8810,0.3289,0.2936,1.0000
+0.9000,permutation importance,0.8724,0.9365,0.1953,0.1085,0.6667

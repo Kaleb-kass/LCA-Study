@@ -50,6 +50,7 @@ Sources, licences and processing rules: [`docs/data-sources.md`](docs/data-sourc
 \env\Scripts\python.exe src\robustness.py         # robustness to the assumed spreads
 \env\Scripts\python.exe src\surrogates_pce.py     # polynomial-chaos surrogate added to the stress-test
 \env\Scripts\python.exe src\xai.py                # SHAP / permutation importance vs exact Sobol
+\env\Scripts\python.exe src\shapley_test.py       # explanations under correlated inputs vs exact Shapley effects (~15 min)
 \env\Scripts\python.exe src\lit_search.py         # reproducible literature search (OpenAlex)
 .\env\Scripts\python.exe src\surrogates.py         # ML surrogate stress-test (slow)
 .\env\Scripts\python.exe src\figures.py            # figures/fig0-fig4 (PNG 300 dpi + PDF)

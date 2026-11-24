@@ -68,6 +68,15 @@ for all systems: this is what makes the comparison *joint and correlated*.
 9. **Polynomial-chaos surrogate** (`src/pce.py`, `src/surrogates_pce.py`): sparse degree-2 Legendre expansion fitted by
    Lasso, added to the surrogate stress-test; its Sobol indices follow analytically from the coefficients.
 
+10. **Explanations under correlated inputs** (`src/dependence.py`, `src/shapley_test.py`): the PV - wind model is reduced to
+    8 parameters and three assumed correlated pairs are imposed through a Gaussian copula (rho = 0, 0.3, 0.6, 0.9). The exact
+    answer is the Shapley effects (Owen 2014), estimated by nested Monte Carlo with exact conditional draws; the estimator is
+    validated on a linear-Gaussian model with an analytic answer and, at rho = 0, against the first- and total-order Sobol
+    indices. Graded against it: TreeSHAP (interventional and path-dependent, the default of `shap.TreeExplainer`,
+    summarised as mean|phi| and covariance shares), permutation importance, Sobol ignoring the dependence, and an analytic
+    linear rule. Caveat: Shapley effects are one definition of the 'right' answer; interventional SHAP answers a related but
+    different (marginal) question, so a gap is reported as 'which question each method answers', not only as an error.
+
 ## 4. Originality (checked in `docs/literature-review.md`; claims re-scoped there)
 Dependent sampling, comparison-focused sensitivity and SHAP-based sensitivity analysis in LCA already exist
 (see the review). What the study contributes:
