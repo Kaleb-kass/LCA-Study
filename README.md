@@ -45,6 +45,12 @@ Sources, licences and processing rules: [`docs/data-sources.md`](docs/data-sourc
 .\env\Scripts\python.exe src\calibrate_wind.py     # wind non-material uplift from Vestas LCAs
 .\env\Scripts\python.exe src\bw_models.py          # Brightway baseline + contribution, verified vs NumPy
 .\env\Scripts\python.exe src\analysis.py           # Monte Carlo, Sobol indices
+\env\Scripts\python.exe src\cancellation.py       # sharing factor, joint vs independent sampling
+\env\Scripts\python.exe src\tail.py               # tail sensitivity (threshold-excess Sobol)
+\env\Scripts\python.exe src\robustness.py         # robustness to the assumed spreads
+\env\Scripts\python.exe src\surrogates_pce.py     # polynomial-chaos surrogate added to the stress-test
+\env\Scripts\python.exe src\xai.py                # SHAP / permutation importance vs exact Sobol
+\env\Scripts\python.exe src\lit_search.py         # reproducible literature search (OpenAlex)
 .\env\Scripts\python.exe src\surrogates.py         # ML surrogate stress-test (slow)
 .\env\Scripts\python.exe src\figures.py            # figures/fig0-fig4 (PNG 300 dpi + PDF)
 .\env\Scripts\python.exe src\export_explorer.py    # data for the interactive explorer

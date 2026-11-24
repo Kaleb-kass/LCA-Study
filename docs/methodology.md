@@ -56,13 +56,26 @@ for all systems: this is what makes the comparison *joint and correlated*.
    each graded against the exact Sobol total-order shares (rank correlation, top-3 match, max share
    error, and the rank of the shared steel factor in the PV − wind comparison).
 
-## 4. Originality (to be confirmed by a short literature check before claiming it)
-1. A *joint, correlated* uncertainty comparison of the three technologies for Italy (shared background
-   samples, probability of rank reversal), instead of separate per-technology studies.
-2. A *stress-test of ML surrogates* against an exactly computable LCA model, including extrapolation and
-   sensitivity-index fidelity, which surrogate studies rarely report.
-3. Grading ML explanations (SHAP, permutation importance) against exact variance-based sensitivity
-   in an LCA model, including whether they detect uncertainty cancellation in a comparison.
+6. **Sharing factor** (`src/cancellation.py`): for two systems sharing parameter i with local sensitivities a_i, b_i,
+   R_i = (a_i - b_i)^2 / (a_i^2 + b_i^2) is the ratio of the variance it adds under shared vs independent draws.
+   R = 0 means perfect cancellation, 1 no effect of sharing, up to 2 amplification. The linearised variance shares of
+   PV - wind are checked against the exact first-order Sobol indices; the Monte Carlo is also run with independent
+   draws for the two systems.
+7. **Tail sensitivity** (`src/tail.py`): Sobol total-order indices of threshold-excess outputs (upper 10 % of PV and
+   wind; the 10 % of runs where PV is closest to wind), same parameter set as the whole-distribution analysis.
+8. **Robustness** (`src/robustness.py`): single-source spreads (assumption A1) narrowed, widened or made uniform;
+   all parametric spreads halved and doubled (lower bounds floored at 10 % of the central value).
+9. **Polynomial-chaos surrogate** (`src/pce.py`, `src/surrogates_pce.py`): sparse degree-2 Legendre expansion fitted by
+   Lasso, added to the surrogate stress-test; its Sobol indices follow analytically from the coefficients.
+
+## 4. Originality (checked in `docs/literature-review.md`; claims re-scoped there)
+Dependent sampling, comparison-focused sensitivity and SHAP-based sensitivity analysis in LCA already exist
+(see the review). What the study contributes:
+1. A joint-sampling, open-data case study of gas, wind and PV in Italy, with a Sobol decomposition of the
+   *difference* and a first-order sharing factor that predicts which shared parameters cancel.
+2. A controlled test of how faithfully SHAP and permutation importance reproduce exact Sobol shares in an LCA
+   model (Kim et al. 2025 use SHAP in LCA without this check).
+3. A stress-test of ML surrogates inside and outside their training range (no LCA study found; tentative).
 4. Fully open and reproducible (every number traceable to a script and an open source).
 
 **Utility PV, as built:** the silicon chain follows the IEA PVPS 2020 Chinese unit processes

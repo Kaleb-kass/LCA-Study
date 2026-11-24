@@ -120,21 +120,57 @@ def main():
     if sp.exists():
         p = pd.read_csv(sp)
         q = p[(p.target == "pv") & (p.n_train == 1000)].groupby(["model", "setting"]).rel_RMSE.mean()
-        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp")]:
+        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp"), ("polynomial chaos (deg 2)", "Pce")]:
             m[f"sur{key}In"] = pct(q.loc[(mod, "interpolation")], 1)
             m[f"sur{key}Out"] = pct(q.loc[(mod, "extrapolation")], 1)
         r2 = p[(p.target == "pv") & (p.n_train == 1000)].groupby(["model", "setting"]).R2.mean()
-        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp")]:
+        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp"), ("polynomial chaos (deg 2)", "Pce")]:
             m[f"sur{key}RsqIn"] = f2(r2.loc[(mod, "interpolation")])
             m[f"sur{key}RsqOut"] = f2(r2.loc[(mod, "extrapolation")])
-        m["surBestRsqIn"] = f2(max(r2.loc[(mod, "interpolation")] for mod in ["linear", "random forest", "gradient boosting", "gaussian process"]))
+        m["surBestRsqIn"] = f2(max(r2.loc[(mod, "interpolation")] for mod in ["linear", "random forest", "gradient boosting", "gaussian process", "polynomial chaos (deg 2)"]))
         ss = pd.read_csv(RES / "surrogate_sobol.csv")
         r = ss[(ss.target == "pv") & (ss.n_train == 1000)].groupby("model").max_abs_ST_error.mean()
-        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp")]:
+        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp"), ("polynomial chaos (deg 2)", "Pce")]:
             m[f"sur{key}StErr"] = f2(r.loc[mod])
 
+    # ---- cancellation rule, independent vs joint sampling
+    cx = pd.read_csv(RES / "cancellation.csv")
+    for p_, key in [("ef_steel", "Steel"), ("ef_aluminium", "Al"), ("ef_concrete", "Conc"), ("ef_polymer", "Pol"), ("ef_copper", "Cu")]:
+        m[f"shareR{key}"] = f"{cx.set_index('parameter').loc[p_, 'sharing_factor_R']:.3f}" if key == "Steel" else f2(cx.set_index("parameter").loc[p_, "sharing_factor_R"])
+    from scipy.stats import spearmanr
+    okc = cx.dropna(subset=["S1_exact_diff"])
+    m["linRho"] = f2(spearmanr(okc.lin_share_diff, okc.S1_exact_diff).statistic)
+    m["linMaxErr"] = f2(np.max(np.abs(okc.lin_share_diff - okc.S1_exact_diff.clip(lower=0))))
+    ij = pd.read_csv(RES / "independent_vs_joint.csv").set_index("sampling")
+    m["sdDiffJoint"] = f1(ij.iloc[0]["sd_pv_minus_wind"])
+    m["sdDiffInd"] = f1(ij.iloc[1]["sd_pv_minus_wind"])
+    m["sdDiffWiden"] = pct(ij.iloc[1]["sd_pv_minus_wind"] / ij.iloc[0]["sd_pv_minus_wind"] - 1)
+    m["pWindLtPvInd"] = pct(ij.iloc[1]["P(wind < PV)"], 1)
+
+    # ---- tail sensitivity
+    tl = pd.read_csv(RES / "tail_vs_mean.csv")
+    g_ = tl[(tl.target == "pv_minus_wind") & (tl.parameter == "lifetime_wind")].iloc[0]
+    m["tailWindLifeWhole"], m["tailWindLifeTail"] = f2(g_.ST_whole), f2(g_.ST_tail)
+    m["tailRhoMin"] = f2(min(spearmanr(d_.ST_whole.fillna(0), d_.ST_tail).statistic for _, d_ in tl.groupby("target")))
+
+    # ---- robustness table
+    rb = pd.read_csv(RES / "robustness.csv")
+    m["robPmin"], m["robPmax"] = pct(rb["P(wind<PV)"].min(), 1), pct(rb["P(wind<PV)"].max(), 1)
+    m["robSteelDiffMax"] = f2(rb.ST_steel_diff.max())
+    label = {"baseline": "Baseline", "A1 spread +/-10%": r"Single-source spread $\pm$10\,\%",
+             "A1 spread +/-40%": r"Single-source spread $\pm$40\,\%", "A1 uniform +/-20%": r"Single-source uniform $\pm$20\,\%",
+             "all spreads x0.5": r"All spreads $\times$0.5", "all spreads x2": r"All spreads $\times$2"}
+    lines_rb = []
+    for _, row in rb.iterrows():
+        lines_rb.append(f"{label[row['scenario']]} & {pct(row['P(wind<PV)'], 1)} & "
+                        f"{row['pv_median']:.1f} ({row['pv_p2.5']:.1f}--{row['pv_p97.5']:.1f}) & "
+                        f"{row['ST_steel_wind']:.2f} / {row['ST_steel_pv']:.2f} / {row['ST_steel_diff']:.2f} " + chr(92) * 2)
+    # the closing rule is written here: a \bottomrule placed after \input in the table raises 'Misplaced \noalign'
+    lines_rb.append(chr(92) + "bottomrule")
+    (OUT / "robustness_table.tex").write_text("\n".join(lines_rb) + "\n", encoding="utf-8")
+
     all_keys = ["surLinIn", "surLinOut", "surRfIn", "surRfOut", "surGbIn", "surGbOut", "surGpIn", "surGpOut",
-                "surLinStErr", "surRfStErr", "surGbStErr", "surGpStErr",
+                "surLinStErr", "surRfStErr", "surGbStErr", "surGpStErr", "surPceIn", "surPceOut", "surPceStErr", "surPceRsqIn", "surPceRsqOut",
                 "surLinRsqIn", "surLinRsqOut", "surRfRsqIn", "surRfRsqOut", "surGbRsqIn", "surGbRsqOut", "surGpRsqIn", "surGpRsqOut", "surBestRsqIn"]
     lines = ["% Generated by src/report_numbers.py -- do not edit by hand"]
     for k in sorted(set(m) | set(all_keys)):

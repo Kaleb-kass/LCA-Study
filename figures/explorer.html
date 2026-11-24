@@ -178,6 +178,18 @@ footer a { color: inherit; }
     </div>
   </section>
   <section>
+    <h2>Why does a shared uncertainty cancel?</h2>
+    <p class="sub">When PV and wind share one background factor, the factor adds variance
+      (a&nbsp;&minus;&nbsp;b)&sup2; to their difference instead of a&sup2;&nbsp;+&nbsp;b&sup2;, where a and b are the two
+      systems' absolute sensitivities. The <b>sharing factor</b> R = (a&minus;b)&sup2;/(a&sup2;+b&sup2;) is 0 for perfect
+      cancellation and 1 when sharing changes nothing.</p>
+    <div class="card">
+      <div id="cancel" class="plot" style="height:300px" role="img" aria-label="Sharing factor per shared parameter"></div>
+      <div class="callout" id="cancelNote"></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Can machine learning explain it?</h2>
     <p class="sub">A gradient-boosting surrogate trained on 1,000 model runs, explained with SHAP and permutation
       importance. Grey bars are the exact answer (Sobol). The ML explanations find the right drivers, but their
@@ -484,6 +496,23 @@ footer a { color: inherit; }
   }
   document.getElementById("sobolSel").addEventListener("change", drawSobol);
 
+  // ---------- sharing factor ----------
+  const CNICE = { ef_steel: "Steel", ef_aluminium: "Aluminium", ef_concrete: "Concrete", ef_polymer: "Polymers", ef_copper: "Copper" };
+  function drawCancel() {
+    const c = D.cancel; if (!c) return;
+    const lay = Object.assign(base(), { margin: { l: 110, r: 30, t: 20, b: 50 }, showlegend: false });
+    lay.xaxis = Object.assign(lay.xaxis, { range: [0, 1.15], title: { text: "sharing factor R (1 = sharing changes nothing)" } });
+    lay.yaxis = Object.assign(lay.yaxis, { showgrid: false, tickfont: { size: 12, color: css("--ink") } });
+    lay.shapes = [{ type: "line", x0: 1, x1: 1, y0: -0.5, y1: c.parameter.length - 0.5, line: { color: css("--muted"), dash: "dash", width: 1.2 } }];
+    Plotly.react("cancel", [{ type: "bar", orientation: "h", y: c.parameter.map(p => CNICE[p] || p), x: c.R,
+      marker: { color: css("--gap") }, text: c.R.map(v => v < 0.01 ? v.toFixed(3) : v.toFixed(2)), textposition: "outside", cliponaxis: false,
+      hovertemplate: "%{y}: R = <b>%{x:.3f}</b><extra></extra>" }], lay, cfg);
+    document.getElementById("cancelNote").textContent =
+      `Ignoring the sharing (independent draws for the two systems) would widen the PV − wind difference from SD ${c.sdJoint.toFixed(1)} to ` +
+      `${c.sdInd.toFixed(1)} g CO₂e/kWh (+${((c.sdInd / c.sdJoint - 1) * 100).toFixed(0)}%) and lower the probability that wind beats PV from ` +
+      `${(c.pJoint * 100).toFixed(1)}% to ${(c.pInd * 100).toFixed(1)}%.`;
+  }
+
   // ---------- explainable ML ----------
   const MCOL = { "mean|SHAP|": "#eda100", "SHAP variance": "#e87ba4", "permutation": "#008300" };
   function drawXai() {
@@ -508,7 +537,7 @@ footer a { color: inherit; }
 
   // ---------- wiring ----------
   let selected;
-  function drawAll() { drawMap(selected); drawRegions(); update(); drawDist(); drawSobol(); drawXai(); }
+  function drawAll() { drawMap(selected); drawRegions(); update(); drawDist(); drawSobol(); drawCancel(); drawXai(); }
   siteInfo();
   drawAll();
   document.getElementById("map").on("plotly_click", ev => {

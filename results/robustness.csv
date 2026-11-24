@@ -1,0 +1,7 @@
+scenario,gas_median,gas_p2.5,gas_p97.5,pv_median,pv_p2.5,pv_p97.5,wind_median,wind_p2.5,wind_p97.5,P(wind<PV),ST_steel_wind,ST_steel_pv,ST_steel_diff,top3_diff
+baseline,473.4,434.6,516.1,25.25,18.1,38.35,14.81,9.694,21.05,0.995,0.4123,0.1919,0.02619,"steel_mount, irradiation, lifetime_wind"
+A1 spread +/-10%,473.4,434.6,516.1,25.26,18.12,38.32,14.81,9.677,21.02,0.9952,0.4128,0.192,0.0262,"steel_mount, irradiation, lifetime_wind"
+A1 spread +/-40%,473.4,434.6,516.1,25.25,18.13,38.3,14.82,9.708,21.09,0.9948,0.4102,0.1916,0.02613,"steel_mount, irradiation, lifetime_wind"
+A1 uniform +/-20%,473.4,434.6,516.1,25.25,18.12,38.32,14.81,9.677,21.07,0.9949,0.4116,0.1918,0.02617,"steel_mount, irradiation, lifetime_wind"
+all spreads x0.5,471.8,448.4,495.3,25.06,20.2,34.37,16.11,12.72,19.96,0.9995,0.2711,0.08801,0.00392,"irradiation, steel_mount, lifetime_wind"
+all spreads x2,481.7,416.9,560.9,27.6,16.16,58.42,13.66,6.812,25.16,0.9704,0.3508,0.1791,0.08424,"steel_mount, lifetime_wind, irradiation"

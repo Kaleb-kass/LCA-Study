@@ -38,8 +38,10 @@ below PV in \pWindLtPv\ of runs, but this depends on a dated PV mounting-structu
 structure four times lighter the figure falls to \pWindLtPvQuarterMount. Sobol indices computed for the
 \emph{difference} between PV and wind show that a shared uncertainty can dominate each result yet cancel in
 the comparison: the steel emission factor has a total-order index of \stWindSteel\ for wind and \stPvSteel\ for
-PV, but only \stPvMinuswindSteel\ for their difference. We then use the exact model as ground truth for
-machine learning. Four surrogates of the PV model reach at best $R^2=\surBestRsqIn$ with 1{,}000 training runs
+PV, but only \stPvMinuswindSteel\ for their difference. A first-order sharing factor
+$R=(a-b)^2/(a^2+b^2)$ explains this ($R=\shareRSteel$ for steel) and predicts the exact first-order shares
+($\rho=\linRho$). We then use the exact model as ground truth for
+machine learning. Five surrogates of the PV model reach at best $R^2=\surBestRsqIn$ with 1{,}000 training runs
 and lose accuracy outside their training range, most for the flexible models. SHAP and permutation
 importance identify the right top drivers (Spearman $\rho=\xaiRhoMin$--$\xaiRhoMax$) but misstate their
 variance shares by up to \xaiMaxErrGbm. An interactive explorer accompanies the paper as supplementary
@@ -52,7 +54,7 @@ material.
 
 \begin{highlights}
 \item Open-data LCA of gas, wind and PV in Italy with a joint Monte Carlo of 10,000 runs
-\item Shared steel uncertainty drives each system but cancels in the PV--wind comparison
+\item Shared steel uncertainty cancels in the PV--wind comparison; a simple rule predicts it
 \item Wind beats PV in \pWindLtPv\ of runs; a lighter PV mounting structure narrows this to \pWindLtPvQuarterMount
 \item SHAP and permutation importance rank drivers well but misjudge their true weights
 \item Flexible ML surrogates degrade outside their training range; the linear one does not
@@ -85,9 +87,10 @@ This study addresses these gaps with a deliberately compact, fully open model of
 which the exact answer is always available. Its contributions are: (i)~a joint-sampling case study of gas, wind
 and PV in Italy with open data only, including a Sobol decomposition of the \emph{difference} between
 technologies that quantifies, parameter by parameter, how much of the importance of a shared uncertainty
-disappears in the comparison; (ii)~a controlled test of how faithfully SHAP and permutation importance reproduce
+disappears in the comparison, together with a first-order sharing factor that predicts which parameters cancel;
+(ii)~a controlled test of how faithfully SHAP and permutation importance reproduce
 exact Sobol shares, motivated by the recent use of SHAP for LCA sensitivity analysis \citep{kim2025}; and
-(iii)~a stress-test of four ML surrogates inside and outside their training range. These claims rest on a
+(iii)~a stress-test of five ML surrogates inside and outside their training range. These claims rest on a
 documented but single-index literature search (protocol in the project repository). All results are
 reproducible from the project repository, and an interactive explorer allows readers to vary the key
 assumptions themselves.
@@ -174,8 +177,27 @@ estimator of Jansen \citep{jansen1999} (8{,}192 base samples, bootstrap confiden
 implementation reproduces the analytic indices of the Ishigami function \citep{ishigami1990} within 0.02. Indices
 are computed for each system and for the difference PV$-$wind.
 
+\subsection{Sharing factor, tail sensitivity and robustness checks}
+Consider two systems $A$ and $B$ that depend on the same parameter $\theta_i$, with local sensitivities
+$a_i=\partial A/\partial\theta_i$ and $b_i=\partial B/\partial\theta_i$ and standard deviation $\sigma_i$. To first
+order and for independent inputs, the variance that $\theta_i$ adds to the difference $A-B$ is
+$(a_i-b_i)^2\sigma_i^2$ if both systems share one draw and $(a_i^2+b_i^2)\sigma_i^2$ if they draw independently.
+Their ratio, the \emph{sharing factor} $R_i=(a_i-b_i)^2/(a_i^2+b_i^2)$, is 0 for perfect cancellation, 1 when
+sharing changes nothing (an unshared parameter) and up to 2 when the sensitivities have opposite signs.
+Sensitivities are central finite differences at the baseline; the linearised shares of the variance of PV$-$wind
+are compared with the exact first-order Sobol indices, and the Monte Carlo is repeated with independent draws for
+the two systems.
+
+\emph{Tail sensitivity.} Sobol total-order indices are computed for threshold-excess outputs,
+$\max(y-q_{90},0)$ for wind and PV, and $\max(q_{10}(D)-D,0)$ with $D=\mathrm{PV}-\mathrm{wind}$, using the same
+parameters as the whole-distribution analysis (16{,}384 base samples). \emph{Robustness.} The spreads of
+single-source factors (assumption A1: $\pm20\,\%$ triangular) are narrowed, widened or made uniform, and all
+parametric spreads are halved and doubled (scaled lower bounds are floored at 10\,\% of the central value), and the
+medians, P(wind$<$PV) and the steel index are recomputed.
+
 \subsection{Surrogate stress-test and explainable ML}
-Four surrogates (linear regression, random forest \citep{breiman2001rf}, gradient boosting and Gaussian process;
+Five surrogates (linear regression, a sparse degree-2 polynomial-chaos expansion in an orthonormal Legendre basis
+fitted by Lasso, random forest \citep{breiman2001rf}, gradient boosting and Gaussian process;
 scikit-learn \citep{pedregosa2011sklearn}) are trained on 100--1{,}000 runs and tested (a)~inside the training
 range, (b)~outside it (trained on the central 80\,\% of every parameter's quantile range, tested where at least
 one parameter lies outside), and (c)~on the Sobol indices they imply. Separately, gradient-boosting and
@@ -251,13 +273,65 @@ driven by PV mounting steel (\stPvMinuswindMount), PV irradiation (\stPvMinuswin
 \label{fig:sobol}
 \end{figure*}
 
+\subsection{Why shared parameters cancel}
+The sharing factor (Fig.~\ref{fig:cancel}a) is \shareRSteel\ for steel, because PV and wind have almost the same
+absolute sensitivity to the steel factor and a common draw moves both together; it is \shareRPol\ for polymers,
+\shareRCu\ for copper, \shareRAl\ for aluminium and \shareRConc\ for concrete. Linearised variance shares of
+PV$-$wind predict the exact first-order Sobol indices with Spearman $\rho=\linRho$ and a largest error of
+\linMaxErr; the main deviation is wind lifetime, whose effect is non-linear (Fig.~\ref{fig:cancel}b). Ignoring the
+sharing would widen the PV$-$wind difference by \sdDiffWiden\ (standard deviation \sdDiffInd\ instead of
+\sdDiffJoint~\gwp) and lower P(wind$<$PV) from \pWindLtPv\ to \pWindLtPvInd\ (Fig.~\ref{fig:cancel}c). The rule is
+elementary, but it turns the cancellation from an observation into a prediction that can be made before any Sobol
+analysis: shared parameters matter for a decision only where the absolute sensitivities of the two systems differ.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.95\textwidth]{fig6_cancellation.pdf}
+\caption{(a) Sharing factor of the parameters used by both PV and wind. (b) Linearised share of the variance of PV$-$wind predicted by the rule against the exact first-order Sobol index. (c) Distribution of PV$-$wind with shared and with independent draws.}
+\label{fig:cancel}
+\end{figure*}
+
+\subsection{Tail sensitivity}
+The parameters that matter in the tail are the same as for the whole distribution (Spearman $\geq\tailRhoMin$),
+but their weights shift (Fig.~\ref{fig:tail}). The clearest change is for the runs in which PV comes closest to
+wind: the total-order index of wind lifetime rises from \tailWindLifeWhole\ to \tailWindLifeTail, because a
+long-lived wind plant is what narrows the gap. An analysis of the average therefore understates the parameter that
+matters most for the closest calls.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.95\textwidth]{fig7_tail.pdf}
+\caption{Total-order Sobol indices of threshold-excess outputs (tail) compared with the whole-distribution indices.}
+\label{fig:tail}
+\end{figure*}
+
+\subsection{Robustness to the distributional assumptions}
+Narrowing, widening or changing the shape of the spread assumed for single-source factors (glass, glass fibre,
+copper) leaves every result in Table~\ref{tab:robust} unchanged to the digits shown, because these factors
+contribute little. Halving all spreads raises P(wind$<$PV) to \robPmax; doubling them lowers it to \robPmin\ and
+raises the steel index of the difference to \robSteelDiffMax, so cancellation weakens but persists. The same three
+parameters remain the main drivers of the difference in every scenario (PV mounting steel, site irradiation and
+wind lifetime); only their order changes.
+
+\begin{table*}[t]
+\centering\small
+\caption{Robustness of the main conclusions to the assumed spreads. Last column: Sobol total-order index of the steel factor for wind / PV / PV$-$wind.}
+\label{tab:robust}
+\begin{tabular}{lccc}
+\toprule
+Scenario & P(wind$<$PV) & PV median (95\,\% interval), \gwp & Steel index \\
+\midrule
+\input{generated/robustness_table.tex}
+\end{tabular}
+\end{table*}
+
 \subsection{Surrogate stress-test}
 With 1{,}000 training runs on the 32-parameter PV model, no surrogate exceeded $R^2=\surBestRsqIn$ inside the
 training range (Fig.~\ref{fig:surr}); the relative RMSE was \surGbIn\ for gradient boosting, \surGpIn\ for the
 Gaussian process, \surLinIn\ for linear regression and \surRfIn\ for random forest. Outside the training range
 the flexible models lost most: $R^2$ fell from \surGbRsqIn\ to \surGbRsqOut\ (gradient boosting), from \surRfRsqIn\ to
 \surRfRsqOut\ (random forest) and from \surGpRsqIn\ to \surGpRsqOut\ (Gaussian process), whereas the linear model
-changed little (\surLinRsqIn\ to \surLinRsqOut). The largest error in a total-order index implied by a surrogate
+changed little (\surLinRsqIn\ to \surLinRsqOut). The sparse polynomial-chaos surrogate behaved like the linear one
+($R^2$ \surPceRsqIn\ to \surPceRsqOut; relative RMSE \surPceIn\ to \surPceOut), with the advantage that its Sobol
+indices follow analytically from the coefficients (they agreed with sampled indices within 0.013). The largest error in a total-order index implied by a surrogate
 ranged from \surGbStErr\ (gradient boosting) to \surRfStErr\ (random forest). A surrogate-derived sensitivity
 analysis is therefore only as reliable as the surrogate itself, and the near-linear structure of the model
 explains why the linear baseline is hard to beat.
@@ -304,7 +378,9 @@ largest single PV driver; (iii)~several background factors are single values fro
 secondary listings (concrete, glass, PET), given an assumed $\pm20\,\%$ triangular spread when no range was
 available; (iv)~the wind uplift is calibrated on one manufacturer's LCAs; (v)~the Italian wind capacity factor
 is a fleet average, conservative for new plants; (vi)~process chemicals, metallisation pastes, transport in the
-silicon chain and gas-plant construction are cut off; (vii)~Italy's LNG share is not modelled separately. None
+silicon chain and gas-plant construction are cut off; (vii)~Italy's LNG share is not modelled separately; (viii)~the sharing rule is first-order and assumes
+independent inputs, so it is least accurate for strongly non-linear parameters such as lifetimes, and the
+degree-2 polynomial surrogate cannot capture the ratio structure of the model. None
 of these changes the gas-versus-renewables conclusion; (ii) affects the certainty of the PV-versus-wind ranking.
 
 %% ------------------------------------------------------------------------------------------------
@@ -312,7 +388,8 @@ of these changes the gas-versus-renewables conclusion; (ii) affects the certaint
 With open data alone, a compact parametric LCA reproduces the IPCC ranges for gas, wind and PV in Italy and shows
 that renewables emit one to two orders of magnitude less than gas under all sampled uncertainty. Sampling the
 technologies jointly reveals that uncertainties shared between them can dominate each result yet barely affect
-the comparison, which is what decisions depend on. ML surrogates and their explanations are useful for ranking
+the comparison, which is what decisions depend on; a first-order sharing factor predicts which ones, and the
+conclusions hold when the assumed spreads are halved or doubled. ML surrogates and their explanations are useful for ranking
 drivers but should not be trusted for the size of their contributions, or outside their training range, without
 an exact check.
 

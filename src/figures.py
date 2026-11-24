@@ -214,8 +214,8 @@ def fig_sobol():
 def fig_surrogates():
     perf = pd.read_csv(RES / "surrogate_performance.csv")
     sens = pd.read_csv(RES / "surrogate_sobol.csv")
-    models = ["linear", "random forest", "gradient boosting", "gaussian process"]
-    mcol = dict(zip(models, [PALETTE[0], PALETTE[1], PALETTE[2], PALETTE[3]]))
+    models = ["linear", "polynomial chaos (deg 2)", "random forest", "gradient boosting", "gaussian process"]
+    mcol = dict(zip(models, [PALETTE[0], PALETTE[6], PALETTE[1], PALETTE[2], PALETTE[3]]))
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.8), sharex=True)
     panels = [("interpolation", "Inside the training range"), ("extrapolation", "Outside the training range")]
     for ax, (setting, title) in zip(axes[:2], panels):
@@ -248,8 +248,8 @@ def fig_surrogates():
         ax.set_xlabel("training runs")
         ax.spines["left"].set_visible(True)
     axes[2].legend(fontsize=8.5, loc="upper right")
-    headline(fig, "Flexible surrogates lose the most outside their training range; the linear one barely changes",
-             "Utility PV: four surrogates trained on 100–1000 model runs, tested against the exact model "
+    headline(fig, "Tree and kernel surrogates lose the most outside their training range; linear and polynomial barely change",
+             "Utility PV: five surrogates trained on 100–1000 model runs, tested against the exact model "
              "(mean of 3 repetitions)")
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "fig4_surrogates")
@@ -414,6 +414,98 @@ def _draw_flow(stages, ncols, s, name, heading=True):
     save(fig, name)
 
 
+# ---------------------------------------------------------------- Figure 6: why shared parameters cancel
+SHARED_NAMES = {"ef_steel": "Steel", "ef_aluminium": "Aluminium", "ef_concrete": "Concrete", "ef_polymer": "Polymers",
+                "ef_copper": "Copper"}
+
+
+def fig_cancellation():
+    import model
+    import params
+    import analysis
+    from scipy.stats import spearmanr
+
+    c = pd.read_csv(RES / "cancellation.csv")
+    sh = c[c.shared].sort_values("sharing_factor_R", ascending=False)
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.0), gridspec_kw={"width_ratios": [0.9, 1.0, 1.15]})
+    ax = axes[0]
+    y = np.arange(len(sh))
+    ax.barh(y, sh.sharing_factor_R, color=COL["pv_minus_wind"], height=0.55)
+    ax.axvline(1, color=INK2, linewidth=0.9, linestyle="--")
+    for yy, v in zip(y, sh.sharing_factor_R):
+        ax.text(v + 0.02, yy, f"{v:.3f}" if v < 0.01 else f"{v:.2f}", va="center", fontsize=9.5)
+    ax.set_yticks(y, [SHARED_NAMES.get(p, p) for p in sh.parameter], fontsize=10, color=INK)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 1.75)
+    ax.set_xlabel("sharing factor  R = (a − b)² / (a² + b²)")
+    ax.grid(axis="y", visible=False)
+    ax.text(1.04, (len(sh) - 1) / 2, "R = 1:\nsharing\nchanges\nnothing", fontsize=8, color=INK2, ha="left", va="center")
+    ax.set_title("a  Shared factors cancel when a ≈ b", fontsize=10.5)
+    ax = axes[1]
+    d = c.dropna(subset=["S1_exact_diff"])
+    ax.plot([0, 0.5], [0, 0.5], color=GRID, linewidth=1.5, zorder=1)
+    ax.scatter(d.S1_exact_diff.clip(lower=0), d.lin_share_diff, s=36, color=COL["pv_minus_wind"], edgecolor=SURFACE, zorder=3)
+    for r in d[d.lin_share_diff > 0.03].itertuples():
+        ax.annotate(NICE_P.get(r.parameter, r.parameter), (max(r.S1_exact_diff, 0), r.lin_share_diff), xytext=(6, -3),
+                    textcoords="offset points", fontsize=8, color=INK2)
+    rho = spearmanr(d.lin_share_diff, d.S1_exact_diff).statistic
+    ax.text(0.02, 0.97, f"Spearman ρ = {rho:.2f}", transform=ax.transAxes, va="top", fontsize=9.5)
+    ax.set_xlim(0, 0.5)
+    ax.set_ylim(0, 0.5)
+    ax.set_xlabel("exact first-order Sobol index of PV − wind")
+    ax.set_ylabel("linearised share from the rule")
+    ax.set_title("b  The rule predicts the exact shares", fontsize=10.5)
+    ax = axes[2]
+    n = analysis.N_MC
+    s1 = params.sample(n, np.random.default_rng(analysis.SEED))
+    s2 = params.sample(n, np.random.default_rng(analysis.SEED + 7))
+    pv = np.asarray(model.totals(s1)["pv"]) * 1000
+    dj = pv - np.asarray(model.totals(s1)["wind"]) * 1000
+    di = pv - np.asarray(model.totals(s2)["wind"]) * 1000
+    bins = np.linspace(-4, 40, 75)
+    ax.hist(dj, bins, color=COL["pv_minus_wind"], alpha=0.6, label=f"joint: SD {dj.std():.1f}, P(wind < PV) = {np.mean(dj > 0):.1%}")
+    ax.hist(di, bins, histtype="step", color=INK, linewidth=1.5, label=f"independent: SD {di.std():.1f}, P = {np.mean(di > 0):.1%}")
+    ax.axvline(0, color=INK2, linewidth=0.9)
+    ax.set_yticks([])
+    ax.set_xlabel("PV − wind  (g CO₂e/kWh)")
+    ax.legend(loc="upper right", fontsize=8.5)
+    ax.set_title("c  Ignoring sharing widens the difference", fontsize=10.5)
+    ax.grid(axis="y", visible=False)
+    headline(fig, "A first-order rule tells which shared uncertainties cancel in a comparison",
+             "Sharing factor R compares the variance a parameter adds when two systems share one draw (a − b)² with "
+             "independent draws (a² + b²); a, b = absolute sensitivities of the two systems")
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    save(fig, "fig6_cancellation")
+
+
+# ---------------------------------------------------------------- Figure 7: tail sensitivity
+def fig_tail():
+    t = pd.read_csv(RES / "tail_vs_mean.csv")
+    spec = [("wind", "Onshore wind: upper 10 % of runs", COL["wind"]), ("pv", "Utility PV: upper 10 % of runs", COL["pv"]),
+            ("pv_minus_wind", "PV − wind: the 10 % of runs closest to wind", COL["pv_minus_wind"])]
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.9))
+    for ax, (key, title, col) in zip(axes, spec):
+        d = t[t.target == key].copy()
+        d["m"] = d[["ST_whole", "ST_tail"]].max(axis=1)
+        d = d.sort_values("m", ascending=False).head(6).iloc[::-1]
+        y = np.arange(len(d))
+        ax.hlines(y, d.ST_whole, d.ST_tail, color=GRID, linewidth=3, zorder=1)
+        ax.plot(d.ST_whole, y, "o", color=MUTED, markersize=8, markeredgecolor=SURFACE, label="whole distribution", zorder=2)
+        ax.plot(d.ST_tail, y, "o", color=col, markersize=9, markeredgecolor=SURFACE, label="tail", zorder=3)
+        ax.set_yticks(y, [NICE_P.get(p, p) for p in d.parameter], fontsize=9, color=INK)
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlim(0, 0.95)
+        ax.set_xlabel("Sobol total-order index")
+        ax.set_title(title, fontsize=10)
+        ax.grid(axis="y", visible=False)
+    axes[0].legend(loc="lower right", fontsize=8.5)
+    headline(fig, "The tail has the same culprits, with different weights",
+             "Total-order indices of threshold-excess outputs (zero outside the tail) vs the whole distribution; "
+             "wind lifetime matters far more where PV comes closest to wind")
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    save(fig, "fig7_tail")
+
+
 # ---------------------------------------------------------------- Graphical abstract (13 x 5 cm ratio)
 def fig_graphical_abstract():
     mc = pd.read_csv(RES / "mc_totals.csv")
@@ -466,6 +558,10 @@ def fig_graphical_abstract():
 if __name__ == "__main__":
     fig_flowchart()
     fig_graphical_abstract()
+    if (RES / "cancellation.csv").exists():
+        fig_cancellation()
+    if (RES / "tail_vs_mean.csv").exists():
+        fig_tail()
     if (RES / "xai_shares.csv").exists():
         fig_xai()
     fig_summary_card()

@@ -95,8 +95,9 @@ def evaluate(target, u: np.ndarray, names: list[str]) -> np.ndarray:
     return np.asarray(target(p))
 
 
-def run_sobol(name, target) -> pd.DataFrame:
-    names = influential(target, params.uncertain_names())
+def run_sobol(name, target, names=None) -> pd.DataFrame:
+    """Sobol indices of `target`. `names`: parameters to vary; by default those that move the output on their own."""
+    names = names or influential(target, params.uncertain_names())
     rng = np.random.default_rng(SEED + 1)
     a, b, ab = sobol.saltelli_matrices(N_SOBOL, len(names), rng)
     f = lambda u: evaluate(target, u, names)  # noqa: E731

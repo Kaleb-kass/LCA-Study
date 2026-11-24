@@ -78,6 +78,14 @@ def main():
         s = pd.read_csv(RES / "xai_summary.csv")
         s = s[(s.model == "gradient boosting") & (s.n_train == 1000)]
         data["xaiSummary"] = s[["target", "method", "spearman", "max_abs_share_error"]].round(3).to_dict(orient="records")
+    canc = pd.read_csv(RES / "cancellation.csv")
+    shared = canc[canc.shared].sort_values("sharing_factor_R")
+    ij = pd.read_csv(RES / "independent_vs_joint.csv")
+    data["cancel"] = {
+        "parameter": shared.parameter.tolist(), "R": shared.sharing_factor_R.round(4).tolist(),
+        "sdJoint": float(ij.iloc[0]["sd_pv_minus_wind"]), "sdInd": float(ij.iloc[1]["sd_pv_minus_wind"]),
+        "pJoint": float(ij.iloc[0]["P(wind < PV)"]), "pInd": float(ij.iloc[1]["P(wind < PV)"]),
+    }
     out = ROOT / "figures" / "explorer_data.js"
     out.write_text("window.LCA_DATA = " + json.dumps(data, allow_nan=False) + ";\n", encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size/1e3:.0f} kB)")

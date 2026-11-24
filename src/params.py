@@ -24,8 +24,17 @@ PROCESSED = ROOT / "data" / "processed"
 PARAMS_CSV = PROCESSED / "parameters.csv"
 
 
+_TABLE_OVERRIDE = None
+
+
+def use_table(table) -> None:
+    """Temporarily replace the parameter table in memory (robustness checks); use_table(None) restores the file."""
+    global _TABLE_OVERRIDE
+    _TABLE_OVERRIDE = table
+
+
 def load_table() -> pd.DataFrame:
-    return pd.read_csv(PARAMS_CSV)
+    return _TABLE_OVERRIDE.copy() if _TABLE_OVERRIDE is not None else pd.read_csv(PARAMS_CSV)
 
 
 def _read_data(spec: str) -> np.ndarray:
