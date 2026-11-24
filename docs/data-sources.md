@@ -139,7 +139,7 @@ These are shared across systems and sampled once per Monte Carlo run (section 2)
 | `src/bw_foundation.py` | GHG Protocol AR6 GWP table | Brightway biosphere + GWP100 method (from `gwp100_ar6.csv`) | Done, self-test passes |
 | `src/data/eurostat.py` | Eurostat `nrg_inf_epcrw`, `nrg_bal_peh` | `eurostat_it_capacity_factors.csv` (wind, PV, by year, mid-year capacity) | Done |
 | `src/data/ember.py` | Ember yearly global CSV | `ember_grid_co2_intensity.csv` (China, Italy, World and others) | Done; direct vs life cycle still to confirm |
-| `src/data/pvgis.py` | PVGIS 5.3 + GISCO NUTS-2 | `pvgis_it_yield.csv` (0.25-degree grid, loss = 0) | Running |
+| `src/data/pvgis.py` | PVGIS 5.3 + GISCO NUTS-2 | `pvgis_it_yield.csv` (0.25-degree grid, loss = 0) | Done: 527 points, 0 failed |
 
 **PV source decision:** the IEA PVPS **2020** report (T12-19:2020) replaces the 2026 edition, whose
 licence forbids text- and data-mining. See `decision-log.md`.
