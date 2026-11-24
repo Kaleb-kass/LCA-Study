@@ -14,7 +14,15 @@
 \graphicspath{{../figures/}}
 \input{generated/numbers.tex}
 \newcommand{\gwp}{g\,CO$_2$-eq/kWh}
-\journal{Journal of Cleaner Production}
+% Footer of the first page: replaces the class default "Preprint submitted to <journal>"
+% (layout follows the Elsevier format used for the Journal of Cleaner Production; nothing has been submitted)
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape Preprint, not yet peer reviewed\hfill\today}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
 
 \begin{document}
 
