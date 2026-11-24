@@ -66,3 +66,11 @@ More folders (`data/`, `results/`, `figures/`, `report/`, `notebooks/`) are crea
 ## Rules in short
 Separate environment; no invented numbers; licensed data (ecoinvent) is never committed or published;
 ask before publishing anything.
+
+## Build the report (LaTeX -> PDF)
+The report source is `report/main.tex`; every number in it is generated from `results/` by
+`src/report_numbers.py`. Compiler: portable Tectonic in `tools/` (not committed; re-download from the
+official GitHub release, version 0.17.0, if missing).
+```powershell
+powershell -ExecutionPolicy Bypass -File report\build.ps1      # writes report\main.pdf
+```

@@ -53,6 +53,23 @@ def monte_carlo() -> pd.DataFrame:
     return df
 
 
+def sensitivity_mounting(scales=(0.25, 0.5, 0.75, 1.0)) -> pd.DataFrame:
+    """What-if: the only open ground-mount inventory (IEA PVPS 2020, Table 36, Mont Soleil) is a heavy,
+    dated structure. Scale its steel and concrete per m2 and re-run the joint Monte Carlo (same draws)."""
+    s = params.sample(N_MC, np.random.default_rng(SEED))
+    rows = []
+    for k in scales:
+        p = dict(s, steel_mount=s["steel_mount"] * k, concrete_mount=s["concrete_mount"] * k)
+        t = model.totals(p)
+        pv, wind = np.asarray(t["pv"]) * 1000, np.asarray(t["wind"]) * 1000
+        rows.append({"mounting_scale": k, "pv_median": np.median(pv), "pv_p2.5": np.percentile(pv, 2.5),
+                     "pv_p97.5": np.percentile(pv, 97.5), "P(wind < pv)": float(np.mean(wind < pv))})
+    df = pd.DataFrame(rows)
+    df.to_csv(RESULTS / "sensitivity_mounting.csv", index=False, float_format="%.4g")
+    print(df.round(3).to_string(index=False))
+    return df
+
+
 def _base(n: int) -> dict:
     """Central values broadcast to n runs (wind plant: index 0, overwritten when wind_model varies)."""
     c = params.central()
@@ -96,5 +113,6 @@ def run_sobol(name, target) -> pd.DataFrame:
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
     print("== Monte Carlo"); monte_carlo()
+    print("\n== Mounting-structure what-if"); sensitivity_mounting()
     for nm, tg in TARGETS.items():
         run_sobol(nm, tg)

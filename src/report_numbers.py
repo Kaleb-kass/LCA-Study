@@ -1,0 +1,164 @@
+"""Generate LaTeX macros and tables for the report from results/*.csv and parameters.csv.
+
+Every number in report/main.tex comes from a macro defined here, so the PDF is traceable to the
+scripts and can be regenerated with one command. Missing results produce a visible 'pending' marker.
+
+Run:  .\\env\\Scripts\\python.exe src\\report_numbers.py
+Writes report/generated/numbers.tex, report/generated/parameters_table.tex
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+OUT = ROOT / "report" / "generated"
+PENDING = r"\textbf{[pending]}"
+
+
+def f0(x):
+    return f"{x:,.0f}"
+
+
+def f1(x):
+    return f"{x:,.1f}"
+
+
+def f2(x):
+    return f"{x:.2f}"
+
+
+def pct(x, d=0):
+    return f"{100 * x:.{d}f}\\,\\%"
+
+
+def tex_escape(s: str) -> str:
+    s = str(s)
+    for a, b in [("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"),
+                 ("_", r"\_"), ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\^{}"),
+                 ("–", "--"), ("—", "---"), (">=", r"$\geq$"), ("<=", r"$\leq$")]:
+        s = s.replace(a, b)
+    return s
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    m = {}
+    s = pd.read_csv(RES / "mc_summary.csv").set_index("system")
+    for k in ("gas", "wind", "pv"):
+        m[f"{k}Median"] = f0(s.loc[k, "50%"]) if k == "gas" else f1(s.loc[k, "50%"])
+        m[f"{k}Lo"] = f0(s.loc[k, "2.5%"]) if k == "gas" else f1(s.loc[k, "2.5%"])
+        m[f"{k}Hi"] = f0(s.loc[k, "97.5%"]) if k == "gas" else f1(s.loc[k, "97.5%"])
+    m["gasOverPv"] = f0(s.loc["gas", "50%"] / s.loc["pv", "50%"])
+    m["gasOverWind"] = f0(s.loc["gas", "50%"] / s.loc["wind", "50%"])
+    c = pd.read_csv(RES / "mc_comparison.csv").set_index("comparison").probability
+    m["pWindLtPv"] = pct(c["P(wind < pv)"], 1)
+    m["pvOverWind"] = f1(c["median pv / wind ratio"])
+    m["corrPvWind"] = f2(c["corr(pv, wind) from shared factors"])
+
+    b = pd.read_csv(RES / "baseline_contributions.csv")
+    tot = b.groupby("system").kg_CO2e_per_kWh.sum() * 1000
+    for k in ("gas", "wind", "pv"):
+        m[f"{k}Central"] = f1(tot[k])
+    share = lambda sys_, proc: b[(b.system == sys_) & (b.process.str.contains(proc, regex=False))].kg_CO2e_per_kWh.sum() * 1000 / tot[sys_]  # noqa: E731
+    m["gasCombShare"] = pct(share("gas", "combustion"))
+    m["windSteelShare"] = pct(share("wind", "steel"))
+    m["pvSteelShare"] = pct(share("pv", "steel"))
+    m["pvGridShare"] = pct(share("pv", "electricity, grid, China"))
+
+    bench = pd.read_csv(RES / "benchmark_ipcc.csv").set_index("system")
+    for k in ("gas", "wind", "pv"):
+        m[f"{k}IpccMedian"] = f"{bench.loc[k, 'ipcc_median']:g}"
+        m[f"{k}IpccRange"] = f"{bench.loc[k, 'ipcc_min']:g}--{bench.loc[k, 'ipcc_max']:g}"
+        m[f"{k}IpccRatio"] = f2(bench.loc[k, "median_ratio"])
+
+    for t in ("gas", "wind", "pv", "pv_minus_wind"):
+        d = pd.read_csv(RES / f"sobol_{t}.csv").set_index("parameter")
+        key = t.replace("_minus_", "Minus")
+        for p, name in [("ef_steel", "Steel"), ("steel_mount", "Mount"), ("irradiation", "Irr"),
+                        ("lifetime_wind", "WindLife"), ("ef_gas_upstream", "GasUp"), ("eta_gas", "Eta")]:
+            if p in d.index:
+                m[f"st{key[0].upper() + key[1:]}{name}"] = f2(d.loc[p, "ST"])
+        m[f"nSobolParams{key[0].upper() + key[1:]}"] = str(len(d))
+
+    w = pd.read_csv(RES / "wind_calibration.csv")
+    m["upliftMin"], m["upliftMax"] = f2(w.uplift.min()), f2(w.uplift.max())
+    m["looMax"] = pct(w.loo_prediction_error.abs().max())
+    m["oursOverVestas"] = pct((w.ours_materials_only_g / w.vestas_without_EoL_credit_g).mean())
+
+    ms = pd.read_csv(RES / "sensitivity_mounting.csv").set_index("mounting_scale")
+    m["pvMedianQuarterMount"] = f1(ms.loc[0.25, "pv_median"])
+    m["pWindLtPvQuarterMount"] = pct(ms.loc[0.25, "P(wind < pv)"], 1)
+    m["pWindLtPvHalfMount"] = pct(ms.loc[0.5, "P(wind < pv)"], 1)
+
+    eff = pd.read_csv(ROOT / "data/processed/eurostat_it_gas_plant_efficiency.csv")
+    e = eff[(eff.year >= 2015) & (eff.year <= 2024)].efficiency_gross
+    m["etaMin"], m["etaMax"] = f2(e.min()), f2(e.max())
+    cf = pd.read_csv(ROOT / "data/processed/eurostat_it_capacity_factors.csv")
+    cw = cf[(cf.technology == "wind") & (cf.year >= 2015) & (cf.year <= 2024)].capacity_factor
+    m["cfWindMin"], m["cfWindMax"] = f2(cw.min()), f2(cw.max())
+    pv = pd.read_csv(ROOT / "data/processed/pvgis_it_yield.csv")
+    m["nSites"] = str(len(pv))
+    m["irrMin"], m["irrMax"] = f0(pv.irradiation_kWh_per_m2.min()), f0(pv.irradiation_kWh_per_m2.max())
+    m["nParams"] = str(len(pd.read_csv(ROOT / "data/processed/parameters.csv")))
+
+    xs = RES / "xai_summary.csv"
+    if xs.exists():
+        x = pd.read_csv(xs)
+        g = x[(x.model == "gradient boosting") & (x.n_train == 1000)]
+        m["xaiRhoMin"], m["xaiRhoMax"] = f2(g.spearman.min()), f2(g.spearman.max())
+        m["xaiMaxErrGbm"] = f2(g.max_abs_share_error.max())
+        m["xaiMaxErrAll"] = f2(x.max_abs_share_error.max())
+        m["xaiTopThree"] = pct(g.top3_match.mean())
+        perm = g[g.method == "permutation"]
+        m["xaiPermRhoMin"] = f2(perm.spearman.min())
+        gap = g[g.target == "pv_minus_wind"]
+        m["xaiSteelRankMin"], m["xaiSteelRankMax"] = str(int(gap.steel_rank_method.min())), str(int(gap.steel_rank_method.max()))
+        m["xaiSteelRankExact"] = str(int(gap.steel_rank_exact.iloc[0]))
+    sp = RES / "surrogate_performance.csv"
+    if sp.exists():
+        p = pd.read_csv(sp)
+        q = p[(p.target == "pv") & (p.n_train == 1000)].groupby(["model", "setting"]).rel_RMSE.mean()
+        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp")]:
+            m[f"sur{key}In"] = pct(q.loc[(mod, "interpolation")], 1)
+            m[f"sur{key}Out"] = pct(q.loc[(mod, "extrapolation")], 1)
+        ss = pd.read_csv(RES / "surrogate_sobol.csv")
+        r = ss[(ss.target == "pv") & (ss.n_train == 1000)].groupby("model").max_abs_ST_error.mean()
+        for mod, key in [("linear", "Lin"), ("random forest", "Rf"), ("gradient boosting", "Gb"), ("gaussian process", "Gp")]:
+            m[f"sur{key}StErr"] = f2(r.loc[mod])
+
+    all_keys = ["surLinIn", "surLinOut", "surRfIn", "surRfOut", "surGbIn", "surGbOut", "surGpIn", "surGpOut",
+                "surLinStErr", "surRfStErr", "surGbStErr", "surGpStErr"]
+    lines = ["% Generated by src/report_numbers.py -- do not edit by hand"]
+    for k in sorted(set(m) | set(all_keys)):
+        lines.append(f"\\newcommand{{\\{k}}}{{{m.get(k, PENDING)}}}")
+    (OUT / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Appendix: parameter table
+    t = pd.read_csv(ROOT / "data/processed/parameters.csv")
+    rows = []
+    for r in t.itertuples():
+        if r.distribution == "empirical":
+            dist = "empirical"
+        elif r.distribution == "choice":
+            dist = "choice (3 plants)"
+        elif r.distribution == "fixed":
+            dist = f"fixed {r.p1:g}"
+        elif r.distribution == "uniform":
+            dist = f"U({r.p1:g}, {r.p2:g})"
+        elif r.distribution == "triangular":
+            dist = f"T({r.p1:g}, {r.p2:g}, {r.p3:g})"
+        else:
+            dist = f"LN(med {r.p1:g}, SD95 {r.p2:g})"
+        src = str(r.source)
+        src = src if len(src) < 95 else src[:92] + "..."
+        rows.append(f"\\texttt{{{tex_escape(r.name)}}} & {tex_escape(r.system)} & {tex_escape(r.unit)} & "
+                    f"{tex_escape(dist)} & {tex_escape(src)} \\\\")
+    # \bottomrule must come from the same file: after an \input inside longtable it raises 'Misplaced \noalign'
+    (OUT / "parameters_table.tex").write_text("\n".join(rows) + "\n\\bottomrule\n", encoding="utf-8")
+    print(f"wrote report/generated/numbers.tex ({len(m)} macros) and parameters_table.tex ({len(rows)} rows)")
+
+
+if __name__ == "__main__":
+    main()

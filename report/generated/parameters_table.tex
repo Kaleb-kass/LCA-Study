@@ -1,0 +1,47 @@
+\texttt{ef\_steel} & shared & kg CO2e/kg & T(0.68, 1.91, 2.33) & worldsteel Sustainability Indicators 2023 (2022 data): scrap-EAF 0.68, global average 1.91, ... \\
+\texttt{ef\_aluminium} & shared & kg CO2e/kg & U(10.04, 14.8) & International Aluminium Institute press release (2023 data): sector average incl. recycling ... \\
+\texttt{ef\_copper} & shared & kg CO2e/kg & T(3.172, 3.965, 4.758) & International Copper Association, Copper Environmental Profile Global 2023: 3,965 kg CO2e pe... \\
+\texttt{ef\_concrete} & shared & kg CO2e/m3 & U(187, 255) & EPD listings (OneClickLCA): Heidelberg Materials C30/37 Norway 187 kg CO2e/m3 (A1-A3); Swedi... \\
+\texttt{concrete\_density} & shared & t/m3 & fixed 2.4 & Heidelberg Materials C30/37 EPD listing: 2400 kg/m3 \\
+\texttt{ef\_glass} & shared & kg CO2e/kg & T(0.824, 1.03, 1.236) & AGC Glass Europe: European average architectural float glass 10.3 kg CO2e/m2 at 4 mm (A1-A3,... \\
+\texttt{ef\_glass\_fibre} & shared & kg CO2e/kg & T(3.832, 4.79, 5.748) & Taha, Vouros, Kyprianidis (2025), SIMS EUROSIM 2024, Linkoping Electronic Conference Proceed... \\
+\texttt{ef\_polymer} & shared & kg CO2e/kg & U(2.19, 6.59) & low: virgin PET 2.19 kg CO2e/kg (PlasticsEurope/PETCORE 2017 eco-profile, as cited by NIH); ... \\
+\texttt{grid\_cn} & shared & kg CO2e/kWh & empirical & Ember yearly electricity data (CC BY 4.0), life-cycle factors incl. upstream methane \\
+\texttt{ef\_gas\_comb} & shared & kg CO2/MJ & empirical & ISPRA Rapporti 413/2025, Table 1.2 (LHV basis) \\
+\texttt{ef\_gas\_upstream} & shared & kg CO2e/MJ & T(0.005, 0.0115, 0.02) & IEA (2026) Assessing emissions from LNG supply and abatement options (CC BY 4.0): all gas su... \\
+\texttt{eta\_gas} & gas & - & empirical & Eurostat nrg\_bal\_c (TI\_EHG\_MAPE\_E) and nrg\_bal\_peh (GEP\_MAPE), natural gas, Italy \\
+\texttt{wind\_model} & wind & - & choice (3 plants) & Vestas public ISO 14040/44 LCAs: V162-6.2, V150-6.0 (2023), V163-4.5 (2025) \\
+\texttt{cf\_wind} & wind & - & empirical & Eurostat (CC BY 4.0) Italian wind fleet \\
+\texttt{lifetime\_wind} & wind & yr & T(16, 20, 30) & Vestas reports: baseline 20 yr; sensitivity 16-24 yr; text: lifetime 'could be up to 30 years' \\
+\texttt{uplift\_wind} & wind & - & empirical & Calibrated on the three Vestas ISO-reviewed LCAs (src/calibrate\_wind.py): Vestas result with... \\
+\texttt{elec\_mgsi} & pv & kWh/kg & LN(med 11, SD95 1.22) & IEA PVPS T12-19:2020, Table 6 (MG-Si, CN) \\
+\texttt{co2\_mgsi} & pv & kg CO2/kg & LN(med 3.58, SD95 1.22) & IEA PVPS T12-19:2020, Table 6 (fossil CO2 from reductants) \\
+\texttt{mgsi\_per\_sogsi} & pv & kg/kg & LN(med 1.13, SD95 1.23) & IEA PVPS T12-19:2020, Table 7 \\
+\texttt{elec\_sogsi} & pv & kWh/kg & LN(med 49, SD95 1.1) & IEA PVPS T12-19:2020, Table 7 (solar-grade Si, Siemens, CN) \\
+\texttt{heat\_sogsi} & pv & MJ/kg & LN(med 28.8, SD95 1.1) & IEA PVPS T12-19:2020, Table 7 (cogeneration heat) \\
+\texttt{elec\_ingot} & pv & kWh/kg & LN(med 32, SD95 1.22) & IEA PVPS T12-19:2020, Table 9 (CZ mono-Si, CN) \\
+\texttt{gas\_ingot} & pv & MJ/kg & LN(med 68.2, SD95 1.32) & IEA PVPS T12-19:2020, Table 9 \\
+\texttt{si\_per\_wafer} & pv & kg/m2 & LN(med 0.595, SD95 1.22) & IEA PVPS T12-19:2020, Table 12 (mono-Si wafer, CN) \\
+\texttt{elec\_wafer} & pv & kWh/m2 & LN(med 4.76, SD95 2.05) & IEA PVPS T12-19:2020, Table 12 \\
+\texttt{wafer\_per\_cell} & pv & m2/m2 & LN(med 1.03, SD95 1.1) & IEA PVPS T12-19:2020, Table 16 \\
+\texttt{elec\_cell} & pv & kWh/m2 & LN(med 17.7, SD95 1.09) & IEA PVPS T12-19:2020, Table 16 \\
+\texttt{cell\_per\_panel} & pv & m2/m2 & LN(med 0.935, SD95 1.24) & IEA PVPS T12-19:2020, Table 19 (panel, CN) \\
+\texttt{elec\_panel} & pv & kWh/m2 & LN(med 14, SD95 1.09) & IEA PVPS T12-19:2020, Table 19 \\
+\texttt{glass\_panel} & pv & kg/m2 & LN(med 8.81, SD95 1.33) & IEA PVPS T12-19:2020, Table 19 (solar glass) \\
+\texttt{al\_panel} & pv & kg/m2 & LN(med 2.13, SD95 1.24) & IEA PVPS T12-19:2020, Table 19 (aluminium frame) \\
+\texttt{cu\_panel} & pv & kg/m2 & LN(med 0.103, SD95 1.24) & IEA PVPS T12-19:2020, Table 19 \\
+\texttt{polymer\_panel} & pv & kg/m2 & LN(med 1.774, SD95 1.24) & IEA PVPS T12-19:2020, Table 19: EVA 0.875 + PVF 0.112 + PET 0.346 + HDPE 0.0238 + GFRP-polya... \\
+\texttt{steel\_mount} & pv & kg/m2 & LN(med 42.01, SD95 1.89) & IEA PVPS T12-19:2020, Table 36 (open ground, Mont Soleil): reinforcing steel 39.5 + low-allo... \\
+\texttt{concrete\_mount} & pv & m3/m2 & LN(med 0.0205, SD95 1.89) & IEA PVPS T12-19:2020, Table 36 \\
+\texttt{steel\_inverter} & pv & kg/kWp & fixed 9.792 & IEA PVPS T12-19:2020, Table 40 (1 MW inverters + transformers): 9792 kg per MW \\
+\texttt{al\_inverter} & pv & kg/kWp & fixed 0.894 & IEA PVPS T12-19:2020, Table 40: 894 kg per MW \\
+\texttt{cu\_inverter} & pv & kg/kWp & fixed 2.277 & IEA PVPS T12-19:2020, Table 40: 2277 kg per MW \\
+\texttt{inverter\_replacement} & pv & - & fixed 1.2 & IEA PVPS Methodology Guidelines T12-18:2020, 3.1.1: utility inverters 30 yr with 10\% part re... \\
+\texttt{cu\_cable} & pv & kg/kWp & fixed 1.3 & IEA PVPS T12-19:2020, Table 50 (570 kWp plant): copper 741 kg \\
+\texttt{polymer\_cable} & pv & kg/kWp & fixed 1.244 & IEA PVPS T12-19:2020, Table 50: polyethylene 709 kg \\
+\texttt{module\_power} & pv & kWp/m2 & fixed 0.195 & IEA PVPS T12-19:2020, Table 2: mono-Si 195 Wp/m2 (19.5\%) \\
+\texttt{irradiation} & pv & kWh/m2/yr & empirical & PVGIS 5.3 (JRC), 527-point grid over Italy, optimal tilt \\
+\texttt{performance\_ratio} & pv & - & U(0.8, 0.9) & IEA PVPS Methodology Guidelines T12-18:2020, 3.1.3: current PR 0.8-0.9; 0.80 default for gro... \\
+\texttt{degradation} & pv & 1/yr & U(0.005, 0.007) & IEA PVPS Methodology Guidelines T12-18:2020, 3.1.4: 0.7 \%-points/yr default, 0.5 in sensitiv... \\
+\texttt{lifetime\_pv} & pv & yr & T(25, 30, 30) & IEA PVPS Methodology Guidelines T12-18:2020, 3.1.1: 30 yr recommended; 25 yr warranty \\
+\bottomrule

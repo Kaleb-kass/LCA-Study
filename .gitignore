@@ -18,3 +18,9 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Portable tools (LaTeX compiler and its package cache)
+tools/
+
+# LaTeX logs
+report/*.log
