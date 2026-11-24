@@ -128,7 +128,8 @@ These are shared across systems and sampled once per Monte Carlo run (section 2)
 | PVGIS (JRC) | Commission reuse policy, attribution | Usable |
 | IEA Methane Tracker | Conflict: CC BY-SA 4.0 vs CC BY 4.0 | Treat as CC BY-SA: anything derived from it that we publish carries CC BY-SA |
 | Terna | Not found | Avoid; use only if the terms are clarified |
-| IEA PVPS 2026 LCI | Not stated on the landing page | **Blocker for PV**: read the report's front matter |
+| IEA PVPS 2026 LCI | **CC BY-NC-SA 4.0; text- and data-mining prohibited; no use for developing AI** (report p. 5) | **Blocker for PV**: automated use is on hold until the authors clarify, or the tables are transcribed manually. Format: EcoSpold-v1 X-sheets linked to UVEK/KBOB (BAFU:2025) background, not ecoinvent 3 |
+| ISPRA 413/2025 report | "Riproduzione autorizzata citando la fonte" | Usable; Table 1.2 = natural-gas CO2 factor per TJ |
 | JEC WTW v5 | "All rights reserved unless otherwise indicated" (repository) | Read the PDF's front matter; numbers can still be cited as facts, but the tables must not be redistributed |
 
 ## 7. Next actions (in priority order)
