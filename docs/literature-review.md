@@ -9,10 +9,11 @@ literature, and re-scope them where the literature shows they are not new.*
   Web of Science, Google Scholar (no access). This is a limitation: relevant papers may be missing.
 - **Queries:** 12 (listed with hit counts in `docs/literature-queries.csv`), 25 top-relevance results each,
   articles/preprints/reviews from 2005 on; run by `src/lit_search.py`. **248 unique papers** retained
-  (`docs/literature-search.csv`, with abstracts).
+  (`docs/literature-search.csv`: titles, years, venues, citations, DOIs and the queries that found each paper;
+  the abstract text is third-party material, so it is kept only locally, not in the repository).
 - **Screening:** keyword rules per claim on title + abstract (LCA term AND method term), then manual
   reading of the abstracts of the closest candidates. A second, title-targeted round checked specific
-  papers (`docs/_lit_round2.json`). Metadata of the 17 key papers: `docs/literature-key-papers.csv`.
+  papers (results kept locally). Metadata of the key papers: `docs/literature-key-papers.csv`.
 - **Full text read:** only Kim, Mutel & Hellweg (2025), the closest competitor (open access, CC BY).
   All other judgements rest on abstracts and should be re-checked on the full texts before submission.
 

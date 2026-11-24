@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. The accompanying manuscript is a preprint that has not been peer reviewed."
+title: "Joint uncertainty analysis of the life-cycle carbon footprint of gas, wind and solar electricity in Italy: an open-data assessment with a stress-test of machine-learning surrogates"
+type: software
+authors:
+  - family-names: Kassa
+    given-names: Kaleb
+    affiliation: "University of Padova"
+date-released: 2026-11-24
+license: MIT
+repository-code: "https://github.com/Kaleb-kass/LCA-Study"
+keywords:
+  - life cycle assessment
+  - uncertainty analysis
+  - global sensitivity analysis
+  - explainable machine learning
+  - Brightway
+abstract: "Open-data life-cycle assessment of natural-gas, onshore-wind and utility-scale PV electricity in Italy with a joint Monte Carlo, Sobol and Shapley sensitivity analysis, and a test of machine-learning surrogates and their explanations against exact answers."

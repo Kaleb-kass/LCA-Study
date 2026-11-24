@@ -1,7 +1,8 @@
 """Reproducible literature search against OpenAlex (open scholarly index, no login).
 
 Runs the queries below, de-duplicates by DOI/title and writes
-  docs/literature-search.csv   one row per paper (title, year, venue, citations, DOI, abstract, queries)
+  docs/literature-search.csv   one row per paper (title, year, venue, citations, DOI, queries); no abstracts
+  data/raw/literature/openalex_search_with_abstracts.csv   same plus abstracts (local only, git-ignored)
   docs/literature-queries.csv  query text, filter, number of hits returned
 Search date and index are recorded in the files. Only public metadata is requested; no personal
 information is sent.
@@ -75,7 +76,11 @@ def main():
     df["queries"] = df.queries.map(lambda q: ";".join(q))
     df = df.sort_values(["n_queries", "cited_by"], ascending=False)
     (ROOT / "docs").mkdir(exist_ok=True)
-    df.to_csv(ROOT / "docs" / "literature-search.csv", index=False)
+    # Abstracts are third-party text: kept locally (git-ignored) for screening, not committed or published.
+    local = ROOT / "data" / "raw" / "literature"
+    local.mkdir(parents=True, exist_ok=True)
+    df.to_csv(local / "openalex_search_with_abstracts.csv", index=False)
+    df.drop(columns=["abstract"]).to_csv(ROOT / "docs" / "literature-search.csv", index=False)
     q = pd.DataFrame(qrows)
     q["searched_on"] = dt.date.today().isoformat()
     q["index"] = "OpenAlex"

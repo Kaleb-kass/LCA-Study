@@ -1,0 +1,249 @@
+title,year,venue,cited_by,doi,type,queries,n_queries
+Life Cycle Assessment under Uncertainty: A Scoping Review,2022,World,202,https://doi.org/10.3390/world3030039,article,Q2;Q4;Q5;Q6;Q8,5
+Global sensitivity analysis of correlated uncertainties in life cycle assessment,2025,Journal of Industrial Ecology,29,https://doi.org/10.1111/jiec.70036,article,Q1;Q2;Q7;Q9;Q10,5
+Conversion of biomass to biofuels and life cycle assessment: a review,2021,Environmental Chemistry Letters,833,https://doi.org/10.1007/s10311-021-01273-0,article,Q1;Q7;Q8,3
+Ignoring correlation in uncertainty and sensitivity analysis in life cycle assessment: what is the risk?,2016,Environmental Impact Assessment Review,137,https://doi.org/10.1016/j.eiar.2016.10.006,article,Q1;Q2;Q5,3
+A Methodology for Robust Comparative Life Cycle Assessments Incorporating Uncertainty,2016,Environmental Science & Technology,111,https://doi.org/10.1021/acs.est.5b04969,article,Q1;Q5;Q7,3
+A Protocol for the Global Sensitivity Analysis of Impact Assessment Models in Life Cycle Assessment,2015,Risk Analysis,97,https://doi.org/10.1111/risa.12443,article,Q1;Q2;Q7,3
+Implementation of uncertainty analysis and moment‐independent global sensitivity analysis for full‐scale life cycle assessment models,2021,Journal of Industrial Ecology,91,https://doi.org/10.1111/jiec.13194,article,Q1;Q2;Q7,3
+Automation of Life Cycle Assessment—A Critical Review of Developments in the Field of Life Cycle Inventory Analysis,2023,Sustainability,85,https://doi.org/10.3390/su15065531,article,Q1;Q4;Q7,3
+A Tier-Wise Method for Evaluating Uncertainty in Life Cycle Assessment,2022,Sustainability,52,https://doi.org/10.3390/su142013400,article,Q1;Q2;Q5,3
+Uncertainty quantification in machine learning for engineering design and health prognostics: A tutorial,2023,Mechanical Systems and Signal Processing,313,https://doi.org/10.1016/j.ymssp.2023.110796,article,Q4;Q11,2
+Methods for global sensitivity analysis in life cycle assessment,2016,The International Journal of Life Cycle Assessment,246,https://doi.org/10.1007/s11367-016-1217-3,article,Q1;Q2,2
+Advances in application of machine learning to life cycle assessment: a literature review,2022,The International Journal of Life Cycle Assessment,236,https://doi.org/10.1007/s11367-022-02030-3,article,Q4;Q11,2
+"Coupling Multi-Criteria Decision Analysis, Life-Cycle Assessment, and Risk Assessment for Emerging Threats",2011,Environmental Science & Technology,175,https://doi.org/10.1021/es100959q,article,Q5;Q7,2
+A global approach for sparse representation of uncertainty in Life Cycle Assessments of waste management systems,2016,The International Journal of Life Cycle Assessment,174,https://doi.org/10.1007/s11367-015-1014-4,article,Q1;Q2,2
+Uncertainties in whole-building life cycle assessment: A systematic review,2022,Journal of Building Engineering,132,https://doi.org/10.1016/j.jobe.2022.104191,review,Q4;Q5,2
+How to decide and visualize whether uncertainty or variability is dominating in life cycle assessment results: A systematic review,2020,Environmental Modelling & Software,77,https://doi.org/10.1016/j.envsoft.2020.104841,review,Q1;Q2,2
+Sensitivity to weighting in life cycle impact assessment (LCIA),2019,The International Journal of Life Cycle Assessment,75,https://doi.org/10.1007/s11367-019-01718-3,article,Q6;Q7,2
+Machine learning algorithms for supporting life cycle assessment studies: An analytical review,2025,Sustainable Production and Consumption,57,https://doi.org/10.1016/j.spc.2025.03.015,article,Q4;Q6,2
+The Need for a Preference‐Based Multicriteria Prioritization Framework in Life Cycle Sustainability Assessment,2017,Journal of Industrial Ecology,48,https://doi.org/10.1111/jiec.12631,article,Q5;Q6,2
+Dealing with uncertainties in comparative building life cycle assessment,2023,Building and Environment,28,https://doi.org/10.1016/j.buildenv.2023.110543,article,Q1;Q8,2
+Uncertainty quantification in cerebral circulation simulations focusing on the collateral flow: Surrogate model approach with machine learning,2022,PLoS Computational Biology,15,https://doi.org/10.1371/journal.pcbi.1009996,article,Q4;Q11,2
+Machine Learning‐Assisted Sensitivity Analysis for Stochastic Fatigue Life Modeling of Metals,2025,International journal of mechanical system dynamics,11,https://doi.org/10.1002/msd2.70024,article,Q11;Q12,2
+"An explainable framework integrating machine learning and life cycle assessment for balancing performance, carbon emissions, and costs in asphalt mixtures",2026,Computer-Aided Civil and Infrastructure Engineering,2,https://doi.org/10.1016/j.cacaie.2026.100084,article,Q3;Q9,2
+Artificial intelligent modelling of uniaxial compression strength of rock using machine learning algorithms,2026,Scientific Reports,0,https://doi.org/10.1038/s41598-026-64434-7,article,Q11;Q12,2
+Review of surrogate modeling in water resources,2012,Water Resources Research,1140,https://doi.org/10.1029/2011wr011527,article,Q11,1
+Life-Cycle Assessment and the Environmental Impact of Buildings: A Review,2009,Sustainability,1009,https://doi.org/10.3390/su1030674,article,Q7,1
+Life Cycle Assessment of Metals: A Scientific Synthesis,2014,PLoS ONE,966,https://doi.org/10.1371/journal.pone.0101298,article,Q5,1
+Principles and Practice of Explainable Machine Learning,2021,Frontiers in Big Data,890,https://doi.org/10.3389/fdata.2021.688969,review,Q12,1
+Explainable Machine Learning in Credit Risk Management,2020,Computational Economics,876,https://doi.org/10.1007/s10614-020-10042-0,article,Q3,1
+The Future of Sensitivity Analysis: An essential discipline for systems modeling and policy support,2020,Environmental Modelling & Software,816,https://doi.org/10.1016/j.envsoft.2020.104954,article,Q11,1
+"Global projections of plastic use, end-of-life fate and potential changes in consumption, reduction, recycling and replacement with bioplastics to 2050",2024,Sustainable Production and Consumption,648,https://doi.org/10.1016/j.spc.2024.09.025,article,Q9,1
+Explainable Deep Learning: A Field Guide for the Uninitiated,2022,Journal of Artificial Intelligence Research,622,https://doi.org/10.1613/jair.1.13200,article,Q12,1
+How to treat uncertainties in life cycle assessment studies?,2018,The International Journal of Life Cycle Assessment,533,https://doi.org/10.1007/s11367-018-1477-1,article,Q5,1
+Explaining by Removing: A Unified Framework for Model Explanation,2020,arXiv (Cornell University),517,https://doi.org/10.48550/arxiv.2011.14878,preprint,Q12,1
+Machine learning in aerodynamic shape optimization,2022,Progress in Aerospace Sciences,477,https://doi.org/10.1016/j.paerosci.2022.100849,article,Q11,1
+Review on Life Cycle Assessment of Solar Photovoltaic Panels,2020,Energies,467,https://doi.org/10.3390/en13010252,article,Q7,1
+Machine Learning With Data Assimilation and Uncertainty Quantification for Dynamical Systems: A Review,2023,IEEE/CAA Journal of Automatica Sinica,425,https://doi.org/10.1109/jas.2023.123537,article,Q4,1
+Assessment of full life-cycle air emissions of alternative shipping fuels,2017,Journal of Cleaner Production,418,https://doi.org/10.1016/j.jclepro.2017.10.165,article,Q7,1
+"Life Cycle Assessment of construction materials: Methodologies, applications and future directions for sustainable decision-making",2023,Case Studies in Construction Materials,402,https://doi.org/10.1016/j.cscm.2023.e02326,article,Q5,1
+Life cycle assessment of sodium-ion batteries,2016,Energy & Environmental Science,374,https://doi.org/10.1039/c6ee00640j,article,Q7,1
+Life cycle assessment of onshore and offshore wind energy-from theory to application,2016,Applied Energy,370,https://doi.org/10.1016/j.apenergy.2016.07.058,article,Q8,1
+Comparing sources and analysis of uncertainty in consequential and attributional life cycle assessment: review of current practice and recommendations,2019,The International Journal of Life Cycle Assessment,333,https://doi.org/10.1007/s11367-019-01663-1,article,Q7,1
+"Transparency, auditability, and explainability of machine learning models in credit scoring",2021,Journal of the Operational Research Society,316,https://doi.org/10.1080/01605682.2021.1922098,article,Q3,1
+Life cycle assessment and techno-economic analysis of sustainable bioenergy production: a review,2024,Environmental Chemistry Letters,293,https://doi.org/10.1007/s10311-023-01694-z,article,Q7,1
+A Comparative Cradle-to-Gate Life Cycle Assessment of Mid-Rise Office Building Construction Alternatives: Laminated Timber or Reinforced Concrete,2012,Buildings,288,https://doi.org/10.3390/buildings2030245,article,Q1,1
+An integrated life cycle sustainability assessment of electricity generation in Turkey,2016,Energy Policy,288,https://doi.org/10.1016/j.enpol.2016.02.055,article,Q6,1
+A Guideline for Life Cycle Assessment of Carbon Capture and Utilization,2020,Frontiers in Energy Research,287,https://doi.org/10.3389/fenrg.2020.00015,article,Q1,1
+Development of a life-cycle impact assessment methodology linked to the Planetary Boundaries framework,2018,Ecological Indicators,274,https://doi.org/10.1016/j.ecolind.2017.12.065,article,Q6,1
+Life cycle assessment of two baby food packaging alternatives: glass jars vs. plastic pots,2009,The International Journal of Life Cycle Assessment,262,https://doi.org/10.1007/s11367-008-0052-6,article,Q7,1
+Combining life cycle costing and life cycle assessment for an analysis of a new residential district energy system design,2013,Energy,261,https://doi.org/10.1016/j.energy.2013.10.030,article,Q7,1
+Simple Behavioral Analysis (SimBA) as a platform for explainable machine learning in behavioral neuroscience,2024,Nature Neuroscience,249,https://doi.org/10.1038/s41593-024-01649-9,article,Q3,1
+How to Conduct a Proper Sensitivity Analysis in Life Cycle Assessment: Taking into Account Correlations within LCI Data and Interactions within the LCA Calculation Model,2014,Environmental Science & Technology,242,https://doi.org/10.1021/es502128k,article,Q2,1
+Life cycle analyses of organic photovoltaics: a review,2013,Energy & Environmental Science,237,https://doi.org/10.1039/c3ee42653j,article,Q8,1
+Sensitivity analysis methods in the biomedical sciences,2020,Mathematical Biosciences,213,https://doi.org/10.1016/j.mbs.2020.108306,review,Q2,1
+Life cycle assessment of crystalline photovoltaics in the Swiss ecoinvent database,2005,Progress in Photovoltaics Research and Applications,208,https://doi.org/10.1002/pip.614,article,Q8,1
+From wind to loads: wind turbine site-specific load estimation with surrogate models trained on high-fidelity load databases,2018,Wind energy science,196,https://doi.org/10.5194/wes-3-767-2018,article,Q11,1
+Quantified Uncertainties in Comparative Life Cycle Assessment: What Can Be Concluded?,2018,Environmental Science & Technology,192,https://doi.org/10.1021/acs.est.7b06365,article,Q5,1
+Modelling for Digital Twins—Potential Role of Surrogate Models,2021,Processes,182,https://doi.org/10.3390/pr9030476,article,Q4,1
+Analytical uncertainty propagation in life cycle inventory and impact assessment: application to an automobile front panel,2010,The International Journal of Life Cycle Assessment,181,https://doi.org/10.1007/s11367-010-0175-4,article,Q1,1
+Product Carbon Footprints and Their Uncertainties in Comparative Decision Contexts,2015,PLoS ONE,176,https://doi.org/10.1371/journal.pone.0121221,article,Q1,1
+"Soil quality, properties, and functions in life cycle assessment: an evaluation of models",2016,Journal of Cleaner Production,173,https://doi.org/10.1016/j.jclepro.2016.05.077,article,Q6,1
+A review of machine learning applications in life cycle assessment studies,2023,The Science of The Total Environment,168,https://doi.org/10.1016/j.scitotenv.2023.168969,review,Q4,1
+Review of explainable machine learning for anaerobic digestion,2022,Bioresource Technology,154,https://doi.org/10.1016/j.biortech.2022.128468,review,Q3,1
+Tackling uncertainty in life cycle assessments for the built environment: A review,2022,Building and Environment,148,https://doi.org/10.1016/j.buildenv.2022.109941,article,Q5,1
+A machine learning-based surrogate model to approximate optimal building retrofit solutions,2020,Applied Energy,147,https://doi.org/10.1016/j.apenergy.2020.116024,article,Q4,1
+Sensitivity Analysis in the Life-Cycle Assessment of Electric vs. Combustion Engine Cars under Approximate Real-World Conditions,2020,Sustainability,142,https://doi.org/10.3390/su12031241,article,Q7,1
+Integrating enzyme fermentation in lignocellulosic ethanol production: life-cycle assessment and techno-economic analysis,2017,Biotechnology for Biofuels,140,https://doi.org/10.1186/s13068-017-0733-0,article,Q7,1
+Uncertainty caused by life cycle impact assessment methods: Case studies in process-based LCI databases,2021,Resources Conservation and Recycling,131,https://doi.org/10.1016/j.resconrec.2021.105678,article,Q5,1
+Machine learning for an explainable cost prediction of medical insurance,2023,Machine Learning with Applications,130,https://doi.org/10.1016/j.mlwa.2023.100516,article,Q3,1
+"Mean decrease accuracy for random forests: inconsistency, and a practical solution via the Sobol-MDA",2022,Biometrika,130,https://doi.org/10.1093/biomet/asac017,article,Q12,1
+Life cycle assessment (LCA) – from analysing methodology development to introducing an LCA framework for marine photovoltaic (PV) systems,2016,Renewable and Sustainable Energy Reviews,125,https://doi.org/10.1016/j.rser.2015.12.058,article,Q8,1
+Literature review on life cycle assessment of transportation alternative fuels,2023,Environmental Technology & Innovation,121,https://doi.org/10.1016/j.eti.2023.103343,article,Q7,1
+Sustainability Assessment of Electricity Generation Technologies in Egypt Using Multi-Criteria Decision Analysis,2018,Energies,120,https://doi.org/10.3390/en11051117,article,Q8,1
+Review of Sustainability Assessment Approaches Based on Life Cycles,2019,Sustainability,119,https://doi.org/10.3390/su11205717,article,Q6,1
+Life cycle environmental analysis of ‘drop in’ alternative aviation fuels: a review,2020,Sustainable Energy & Fuels,111,https://doi.org/10.1039/c9se00788a,article,Q7,1
+Life Cycle Assessment Research Trends and Implications: A Bibliometric Analysis,2023,Sustainability,107,https://doi.org/10.3390/su151813408,article,Q7,1
+Comprehensive assessment of sensitivity analysis methods for the identification of influential factors in building life cycle assessment,2018,Journal of Cleaner Production,106,https://doi.org/10.1016/j.jclepro.2018.07.070,article,Q2,1
+Model uncertainty analysis using data analytics for life-cycle assessment (LCA) applications,2018,The International Journal of Life Cycle Assessment,106,https://doi.org/10.1007/s11367-018-1528-7,article,Q4,1
+Sustainability of alternative reinforcement for concrete structures: Life cycle assessment of basalt FRP bars,2022,Construction and Building Materials,105,https://doi.org/10.1016/j.conbuildmat.2022.127424,article,Q7,1
+Economic analysis and risk assessment of biomass gasification CHP systems of different sizes through Monte Carlo simulation,2021,Energy Reports,104,https://doi.org/10.1016/j.egyr.2021.03.028,article,Q8,1
+Weighting and Aggregation in Life Cycle Assessment: Do Present Aggregated Single Scores Provide Correct Decision Support?,2016,Journal of Industrial Ecology,103,https://doi.org/10.1111/jiec.12520,article,Q6,1
+Applying Multi-Criteria Decision Analysis to the Life-Cycle Assessment of vehicles,2015,Journal of Cleaner Production,97,https://doi.org/10.1016/j.jclepro.2015.05.086,article,Q6,1
+An integrated approach for the consideration of uncertainty in decision making supported by Life Cycle Assessment,2005,Environmental Modelling & Software,94,https://doi.org/10.1016/j.envsoft.2005.07.026,article,Q5,1
+Model development of sustainability assessment from a life cycle perspective: A case study on waste management systems in China,2018,Journal of Cleaner Production,93,https://doi.org/10.1016/j.jclepro.2018.11.074,article,Q6,1
+Electricity generation cost in isolated system: The complementarities of natural gas and renewables in the Canary Islands,2010,Renewable and Sustainable Energy Reviews,90,https://doi.org/10.1016/j.rser.2010.06.007,article,Q8,1
+Stochastic Technology Choice Model for Consequential Life Cycle Assessment,2016,Environmental Science & Technology,87,https://doi.org/10.1021/acs.est.6b04270,article,Q1,1
+Environmental Performance of Electricity Generation Based on Resources: A Life Cycle Assessment Case Study in Turkey,2016,Sustainability,85,https://doi.org/10.3390/su8111097,article,Q8,1
+Life cycle assessment of electricity generation: A systematic review of spatiotemporal methods,2021,Advances in Applied Energy,83,https://doi.org/10.1016/j.adapen.2021.100058,review,Q8,1
+Taxonomy of uncertainty in environmental life cycle assessment of infrastructure projects,2020,Environmental Research Letters,81,https://doi.org/10.1088/1748-9326/ab85f8,article,Q5,1
+An (Eco)Toxicity Life Cycle Impact Assessment Framework for Per- And Polyfluoroalkyl Substances,2020,Environmental Science & Technology,81,https://doi.org/10.1021/acs.est.9b07774,article,Q6,1
+A Comparison of Global Sensitivity Analysis Methods for Explainable AI With an Application in Genomic Prediction,2022,IEEE Access,81,https://doi.org/10.1109/access.2022.3210175,article,Q12,1
+Indicator selection in life cycle assessment to enable decision making: issues and solutions,2013,The International Journal of Life Cycle Assessment,79,https://doi.org/10.1007/s11367-013-0595-z,article,Q5,1
+Coupling Multicriteria Decision Analysis and Life Cycle Assessment for Nanomaterials,2008,Journal of Industrial Ecology,79,https://doi.org/10.1111/j.1530-9290.2008.00048.x,article,Q5,1
+Life cycle assessment of energy generation in Poland,2015,The International Journal of Life Cycle Assessment,78,https://doi.org/10.1007/s11367-015-0979-3,article,Q8,1
+lca_algebraic: a library bringing symbolic calculus to LCA for comprehensive sensitivity analysis,2021,The International Journal of Life Cycle Assessment,77,https://doi.org/10.1007/s11367-021-01993-z,article,Q10,1
+Parametric Life Cycle Assessment of Nuclear Power for Simplified Models,2023,Environmental Science & Technology,76,https://doi.org/10.1021/acs.est.3c03190,article,Q10,1
+Criticality and Life-Cycle Assessment of Materials Used in Fuel-Cell and Hydrogen Technologies,2021,Sustainability,75,https://doi.org/10.3390/su13063565,article,Q6,1
+Aboveground biomass estimation in forests with random forest and Monte Carlo-based uncertainty analysis,2022,Ecological Indicators,73,https://doi.org/10.1016/j.ecolind.2022.109246,article,Q1,1
+Systematic Review of Life Cycle Greenhouse Gas Emissions from Geothermal Electricity,2017,OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information),71,https://doi.org/10.2172/1398245,review,Q8,1
+State of the Art Monte Carlo Method Applied to Power System Analysis with Distributed Generation,2022,Energies,71,https://doi.org/10.3390/en16010394,article,Q8,1
+Assessing the environmental sustainability of electricity generation in Chile,2018,The Science of The Total Environment,70,https://doi.org/10.1016/j.scitotenv.2018.04.346,article,Q8,1
+Antenna optimization using machine learning with reduced-dimensionality surrogates,2024,Scientific Reports,66,https://doi.org/10.1038/s41598-024-72478-w,article,Q11,1
+Probabilistic behavioral modeling in building performance simulation: A Monte Carlo approach,2017,Energy and Buildings,65,https://doi.org/10.1016/j.enbuild.2017.05.013,article,Q1,1
+Informing Environmental Decision Making by Combining Life Cycle Assessment and Risk Analysis,2008,Journal of Industrial Ecology,65,https://doi.org/10.1111/j.1530-9290.2008.00031.x,article,Q5,1
+Life Cycle Assessment on Electric Moped Scooter Sharing,2021,Sustainability,65,https://doi.org/10.3390/su13158297,article,Q7,1
+Look at the Variance! Efficient Black-box Explanations with Sobol-based Sensitivity Analysis,2021,arXiv (Cornell University),65,https://doi.org/10.48550/arxiv.2111.04138,preprint,Q12,1
+Kernel-based ANOVA decomposition and Shapley effects -- Application to global sensitivity analysis,2021,arXiv (Cornell University),63,https://doi.org/10.48550/arxiv.2101.05487,preprint,Q12,1
+Carbon Footprint and Uncertainties of Geopolymer Concrete Production: A Comprehensive Life Cycle Assessment (LCA),2025,C – Journal of Carbon Research,61,https://doi.org/10.3390/c11030055,article,Q8,1
+A Life Cycle Sustainability Assessment-Based Decision-Analysis Framework,2018,Sustainability,60,https://doi.org/10.3390/su10113863,article,Q6,1
+Integrating Process‐Based Reactive Transport Modeling and Machine Learning for Electrokinetic Remediation of Contaminated Groundwater,2021,Water Resources Research,59,https://doi.org/10.1029/2021wr029959,article,Q11,1
+Global Sensitivity Analysis of Background Life Cycle Inventories,2022,Environmental Science & Technology,58,https://doi.org/10.1021/acs.est.1c07438,article,Q2,1
+A Conceptual Framework for Life-Cycle Health Technology Assessment,2022,Value in Health,58,https://doi.org/10.1016/j.jval.2021.11.1373,article,Q5,1
+Novel Method of Sensitivity Analysis Improves the Prioritization of Research in Anticipatory Life Cycle Assessment of Emerging Technologies,2018,Environmental Science & Technology,57,https://doi.org/10.1021/acs.est.7b04517,article,Q7,1
+A machine learning method for real-time numerical simulations of cardiac electromechanics,2022,Computer Methods in Applied Mechanics and Engineering,56,https://doi.org/10.1016/j.cma.2022.114825,article,Q11,1
+Prioritizing regionalization efforts in life cycle assessment through global sensitivity analysis: a sector meta-analysis based on ecoinvent v3,2019,The International Journal of Life Cycle Assessment,54,https://doi.org/10.1007/s11367-019-01635-5,article,Q2,1
+Research on bearing fault diagnosis based on machine learning and SHAP interpretability analysis,2025,Scientific Reports,51,https://doi.org/10.1038/s41598-025-25083-4,article,Q3,1
+Comparing Machine Learning Approaches for Predicting Spatially Explicit Life Cycle Global Warming and Eutrophication Impacts from Corn Production,2020,Sustainability,51,https://doi.org/10.3390/su12041481,article,Q4,1
+Life Cycle Sustainability Assessment of Waste to Energy Systems in the Developing World: A Review,2024,Environments,51,https://doi.org/10.3390/environments11060123,article,Q6,1
+Marginal Life-Cycle Greenhouse Gas Emissions of Electricity Generation in Portugal and Implications for Electric Vehicles,2016,Resources,51,https://doi.org/10.3390/resources5040041,article,Q8,1
+Comparative Assessment of Life Cycle Assessment Methods Used for Personal Computers,2010,Environmental Science & Technology,49,https://doi.org/10.1021/es903297k,article,Q5,1
+Understanding the life cycle surface land requirements of natural gas-fired electricity,2017,Nature Energy,49,https://doi.org/10.1038/s41560-017-0004-0,article,Q8,1
+New Importance Measures Based on Failure Probability in Global Sensitivity Analysis of Reliability,2021,Mathematics,49,https://doi.org/10.3390/math9192425,article,Q9,1
+Navigating uncertainty in life cycle assessment‐based approaches to biodiversity footprinting,2025,Methods in Ecology and Evolution,48,https://doi.org/10.1111/2041-210x.70001,article,Q5,1
+Life cycle assessment of plasma-assisted ethylene production from rich-in-methane gas streams,2020,Sustainable Energy & Fuels,48,https://doi.org/10.1039/c9se00736a,article,Q8,1
+Global Sensitivity Analysis in Life-Cycle Assessment of Early-Stage Technology using Detailed Process Simulation: Application to Dialkylimidazolium Ionic Liquid Production,2023,ACS Sustainable Chemistry & Engineering,46,https://doi.org/10.1021/acssuschemeng.3c00547,article,Q2,1
+Improving life cycle-based exploration methods by coupling sensitivity analysis and metamodels,2018,Sustainable Cities and Society,45,https://doi.org/10.1016/j.scs.2018.09.032,article,Q2,1
+Comparative Analysis of Multi-Criteria Decision Making and Life Cycle Assessment Methods for Sustainable Evaluation of Concrete Mixtures,2023,Sustainability,45,https://doi.org/10.3390/su151712746,article,Q6,1
+"Uncertainty in inventories for life cycle assessment: State‐of‐the‐art, challenges, and new technologies",2025,Environmental Progress & Sustainable Energy,44,https://doi.org/10.1002/ep.14644,article,Q4,1
+How Far Can Life Cycle Assessment Be Simplified? A Protocol to Generate Simple and Accurate Models for the Assessment of Energy Systems and Its Application to Heat Production from Enhanced Geothermal Systems,2021,Environmental Science & Technology,43,https://doi.org/10.1021/acs.est.0c06751,article,Q10,1
+Beyond price taker: Conceptual design and optimization of integrated energy systems using machine learning market surrogates,2023,Applied Energy,43,https://doi.org/10.1016/j.apenergy.2023.121767,article,Q11,1
+Variance-based global sensitivity analysis and beyond in life cycle assessment: an application to geothermal heating networks,2021,The International Journal of Life Cycle Assessment,42,https://doi.org/10.1007/s11367-021-01921-1,article,Q2,1
+Review of Emergy Analysis and Life Cycle Assessment: Coupling Development Perspective,2020,Sustainability,42,https://doi.org/10.3390/su12010367,article,Q7,1
+Life beyond the grid: A Life-Cycle Sustainability Assessment of household energy needs,2019,Applied Energy,41,https://doi.org/10.1016/j.apenergy.2019.113881,article,Q6,1
+Life-cycle assessment and multi-objective optimization of natural-insulated envelopes across Iranian climates,2026,Building Engineering,41,https://doi.org/10.59400/be3952,article,Q9,1
+"Software engineering practices for machine learning — Adoption, effects, and team assessment",2023,Journal of Systems and Software,41,https://doi.org/10.1016/j.jss.2023.111907,article,Q9,1
+Comparative Demography of Skates: Life-History Correlates of Productivity and Implications for Management,2013,PLoS ONE,39,https://doi.org/10.1371/journal.pone.0065000,article,Q1,1
+Prediction of Tropical Cyclogenesis Based on Machine Learning Methods and Its SHAP Interpretation,2024,Journal of Advances in Modeling Earth Systems,38,https://doi.org/10.1029/2023ms003637,article,Q3,1
+Integrating life-cycle assessment and multi-criteria decision analysis to compare alternative biodiesel chains,2016,Annals of Operations Research,38,https://doi.org/10.1007/s10479-016-2329-7,article,Q6,1
+Energy performance and life cycle cost assessments of a photovoltaic/thermal assisted heat pump system,2020,Energy,38,https://doi.org/10.1016/j.energy.2020.118108,article,Q8,1
+On Robustness of the Explanatory Power of Machine Learning Models: Insights From a New Explainable AI Approach Using Sensitivity Analysis,2025,Water Resources Research,38,https://doi.org/10.1029/2024wr037398,article,Q12,1
+Machine learning prediction and explainability analysis of high strength glass powder concrete using SHAP PDP and ICE,2025,Scientific Reports,37,https://doi.org/10.1038/s41598-025-04762-2,article,Q3,1
+Life-cycle performance prediction and interpretation for coastal and marine RC structures: An ensemble learning framework,2024,Structural Safety,36,https://doi.org/10.1016/j.strusafe.2024.102496,article,Q9,1
+"Explainable machine learning for predicting compressive strength of rubberized concrete: SHAP interpretation, lifecycle assessment, and design recommendations",2025,Journal of Cleaner Production,35,https://doi.org/10.1016/j.jclepro.2025.147338,article,Q3,1
+Managing Choice Uncertainties in Life-Cycle Assessment as a Decision-Support Tool for Building Design: A Case Study on Building Framework,2020,Sustainability,35,https://doi.org/10.3390/su12125130,article,Q5,1
+Multi-objective design space exploration using explainable surrogate models,2024,Structural and Multidisciplinary Optimization,35,https://doi.org/10.1007/s00158-024-03769-z,article,Q12,1
+Modeling Future Life-Cycle Greenhouse Gas Emissions and Environmental Impacts of Electricity Supplies in Brazil,2013,Energies,34,https://doi.org/10.3390/en6073182,article,Q8,1
+Global warming potential of lithium-ion battery cell production: Determining influential primary and secondary raw material supply routes,2023,Cleaner Logistics and Supply Chain,34,https://doi.org/10.1016/j.clscn.2023.100130,article,Q10,1
+Life Cycle Assessment of Bridges Using Bayesian Networks and Fuzzy Mathematics,2021,Applied Sciences,32,https://doi.org/10.3390/app11114916,article,Q6,1
+Spatially explicit life cycle assessments reveal hotspots of environmental impacts from renewable electricity generation,2022,Communications Earth & Environment,32,https://doi.org/10.1038/s43247-022-00521-7,article,Q8,1
+MLOps Spanning Whole Machine Learning Life Cycle: A Survey,2023,arXiv,32,https://doi.org/10.48550/arxiv.2304.07296,preprint,Q9,1
+Uncertainty Analysis in Life Cycle Assessments Applied to Biorefineries Systems: A Critical Review of the Literature,2020,Process Integration and Optimization for Sustainability,31,https://doi.org/10.1007/s41660-019-00103-9,article,Q1,1
+A parametric life cycle assessment model for ductile cast iron components,2022,Resources Conservation and Recycling,30,https://doi.org/10.1016/j.resconrec.2022.106729,article,Q2,1
+DeltaLCA: Comparative Life-Cycle Assessment for Electronics Design,2024,Proceedings of the ACM on Interactive Mobile Wearable and Ubiquitous Technologies,29,https://doi.org/10.1145/3643561,article,Q6,1
+Accelerating models for multiphase chemical kinetics through machine learning with polynomial chaos expansion and neural networks,2023,Geoscientific model development,29,https://doi.org/10.5194/gmd-16-2037-2023,article,Q11,1
+Integrating Artificial Intelligence into Life Cycle Assessment: A Framework for Balancing Automation and Human Expertise,2025,Journal of Sustainable Metallurgy,28,https://doi.org/10.1007/s40831-025-01305-x,article,Q9,1
+Machine learning-assisted life cycle assessment of biochar soil application,2025,Journal of Cleaner Production,26,https://doi.org/10.1016/j.jclepro.2025.145109,article,Q4,1
+Integrating machine learning into life cycle assessment: Review and future outlook,2025,PLOS Climate,25,https://doi.org/10.1371/journal.pclm.0000732,article,Q4,1
+Uncertainty analysis of life cycle assessment of asphalt surfacings,2023,Road Materials and Pavement Design,25,https://doi.org/10.1080/14680629.2023.2199882,article,Q5,1
+Coupling life cycle assessment and global sensitivity analysis to evaluate the uncertainty and key processes associated with carbon footprint of rice production in Eastern China,2022,Frontiers in Plant Science,24,https://doi.org/10.3389/fpls.2022.990105,article,Q2,1
+Explainable Machine Learning-Based Prediction of Compressive Strength in Sustainable Recycled Aggregate Self-Compacting Concrete Using SHAP Analysis,2025,Sustainability,23,https://doi.org/10.3390/su172411334,article,Q3,1
+Effects of prematurity on the development of contrast sensitivity: Testing the visual experience hypothesis,2013,Vision Research,23,https://doi.org/10.1016/j.visres.2013.02.009,article,Q9,1
+Exploring Sensitivity of ICF Outputs to Design Parameters in Experiments Using Machine Learning,2021,IEEE Transactions on Plasma Science,23,https://doi.org/10.1109/tps.2021.3090299,article,Q11,1
+A novel uncertainty assessment protocol for integrated ecosystem services-life cycle assessments: A comparative case of nature-based solutions,2024,Sustainable Production and Consumption,21,https://doi.org/10.1016/j.spc.2024.04.026,article,Q1,1
+Monte Carlo Simulation in Renewable Energy Planning: A Comprehensive Review and Novel Framework for Uncertainty Quantification,2025,The American Journal of Engineering And Technology,20,https://doi.org/10.37547/tajet/volume07issue06-04,article,Q1,1
+Explainable machine learning and life cycle assessment for sustainable design of fiber-reinforced asphalt concrete,2026,Journal of Cleaner Production,20,https://doi.org/10.1016/j.jclepro.2026.147759,article,Q3,1
+Stochastic Ex-Ante LCA under Multidimensional Uncertainty: Anticipating the Production of Undiscovered Microalgal Compounds in Europe,2022,Environmental Science & Technology,20,https://doi.org/10.1021/acs.est.2c04849,article,Q10,1
+ROBUSTNESS OF THE SOBOL' INDICES TO DISTRIBUTIONAL UNCERTAINTY,2019,International Journal for Uncertainty Quantification,19,https://doi.org/10.1615/int.j.uncertaintyquantification.2019030553,article,Q2,1
+From Black Box to Transparency: An Explainable Machine Learning (ML) Framework for Ocean Wave Prediction Using SHAP and Feature-Engineering-Derived Variable,2025,Mathematics,19,https://doi.org/10.3390/math13243962,article,Q3,1
+Global sensitivity analysis reduces data collection efforts in LCA: A comparison between two additive manufacturing technologies,2025,The Science of The Total Environment,18,https://doi.org/10.1016/j.scitotenv.2025.179269,article,Q2,1
+Stochastic LCA Model of Upscaling the Production of Microalgal Compounds,2022,Environmental Science & Technology,18,https://doi.org/10.1021/acs.est.2c00372,article,Q10,1
+Bayesian calibration for Lamb wave propagation on a composite plate using a machine learning surrogate model,2023,Mechanical Systems and Signal Processing,18,https://doi.org/10.1016/j.ymssp.2023.111011,article,Q11,1
+"An interpretable machine learning approach based on SHAP, Sobol and LIME values for precise estimation of daily soybean crop coefficients",2025,Scientific Reports,18,https://doi.org/10.1038/s41598-025-20386-y,article,Q12,1
+"Carbon emission assessment and interpretability improvement empowered by machine learning: A case study in four cities, China",2025,Energy and Buildings,17,https://doi.org/10.1016/j.enbuild.2025.115530,article,Q4,1
+Life cycle assessment of seismic resistant prefabricated modular buildings,2024,Heliyon,17,https://doi.org/10.1016/j.heliyon.2024.e39458,article,Q6,1
+Robustness of the Sobol' Indices to Marginal Distribution Uncertainty,2019,SIAM/ASA Journal on Uncertainty Quantification,16,https://doi.org/10.1137/18m123387x,article,Q2,1
+Guiding computationally intensive theory development with explainable artificial intelligence: The case of shapley additive explanations,2024,Journal of Information Technology,16,https://doi.org/10.1177/02683962241289597,article,Q9,1
+An Explainable Machine-Learning Framework Based on XGBoost–SHAP and Big Data for Revealing the Socioeconomic Drivers of Population Urbanization in China,2025,Systems,15,https://doi.org/10.3390/systems13080679,article,Q3,1
+Value of information analysis for life cycle assessment: Uncertain emissions in the green manufacturing of electronic tablets,2018,Journal of Cleaner Production,14,https://doi.org/10.1016/j.jclepro.2018.06.113,article,Q5,1
+Life Cycle Assessment and Life Cycle Cost Analysis for Six Strategies for GHG Reduction in Caltrans Operations,2020,RePEc: Research Papers in Economics,13,https://doi.org/10.7922/g22r3pzg,preprint,Q6,1
+Combining Physical Hydrological Model with Explainable Machine Learning Methods to Enhance Water Balance Assessment in Glacial River Basins,2024,Water,13,https://doi.org/10.3390/w16243699,article,Q12,1
+Ranking product systems based on uncertain life cycle sustainability assessment: a stochastic multiple criteria decision analysis approach,2020,Revista de Administração da UFSM,12,https://doi.org/10.5902/1983465955294,article,Q6,1
+Life Cycle Sustainability Assessment Framework For The U.S. Built Environment,2013,STARS (University of Central Florida),12,,article,Q6,1
+Bayesian Monte Carlo-assisted life cycle assessment of lithium iron phosphate batteries production for electric vehicles under uncertainty,2024,Green Manufacturing Open,11,https://doi.org/10.20517/gmo.2024.092201,article,Q1,1
+Explainable machine learning for predictive modeling of blowing snow detection and meteorological feature assessment using XGBoost-SHAP,2025,PLoS ONE,11,https://doi.org/10.1371/journal.pone.0318835,article,Q3,1
+Accelerating Additive Design With Probabilistic Machine Learning,2021,ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems Part B Mechanical Engineering,11,https://doi.org/10.1115/1.4051699,article,Q11,1
+Accelerating virtual patient generation with a Bayesian optimization and machine learning surrogate model,2024,CPT Pharmacometrics & Systems Pharmacology,9,https://doi.org/10.1002/psp4.13288,article,Q4,1
+Uncertainty Propagation and Input Sensitivity in Life Cycle Assessment: An Application to Phase Change Materials,2025,ACS Sustainable Resource Management,8,https://doi.org/10.1021/acssusresmgt.5c00298,article,Q2,1
+"Explainable machine learning based optimization of strength, durability, and carbon efficiency of fly ash–GGBS geopolymer concrete",2026,Scientific Reports,8,https://doi.org/10.1038/s41598-026-48502-6,article,Q3,1
+Explainable AI analysis of printing parameter effects on life cycle assessment for sustainable material-extrusion additive manufacturing,2026,Virtual and Physical Prototyping,8,https://doi.org/10.1080/17452759.2026.2632456,article,Q9,1
+A Machine Learning Framework with Shapley’s Additive Explanations to Assess Solder Joint Reliability for Electronic Packaging,2025,Journal of Electronic Materials,8,https://doi.org/10.1007/s11664-025-12101-4,article,Q9,1
+A Review and Comparison of Different Sensitivity Analysis Techniques in Practice,2025,arXiv,8,https://doi.org/10.48550/arxiv.2506.11471,preprint,Q12,1
+Application of SHAP-based explainable machine learning in remaining useful life prediction for aircraft engine systems,2026,International Journal of Machine Learning and Cybernetics,7,https://doi.org/10.1007/s13042-026-03246-7,article,Q3,1
+Physics-Informed and Explainable Machine Learning for State-of-Health Estimation of Second-Life Lithium-Ion Batteries Under Sparse Cycling,2026,Batteries,7,https://doi.org/10.3390/batteries12050149,article,Q3,1
+On parametric optimal execution and machine learning surrogates,2023,Quantitative Finance,7,https://doi.org/10.1080/14697688.2023.2282657,article,Q4,1
+Life cycle assessment for all organic chemicals,2026,arXiv (Cornell University),7,https://doi.org/10.48550/arxiv.2603.15686,preprint,Q6,1
+Explainable Predictive Modelling of Sustainable Slag–Fly Ash Based Geopolymer Concrete with Life Cycle and Carbon-Neutrality Assessment,2026,Bulletin of Computational Intelligence,7,https://doi.org/10.53941/bci.2026.100004,article,Q9,1
+Network science and explainable AI-based life cycle management of sustainability models,2024,PLoS ONE,7,https://doi.org/10.1371/journal.pone.0300531,article,Q9,1
+Research on Personal Credit Risk Assessment Based on Combination Weight and Shap Interpretable Machine Learning,2022,Academic Journal of Computing & Information Science,6,https://doi.org/10.25236/ajcis.2022.051009,article,Q3,1
+Life cycle assessment and life cycle cost of photovoltaic panels on Lake Street Parking Garage,2007,Digital Collections of Colorado (Colorado State University),6,https://doi.org/10.25675/3.024158,article,Q8,1
+Hourly Attributional Prospective Life Cycle Assessment of the Italian Electricity Grid,2026,Sustainability,5,https://doi.org/10.3390/su18031506,article,Q8,1
+Fatigue Life Prediction Under Multiaxial Loading Using Machine Learning and Dependency‐Aware Sensitivity Analysis,2025,International journal of mechanical system dynamics,5,https://doi.org/10.1002/msd2.70043,article,Q11,1
+In-depth sensitivity analysis of heating demand and overheating in Dutch terraced houses using interpretable machine learning,2025,Energy and Buildings,5,https://doi.org/10.1016/j.enbuild.2025.115611,article,Q11,1
+"Machine Learning Surrogate for Seismic Response of a Wooden House: A Comparison of SHAP, Sobol, and Morris Sensitivity Analyses",2026,Applied Sciences,5,https://doi.org/10.3390/app16073201,article,Q12,1
+Optimization of Sensor Combinations for Simplified Estimation of Reference Crop Evapotranspiration Using Machine Learning and SHAP Interpretation,2025,Agriculture,5,https://doi.org/10.3390/agriculture16010093,article,Q12,1
+Interpretable machine learning for predicting pile capacity ratio: a case study of concrete piles in Iraq,2025,Innovative Infrastructure Solutions,4,https://doi.org/10.1007/s41062-025-02375-2,article,Q12,1
+Machine learning for metrology in manufacturing,2026,CIRP Annals,4,https://doi.org/10.1016/j.cirp.2026.04.109,article,Q12,1
+Parametrization to solve the issue of correlation in uncertainty and sensitivity analysis in life cycle assessment,2026,The International Journal of Life Cycle Assessment,3,https://doi.org/10.1007/s11367-026-02704-2,article,Q1,1
+A robust machine learning framework for predicting contact angle in nano-assisted chemical EOR,2026,Scientific Reports,3,https://doi.org/10.1038/s41598-026-48016-1,article,Q12,1
+Sensitivity Analysis of CO2 Emitted in Clinker and Cement Production,2026,Computation,2,https://doi.org/10.3390/computation14030071,article,Q2,1
+Integrating uncertainty and explainable machine learning in performance-adjusted life cycle assessment of polyamide fiber-reinforced concrete,2026,Results in Engineering,2,https://doi.org/10.1016/j.rineng.2026.109486,article,Q3,1
+Intelligent Modeling and Simulation Life Cycle,2025,TechRxiv,2,https://doi.org/10.36227/techrxiv.174123246.67204848/v2,preprint,Q9,1
+Advanced machine learning and sensitivity analysis framework for fixed riser systems,2026,Journal of Engineering and Applied Science,2,https://doi.org/10.1186/s44147-025-00865-9,article,Q11,1
+Identifying Nonlinear Thresholds and Interaction Dominance of Meteorological Drivers on Rice Yield: A SHAP-Based Approach,2026,Atmosphere,2,https://doi.org/10.3390/atmos17060599,article,Q12,1
+Research on Low Carbon During the Construction Design Process Based on BIM and Life Cycle Assessment,2026,Buildings,1,https://doi.org/10.3390/buildings16132653,article,Q4,1
+AI Models for Life-Cycle Assessment of Bio-Energy Technologies and Pollution Quantification,2026,Applied Chemical Engineering,1,https://doi.org/10.59429/ace.v9i1.5855,article,Q9,1
+Predicting groundwater storage from seasonal managed aquifer recharge: insights from machine learning and explainable AI techniques,2026,Environmental Earth Sciences,1,https://doi.org/10.1007/s12665-026-12825-4,article,Q12,1
+Life Cycle Assessment of open single-shield Tunnel Boring Machine Tunnelling: An Integrated Parametric Exploration Framework,2026,Tunnelling and Underground Space Technology,0,https://doi.org/10.1016/j.tust.2026.108222,article,Q2,1
+A circularity-embedded explainable machine learning framework for environmental performance assessment of industrialized construction projects,2026,Frontiers in Environmental Science,0,https://doi.org/10.3389/fenvs.2026.1934985,article,Q3,1
+Explainable machine learning with a graphical user interface for estimating compressive strength and life cycle assessment based embodied carbon of rice husk ash concrete,2026,Discover Applied Sciences,0,https://doi.org/10.1007/s42452-026-09656-0,article,Q3,1
+Phenotype-Specific Lifestyle Prediction for PCOS Using Machine Learning Multi-Class Classification and SHAP Explainability,2026,International Journal of Drug Delivery Technology,0,https://doi.org/10.25258/ijddt.16.26s.4,article,Q3,1
+Explainable machine learning for health assessment of PILC distribution cables,2026,Springer Link (Chiba Institute of Technology),0,https://doi.org/10.1051/e3sconf/202672907005/pdf,article,Q3,1
+Machine Learning-Optimized Alkali-Activated Recycled Aggregate Concrete: Mechanical performance and Life Cycle Assessment,2025,Engineering Archive (engrXiv),0,https://doi.org/10.31224/5062,preprint,Q3,1
+Machine-learning-based inventory models to support life cycle assessment of forged steam-turbine components,2026,The International Journal of Advanced Manufacturing Technology,0,https://doi.org/10.1007/s00170-026-19171-6,article,Q4,1
+"Machine Learning–Enhanced Life Cycle Assessment for Predictive Sustainability Optimization Across Industrial, Agricultural, and Built Environments",2026,The American Journal of Engineering And Technology,0,,article,Q4,1
+Application of machine learning in life cycle assessment of photovoltaic systems: a systematic review,2026,Energy and AI,0,https://doi.org/10.1016/j.egyai.2026.100885,review,Q4,1
+Machine learning and life cycle assessment for geopolymer construction materials: From precursor variability to scalable low-carbon deployment,2026,Cleaner Environmental Systems,0,https://doi.org/10.1016/j.cesys.2026.100492,article,Q4,1
+Coupling Machine Learning with Life-Cycle Assessment for Sustainable Electrocoagulation Treatment of Real Textile Dyeing Wastewater: A Multi-Objective Optimization Framework,2026,Environmental Industry Letters,0,,article,Q4,1
+Quantifying and integrating decision-making for geothermal well life-cycle risk under geological uncertainty: A review,2026,Sustainable Energy Technologies and Assessments,0,https://doi.org/10.1016/j.seta.2026.105436,article,Q5,1
+Factors influencing global life expectancy across different income levels using Shapley value decomposition,2026,Social Sciences & Humanities Open,0,https://doi.org/10.1016/j.ssaho.2026.103704,article,Q9,1
+Reassessing global carbon footprints of co-produced metals using Shapley values: a portfolio-based allocation approach,2026,Journal of Industrial Ecology,0,https://doi.org/10.1007/s44498-026-00206-w,article,Q9,1
+RelShap: Relationally Consistent Shapley Explanations,2026,arXiv,0,https://doi.org/10.48550/arxiv.2608.11508,preprint,Q9,1
+"Development of a sustainable water treatment technology for oxyanions using palladium-based catalysts: catalyst design, reaction mechanisms, and life cycle assessment",2014,Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign),0,,article,Q9,1
+Voxel-based automated life cycle assessment framework for additive manufacturing: a case study on laser powder bed fusion,2026,Cleaner Engineering and Technology,0,https://doi.org/10.1016/j.clet.2026.101344,article,Q9,1
+Intelligent Modeling and Simulation Life Cycle,2025,TechRxiv,0,https://doi.org/10.36227/techrxiv.174123246.67204848/v1,preprint,Q9,1
+Water-based extraction of garlic phenolic compounds: Integrating life cycle assessment and machine learning for quality and sustainability optimization,2026,LWT,0,https://doi.org/10.1016/j.lwt.2026.120144,article,Q9,1
+"Nonlinear Effects of the Built Environment on Cycling Accessibility and Equity in Xi’an, China",2026,Sustainability,0,https://doi.org/10.3390/su18031409,article,Q9,1
+Appa LCA: A framework to ease the integration of Life Cycle Assessment into design flows,2026,Cleaner Environmental Systems,0,https://doi.org/10.1016/j.cesys.2026.100490,article,Q10,1
+Future Mediterranean agrivoltaics: prospective life cycle assessment under climatic and socio-economic scenarios,2026,npj Climate Action,0,https://doi.org/10.1038/s44168-026-00425-8,article,Q10,1
+A natural-language interface for parameter-level scenario analysis in parameterised life cycle assessment models,2026,Journal of Industrial Ecology,0,https://doi.org/10.1007/s44498-026-00163-4,article,Q10,1
+Out-of-domain generalization of surrogate models for high-speed railway vehicle–track dynamic responses under multiple defects: inconsistency between sensitivity identification and utilization,2026,Results in Engineering,0,https://doi.org/10.1016/j.rineng.2026.114065,article,Q11,1
+Neural ODE Surrogates for Dynamic Global Sensitivity Analysis of a GLP-1RA Body Weight Model,2026,Chemical engineering transactions,0,,article,Q11,1
+"Surrogate‐Assisted Multi‐Objective Optimization of an Axial‐Flow Ventricular Assist Device Rotor Using CFD , Hybrid Surrogates, Sobol Analysis, and MOPSO",2026,Artificial Organs,0,https://doi.org/10.1111/aor.70266,article,Q11,1
+An Interpretable Surrogate Model with an Enhanced Multivariance Product Representation Support and a Neural Residual: Dimension-Independent Accuracy on Product Structure and a Diagnostic for Real Data,2026,WSEAS TRANSACTIONS ON COMPUTER RESEARCH,0,https://doi.org/10.37394/232018.2026.14.58,article,Q11,1
+"Viscoelastic Flow and Heat Transfer in Porous Media: Global Sensitivity, Thermal–Momentum Trade-Offs, and Interpretable Surrogate Modeling",2026,Research Square,0,https://doi.org/10.21203/rs.3.rs-11325710/v1,preprint,Q11,1
+Explainable Metaheuristic-Optimized Ensemble Machine Learning for Compressive Strength Prediction and Sustainable Mix Design of Recycled Powder Mortar,2026,Civil Engineering Beyond Limits,0,https://doi.org/10.36937/cebel.2027.11173,article,Q12,1
+Predicting earthquake building damage grades using MLP with class imbalance handling global sensitivity analysis and multi method explainability,2026,Discover Civil Engineering,0,https://doi.org/10.1007/s44290-026-00650-4,article,Q12,1
+Intelligent prediction and explicit analysis of the compressive strength of UHPC: A comparison of ensemble algorithms and joint SHAP-SALib analysis,2026,International Journal of Damage Mechanics,0,https://doi.org/10.1177/10567895261494798,article,Q12,1
+"Bayesian optimization-enhanced machine learning axial load prediction across diverse CFST columns, strengths, geometries, and slenderness",2026,Sustainable Structures,0,https://doi.org/10.54113/j.sust.2026.000112,article,Q12,1
