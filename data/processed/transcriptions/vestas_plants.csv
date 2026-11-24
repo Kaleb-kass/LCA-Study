@@ -1,0 +1,7 @@
+model,report,plant_MW,n_turbines,aep_MWh_per_turbine,lifetime_yr,steel_t,aluminium_t,copper_t,polymer_t,glass_fibre_t,concrete_t,electronics_t,gwp_manufacture_g,gwp_setup_g,gwp_operation_g,gwp_eol_g,gwp_total_g
+V162-6.2,"LCA of Electricity Production from an onshore EnVentus V162-6.2 MW Wind Plant (Vestas, Jan 2023), Tables 1, 2, 6, 9",99.2,16,21568,20,13146,240,115,630,728,39257,110,9.1,0.0,0.3,-3.2,6.2
+V150-6.0,"LCA of Electricity Production from an onshore EnVentus V150-6.0 MW Wind Plant (Vestas, Jan 2023), Tables 1, 2, 6, 9",102,17,22011,20,13309,303,120,822,684,36966,118,8.4,0.04,0.3,-3.1,5.6
+V163-4.5,"LCA of Electricity Production from an onshore V163-4.5 MW Wind Plant (Vestas, Jan 2025), Tables 1, 2, 6, 9",99,22,19788,20,10945,257,129,998,749,31780,121,7.02,0.04,0.14,-2.13,5.09
+# Masses are whole-plant tonnes = turbines + foundations + site cables + site switchgear + site transformer (Table 6, 'as-built').
+# Material groups: steel = 'Steel and iron materials (total)'; aluminium = 'Light alloys (total)'; copper = 'Nonferrous heavy metals (total)'; polymer = 'Polymer materials (total)'; glass_fibre = 'Ceramic / glass'; concrete = 'Concrete'. Entries '<1' or '<0.5' counted as 0.
+# GWP by life-cycle stage in g CO2e per kWh (Table 9). Only reports marked 'Classification: Public' are used.

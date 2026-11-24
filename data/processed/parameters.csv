@@ -1,0 +1,47 @@
+name,system,unit,distribution,p1,p2,p3,data,source,processing_note
+ef_steel,shared,kg CO2e/kg,triangular,0.68,1.91,2.33,,"worldsteel Sustainability Indicators 2023 (2022 data): scrap-EAF 0.68, global average 1.91, BF-BOF 2.33 t CO2/t crude steel",min = scrap-EAF route; mode = global average; max = BF-BOF route. Crude steel: rolling/finishing excluded (limitation)
+ef_aluminium,shared,kg CO2e/kg,uniform,10.04,14.8,,,"International Aluminium Institute press release (2023 data): sector average incl. recycling 10.04; primary aluminium 14.8 t CO2e/t; cradle-to-gate",low = sector average with recycled metal; high = primary metal only
+ef_copper,shared,kg CO2e/kg,triangular,3.172,3.965,4.758,,"International Copper Association, Copper Environmental Profile Global 2023: 3,965 kg CO2e per t copper cathode (reference year 2019)",single value: assumption A1 = triangular +/-20%
+ef_concrete,shared,kg CO2e/m3,uniform,187,255,,,"EPD listings (OneClickLCA): Heidelberg Materials C30/37 Norway 187 kg CO2e/m3 (A1-A3); Swedish average C30/37 255 kg CO2e/m3 (A1-A3)",secondary listings; to verify against the EPDs
+concrete_density,shared,t/m3,fixed,2.4,,,,"Heidelberg Materials C30/37 EPD listing: 2400 kg/m3",converts Vestas concrete tonnes to m3
+ef_glass,shared,kg CO2e/kg,triangular,0.824,1.03,1.236,,"AGC Glass Europe: European average architectural float glass 10.3 kg CO2e/m2 at 4 mm (A1-A3, EN 15804+A2); density 2.5 t/m3 (EN 572-1) gives 10 kg/m2",1.03 kg CO2e/kg; assumption A1 = triangular +/-20%; used for PV solar glass
+ef_glass_fibre,shared,kg CO2e/kg,triangular,3.832,4.79,5.748,,"Taha, Vouros, Kyprianidis (2024), SIMS EUROSIM, Linkoping Electronic Conference Proceedings: glass fibre 4.79 kg CO2e/kg",assumption A1 = triangular +/-20%; used for wind blade glass
+ef_polymer,shared,kg CO2e/kg,uniform,2.19,6.59,,,"low: virgin PET 2.19 kg CO2e/kg (PlasticsEurope/PETCORE 2017 eco-profile, as cited by NIH); high: resin 6.59 kg CO2e/kg (Taha et al. 2024)","one factor for all polymers (PV encapsulants/backsheet; blade resin; cable insulation)"
+grid_cn,shared,kg CO2e/kWh,empirical,,,,ember_grid_co2_intensity.csv:intensity_gCO2e_per_kWh:area=China;year>=2015;year<=2024;scale=0.001,"Ember yearly electricity data (CC BY 4.0), life-cycle factors incl. upstream methane",resample one year per run (2015-2024); PV manufacturing chain assumed in China (IEA PVPS 2020 CN datasets)
+ef_gas_comb,shared,kg CO2/MJ,empirical,,,,transcriptions/ispra_gas_co2_factor.csv:t_CO2_per_TJ:scale=0.001,"ISPRA Rapporti 413/2025, Table 1.2 (LHV basis)",resample one year per run (2020-2023); t/TJ = g/MJ
+ef_gas_upstream,shared,kg CO2e/MJ,triangular,0.005,0.0115,0.020,,"IEA (2026) Assessing emissions from LNG supply and abatement options (CC BY 4.0): all gas supply 11.5 g CO2e/MJ; LNG about 5 (Norway) to 10-20 (North America, Middle East); CH4 GWP100 = 30",min = lowest route (Norway); mode = global average of all supply; max = upper end of the LNG range relevant to Italy's suppliers. Italy's LNG share not modelled separately (limitation)
+eta_gas,gas,-,empirical,,,,eurostat_it_gas_plant_efficiency.csv:efficiency_gross:year>=2015;year<=2024,"Eurostat nrg_bal_c (TI_EHG_MAPE_E) and nrg_bal_peh (GEP_MAPE), natural gas, Italy",gross output / fuel input (NCV) of main-activity electricity-only plants; resample one year per run
+wind_model,wind,-,choice,,,,transcriptions/vestas_plants.csv:model,"Vestas public ISO 14040/44 LCAs: V162-6.2, V150-6.0 (2023), V163-4.5 (2025)",material inventory per MW drawn from one of the three plants per run
+cf_wind,wind,-,empirical,,,,eurostat_it_capacity_factors.csv:capacity_factor:technology=wind;year>=2015;year<=2024,Eurostat (CC BY 4.0) Italian wind fleet,fleet average (older turbines included): conservative for a new plant (limitation)
+lifetime_wind,wind,yr,triangular,16,20,30,,"Vestas reports: baseline 20 yr; sensitivity 16-24 yr; text: lifetime 'could be up to 30 years'",
+om_share_wind,wind,-,uniform,0.0199,0.0357,,,"Vestas reports Table 9: operation / manufacture GWP = 0.14/7.02, 0.3/9.1, 0.3/8.4",uplift on material burdens for replacement parts and servicing
+elec_mgsi,pv,kWh/kg,lognormal,11.0,1.22,,,"IEA PVPS T12-19:2020, Table 6 (MG-Si, CN)","lognormal: p1 = median; p2 = SD95 (squared geometric SD) as given in the table"
+co2_mgsi,pv,kg CO2/kg,lognormal,3.58,1.22,,,"IEA PVPS T12-19:2020, Table 6 (fossil CO2 from reductants)",
+mgsi_per_sogsi,pv,kg/kg,lognormal,1.13,1.23,,,"IEA PVPS T12-19:2020, Table 7",
+elec_sogsi,pv,kWh/kg,lognormal,49.0,1.10,,,"IEA PVPS T12-19:2020, Table 7 (solar-grade Si, Siemens, CN)",
+heat_sogsi,pv,MJ/kg,lognormal,28.8,1.10,,,"IEA PVPS T12-19:2020, Table 7 (cogeneration heat)",modelled as natural gas burned (combustion + upstream)
+elec_ingot,pv,kWh/kg,lognormal,32.0,1.22,,,"IEA PVPS T12-19:2020, Table 9 (CZ mono-Si, CN)",
+gas_ingot,pv,MJ/kg,lognormal,68.2,1.32,,,"IEA PVPS T12-19:2020, Table 9",
+si_per_wafer,pv,kg/m2,lognormal,0.595,1.22,,,"IEA PVPS T12-19:2020, Table 12 (mono-Si wafer, CN)",
+elec_wafer,pv,kWh/m2,lognormal,4.76,2.05,,,"IEA PVPS T12-19:2020, Table 12",
+wafer_per_cell,pv,m2/m2,lognormal,1.03,1.10,,,"IEA PVPS T12-19:2020, Table 16",
+elec_cell,pv,kWh/m2,lognormal,17.7,1.09,,,"IEA PVPS T12-19:2020, Table 16",
+cell_per_panel,pv,m2/m2,lognormal,0.935,1.24,,,"IEA PVPS T12-19:2020, Table 19 (panel, CN)",
+elec_panel,pv,kWh/m2,lognormal,14.0,1.09,,,"IEA PVPS T12-19:2020, Table 19",
+glass_panel,pv,kg/m2,lognormal,8.81,1.33,,,"IEA PVPS T12-19:2020, Table 19 (solar glass)",
+al_panel,pv,kg/m2,lognormal,2.13,1.24,,,"IEA PVPS T12-19:2020, Table 19 (aluminium frame)",
+cu_panel,pv,kg/m2,lognormal,0.103,1.24,,,"IEA PVPS T12-19:2020, Table 19",
+polymer_panel,pv,kg/m2,lognormal,1.774,1.24,,,"IEA PVPS T12-19:2020, Table 19: EVA 0.875 + PVF 0.112 + PET 0.346 + HDPE 0.0238 + GFRP-polyamide 0.295 + silicone 0.122",sum of polymer inputs
+steel_mount,pv,kg/m2,lognormal,42.01,1.89,,,"IEA PVPS T12-19:2020, Table 36 (open ground, Mont Soleil): reinforcing steel 39.5 + low-alloy steel 2.51",dated heavy structure: likely conservative (limitation); zinc (3 kg/m2) excluded
+concrete_mount,pv,m3/m2,lognormal,0.0205,1.89,,,"IEA PVPS T12-19:2020, Table 36",
+steel_inverter,pv,kg/kWp,fixed,9.792,,,,"IEA PVPS T12-19:2020, Table 40 (1 MW inverters + transformers): 9792 kg per MW",
+al_inverter,pv,kg/kWp,fixed,0.894,,,,"IEA PVPS T12-19:2020, Table 40: 894 kg per MW",
+cu_inverter,pv,kg/kWp,fixed,2.277,,,,"IEA PVPS T12-19:2020, Table 40: 2277 kg per MW",transformer oil (vegetable) excluded
+inverter_replacement,pv,-,fixed,1.2,,,,"IEA PVPS Methodology Guidelines T12-18:2020, 3.1.1: utility inverters 30 yr with 10% part replacement every 10 yr",1 + 2 x 0.1 over 30 years
+cu_cable,pv,kg/kWp,fixed,1.300,,,,"IEA PVPS T12-19:2020, Table 50 (570 kWp plant): copper 741 kg",741 / 570
+polymer_cable,pv,kg/kWp,fixed,1.244,,,,"IEA PVPS T12-19:2020, Table 50: polyethylene 709 kg",709 / 570
+module_power,pv,kWp/m2,fixed,0.195,,,,"IEA PVPS T12-19:2020, Table 2: mono-Si 195 Wp/m2 (19.5%)",2020 technology: modern modules are more efficient (limitation)
+irradiation,pv,kWh/m2/yr,empirical,,,,pvgis_it_yield.csv:irradiation_kWh_per_m2,"PVGIS 5.3 (JRC), 527-point grid over Italy, optimal tilt",in-plane irradiation = reference yield in kWh/kWp; resample one site per run
+performance_ratio,pv,-,uniform,0.80,0.90,,,"IEA PVPS Methodology Guidelines T12-18:2020, 3.1.3: current PR 0.8-0.9; 0.80 default for ground-mounted utility",applied to in-plane irradiation; ageing handled by degradation
+degradation,pv,1/yr,uniform,0.005,0.007,,,"IEA PVPS Methodology Guidelines T12-18:2020, 3.1.4: 0.7 %-points/yr default, 0.5 in sensitivity",linear degradation
+lifetime_pv,pv,yr,triangular,25,30,30,,"IEA PVPS Methodology Guidelines T12-18:2020, 3.1.1: 30 yr recommended; 25 yr warranty",no source found for >30 yr

@@ -1,0 +1,23 @@
+system,process,database,kg_CO2e_per_kWh
+gas,"natural gas, burned (combustion + supply)",lca-study-background,0.394815
+gas,natural gas supply chain (IEA),lca-study-background,0.0773343
+gas,flat/solar glass,lca-study-background,1.04672e-15
+gas,polymers (generic),lca-study-background,9.74776e-16
+gas,copper cathode (ICA),lca-study-background,5.50254e-17
+gas,"MG-silicon, CN",lca-study-foreground,4.96825e-17
+pv,"steel, crude (worldsteel)",lca-study-background,0.0105894
+pv,"electricity, grid, China (Ember, life cycle)",lca-study-background,0.00683032
+pv,aluminium (IAI),lca-study-background,0.00363587
+pv,flat/solar glass,lca-study-background,0.00113562
+pv,polymers (generic),lca-study-background,0.0011079
+pv,concrete C30/37,lca-study-background,0.000566978
+pv,copper cathode (ICA),lca-study-background,0.000441286
+pv,"natural gas, burned (combustion + supply)",lca-study-background,0.000408392
+pv,"MG-silicon, CN",lca-study-foreground,0.0002901
+pv,natural gas supply chain (IEA),lca-study-background,7.99937e-05
+wind,"steel, crude (worldsteel)",lca-study-background,0.00672995
+wind,polymers (generic),lca-study-background,0.00101411
+wind,glass fibre,lca-study-background,0.000976378
+wind,concrete C30/37,lca-study-background,0.000937321
+wind,aluminium (IAI),lca-study-background,0.000935552
+wind,copper cathode (ICA),lca-study-background,0.000136088
