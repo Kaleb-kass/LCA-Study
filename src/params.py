@@ -52,25 +52,25 @@ def _read_data(spec: str) -> np.ndarray:
     return vals
 
 
-def central() -> dict:
-    out = {}
-    for r in load_table().itertuples():
-        d = r.distribution
-        if d == "fixed":
-            out[r.name] = float(r.p1)
-        elif d == "uniform":
-            out[r.name] = (r.p1 + r.p2) / 2
-        elif d == "triangular":
-            out[r.name] = float(r.p2)
-        elif d == "lognormal":
-            out[r.name] = float(r.p1)
-        elif d == "empirical":
-            out[r.name] = float(np.median(_read_data(r.data)))
-        elif d == "choice":
-            out[r.name] = None  # model averages over all rows
-        else:
-            raise ValueError(f"unknown distribution {d} for {r.name}")
-    return out
+def central_value(r):
+    d = r.distribution
+    if d == "fixed":
+        return float(r.p1)
+    if d == "uniform":
+        return (r.p1 + r.p2) / 2
+    if d == "triangular":
+        return float(r.p2)
+    if d == "lognormal":
+        return float(r.p1)
+    if d == "empirical":
+        return float(np.median(_read_data(r.data)))
+    if d == "choice":
+        return None  # model averages over all rows
+    raise ValueError(f"unknown distribution {d} for {r.name}")
+
+
+def central(skip: tuple = ()) -> dict:
+    return {r.name: central_value(r) for r in load_table().itertuples() if r.name not in skip}
 
 
 def uncertain_names() -> list[str]:

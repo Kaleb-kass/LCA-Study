@@ -1,0 +1,4 @@
+model,capacity_factor,ours_g_per_kWh,vestas_without_EoL_credit_g,vestas_total_g,ratio_ours_to_vestas
+V162-6.2,0.3971,5.72,9.4,6.2,0.6086
+V150-6.0,0.4188,5.486,8.74,5.6,0.6277
+V163-4.5,0.502,4.191,7.2,5.09,0.5821

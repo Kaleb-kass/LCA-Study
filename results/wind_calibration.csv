@@ -1,0 +1,4 @@
+model,capacity_factor,ours_materials_only_g,vestas_without_EoL_credit_g,uplift,loo_prediction_error
+V162-6.2,0.3971,5.566,9.4,0.6889,0.007459
+V150-6.0,0.4188,5.338,8.74,0.6373,0.05495
+V163-4.5,0.502,4.078,7.2,0.7657,-0.05809

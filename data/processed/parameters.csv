@@ -14,7 +14,7 @@ eta_gas,gas,-,empirical,,,,eurostat_it_gas_plant_efficiency.csv:efficiency_gross
 wind_model,wind,-,choice,,,,transcriptions/vestas_plants.csv:model,"Vestas public ISO 14040/44 LCAs: V162-6.2, V150-6.0 (2023), V163-4.5 (2025)",material inventory per MW drawn from one of the three plants per run
 cf_wind,wind,-,empirical,,,,eurostat_it_capacity_factors.csv:capacity_factor:technology=wind;year>=2015;year<=2024,Eurostat (CC BY 4.0) Italian wind fleet,fleet average (older turbines included): conservative for a new plant (limitation)
 lifetime_wind,wind,yr,triangular,16,20,30,,"Vestas reports: baseline 20 yr; sensitivity 16-24 yr; text: lifetime 'could be up to 30 years'",
-om_share_wind,wind,-,uniform,0.0199,0.0357,,,"Vestas reports Table 9: operation / manufacture GWP = 0.14/7.02, 0.3/9.1, 0.3/8.4",uplift on material burdens for replacement parts and servicing
+uplift_wind,wind,-,empirical,,,,wind_uplift.csv:uplift,"Calibrated on the three Vestas ISO-reviewed LCAs (src/calibrate_wind.py): Vestas result without end-of-life credit / our materials-only result - 1",non-material burdens (manufacturing energy; transport; installation; electronics; O&M) not covered by open material factors; leave-one-out check in results/wind_calibration.csv
 elec_mgsi,pv,kWh/kg,lognormal,11.0,1.22,,,"IEA PVPS T12-19:2020, Table 6 (MG-Si, CN)","lognormal: p1 = median; p2 = SD95 (squared geometric SD) as given in the table"
 co2_mgsi,pv,kg CO2/kg,lognormal,3.58,1.22,,,"IEA PVPS T12-19:2020, Table 6 (fossil CO2 from reductants)",
 mgsi_per_sogsi,pv,kg/kg,lognormal,1.13,1.23,,,"IEA PVPS T12-19:2020, Table 7",

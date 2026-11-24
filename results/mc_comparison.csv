@@ -1,0 +1,7 @@
+comparison,probability
+P(wind < pv),0.995
+P(pv < wind),0.005
+P(pv < gas),1
+P(wind < gas),1
+median pv / wind ratio,1.727
+"corr(pv, wind) from shared factors",0.2813

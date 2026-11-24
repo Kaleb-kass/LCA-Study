@@ -47,7 +47,7 @@ def _wind_materials(p: dict) -> dict:
 def wind(p: dict) -> dict:
     m = _wind_materials(p)
     kwh_per_mw = p["cf_wind"] * HOURS_PER_YEAR * p["lifetime_wind"] * 1000
-    up = 1 + p["om_share_wind"]
+    up = 1 + p["uplift_wind"]
     c = {
         "steel": m["steel"] * p["ef_steel"],
         "concrete": m["concrete"] / 1000 / p["concrete_density"] * p["ef_concrete"],

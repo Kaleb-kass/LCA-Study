@@ -15,9 +15,9 @@ pv,copper cathode (ICA),lca-study-background,0.000441286
 pv,"natural gas, burned (combustion + supply)",lca-study-background,0.000408392
 pv,"MG-silicon, CN",lca-study-foreground,0.0002901
 pv,natural gas supply chain (IEA),lca-study-background,7.99937e-05
-wind,"steel, crude (worldsteel)",lca-study-background,0.00672995
-wind,polymers (generic),lca-study-background,0.00101411
-wind,glass fibre,lca-study-background,0.000976378
-wind,concrete C30/37,lca-study-background,0.000937321
-wind,aluminium (IAI),lca-study-background,0.000935552
-wind,copper cathode (ICA),lca-study-background,0.000136088
+wind,"steel, crude (worldsteel)",lca-study-background,0.0110588
+wind,polymers (generic),lca-study-background,0.00166641
+wind,glass fibre,lca-study-background,0.00160441
+wind,concrete C30/37,lca-study-background,0.00154023
+wind,aluminium (IAI),lca-study-background,0.00153733
+wind,copper cathode (ICA),lca-study-background,0.000223624

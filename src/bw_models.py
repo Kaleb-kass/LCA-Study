@@ -63,7 +63,7 @@ def build(p: dict) -> None:
     pv_kwh_per_m2 = kwp * p["irradiation"] * p["performance_ratio"] * (L - d * L ** 2 / 2)
     m = model._wind_materials(p)
     wind_kwh_per_mw = p["cf_wind"] * model.HOURS_PER_YEAR * p["lifetime_wind"] * 1000
-    up = 1 + p["om_share_wind"]
+    up = 1 + p["uplift_wind"]
     t = lambda code, amt: {"input": (FG, code), "amount": float(amt), "type": "technosphere"}  # noqa: E731
     b = lambda code, amt: _tech(code, amt)  # noqa: E731
 
