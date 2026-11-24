@@ -290,7 +290,124 @@ def fig_xai(model="gradient boosting", n=1000, top=7):
     save(fig, "fig5_xai")
 
 
+# ---------------------------------------------------------------- Methodology flowchart
+def fig_flowchart():
+    from matplotlib.patches import FancyArrowPatch
+
+    n_params = len(pd.read_csv(ROOT / "data/processed/parameters.csv"))
+    n_sites = len(pd.read_csv(ROOT / "data/processed/pvgis_it_yield.csv"))
+    n_mc = len(pd.read_csv(RES / "mc_totals.csv"))
+    loo = pd.read_csv(RES / "wind_calibration.csv").loo_prediction_error.abs().max()
+    stages = [
+        ("1  Open data", PALETTE[0], "#ffffff", [
+            ("PV inventories", "IEA PVPS 2020, silicon chain\nto panel, mounting, inverter"),
+            ("Wind materials", "3 public Vestas LCAs\n(ISO-reviewed)"),
+            ("Italian conditions", f"Eurostat, ISPRA,\nPVGIS ({n_sites} sites)"),
+            ("Background factors", "worldsteel, IAI, ICA,\nEmber, IEA, EPDs"),
+        ], "licence checked\nbefore every download"),
+        ("2  Processing", PALETTE[3], INK, [
+            ("Fetch scripts", "raw files + manifest\n(URL, date, SHA-256, licence)"),
+            ("Harmonisation", "units, mid-year capacity,\nper-kWh scaling"),
+            ("Parameter table", f"{n_params} parameters, each with\na distribution and a source"),
+        ], None),
+        ("3  Models", PALETTE[2], "#ffffff", [
+            ("One equation each", "gas CCGT · onshore wind ·\nutility PV, 1 kWh to grid"),
+            ("Brightway", "baseline + contribution\nanalysis, GWP100 (AR6)"),
+            ("NumPy twin", "vectorised for\n100,000s of runs"),
+        ], "Brightway = NumPy\nto machine precision"),
+        ("4  Uncertainty", PALETTE[1], "#ffffff", [
+            ("Wind calibration", "non-material burdens\nfrom Vestas LCAs"),
+            ("Joint Monte Carlo", f"{n_mc:,} runs, background\nshared by all systems"),
+            ("Sobol indices", "each system and the\nPV − wind difference"),
+            ("What-if", "lighter PV mounting\nstructure"),
+        ], f"Ishigami · wind LOO ≤{loo:.0%}\nIPCC AR5 benchmark"),
+        ("5  Machine learning", PALETTE[6], "#ffffff", [
+            ("Surrogate stress-test", "4 models, inside vs outside\nthe training range"),
+            ("Explainable ML", "SHAP + permutation\nvs exact Sobol indices"),
+        ], "exact model = ground truth"),
+        ("6  Outputs", PALETTE[5], "#ffffff", [
+            ("Results", "tables in results/"),
+            ("Figures", "report figures +\ninteractive explorer"),
+            ("Report", "LaTeX PDF, every number\ngenerated from results"),
+        ], None),
+    ]
+    # wide, one row (portfolio / explorer) and compact, two rows of three (report page width)
+    _draw_flow(stages, ncols=6, s=1.0, name="fig_methodology")
+    _draw_flow(stages, ncols=3, s=1.15, name="fig_methodology_report", heading=False)
+
+
+def _draw_flow(stages, ncols, s, name, heading=True):
+    """Draw the stage columns in rows of ncols. s scales box sizes and fonts together."""
+    from matplotlib.patches import FancyArrowPatch
+
+    col_w, gap, x0 = 2.3 * s, (0.3 if ncols > 3 else 0.55) * s, 0.35
+    box_h, box_gap, head_h = 0.98 * s, 0.18 * s, 0.62 * s
+    band = lambda st: head_h + len(st[3]) * (box_h + box_gap) + 0.12 * s  # noqa: E731
+    rows = [stages[i:i + ncols] for i in range(0, len(stages), ncols)]
+    badge_h, row_gap = 0.62 * s, 0.55 * s
+    row_h = [max(band(st) for st in r) + (badge_h + 0.3 * s if any(st[4] for st in r) else 0) for r in rows]
+    top0 = 1.65 if heading else 0.25
+    W = 2 * x0 + ncols * col_w + (ncols - 1) * gap
+    H = top0 + sum(row_h) + row_gap * (len(rows) - 1) + 0.25
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    if heading:
+        ax.text(x0, H - 0.45, "From open data to verified, explainable results", fontsize=19, fontweight="bold", va="top")
+        ax.text(x0, H - 1.0, "Study pipeline. Every step is a script; every number in the report traces back to a "
+                "source file. Badges mark the verification and validation checks.", fontsize=10.5, color=INK2, va="top")
+    geo = []  # (x_left, x_right, top, band_h) per stage
+    top = H - top0
+    for r, row in enumerate(rows):
+        for c, (title, col, title_ink, boxes, check) in enumerate(row):
+            x = x0 + c * (col_w + gap)
+            bh = band((title, col, title_ink, boxes, check))
+            ax.add_patch(FancyBboxPatch((x, top - bh), col_w, bh, boxstyle=f"round,pad=0,rounding_size={0.18 * s}",
+                                        facecolor=col + "14", edgecolor=col + "55", linewidth=1.2))
+            ax.add_patch(FancyBboxPatch((x + 0.1 * s, top - 0.5 * s), col_w - 0.2 * s, 0.4 * s,
+                                        boxstyle=f"round,pad=0,rounding_size={0.2 * s}", facecolor=col, edgecolor="none"))
+            ax.text(x + col_w / 2, top - 0.3 * s, title, ha="center", va="center", fontsize=11.5 * s,
+                    fontweight="bold", color=title_ink)
+            y = top - head_h
+            for head, body in boxes:
+                ax.add_patch(FancyBboxPatch((x + 0.12 * s, y - box_h), col_w - 0.24 * s, box_h,
+                                            boxstyle=f"round,pad=0,rounding_size={0.1 * s}", facecolor="#ffffff",
+                                            edgecolor=GRID, linewidth=1))
+                ax.add_patch(FancyBboxPatch((x + 0.12 * s, y - box_h), 0.07 * s, box_h, boxstyle="square,pad=0",
+                                            facecolor=col, edgecolor="none"))
+                ax.text(x + 0.3 * s, y - 0.17 * s, head, fontsize=10 * s, fontweight="bold", va="top", color=INK)
+                ax.text(x + 0.3 * s, y - 0.45 * s, body, fontsize=8.3 * s, va="top", color=INK2, linespacing=1.25)
+                y -= box_h + box_gap
+            if check:
+                cy = top - bh - 0.25 * s
+                ax.add_patch(FancyBboxPatch((x + 0.1 * s, cy - badge_h), col_w - 0.2 * s, badge_h,
+                                            boxstyle=f"round,pad=0,rounding_size={0.12 * s}", facecolor="#e9f5e9",
+                                            edgecolor="#008300", linewidth=1))
+                ax.text(x + 0.27 * s, cy - badge_h / 2, "✓", fontsize=15 * s, color="#008300", va="center",
+                        fontweight="bold")
+                ax.text(x + 0.55 * s, cy - badge_h / 2, check, fontsize=8.2 * s, color=INK, va="center", linespacing=1.2)
+            geo.append((x, x + col_w, top, bh))
+        top -= row_h[r] + row_gap
+    arrow = dict(arrowstyle="-|>", mutation_scale=18 * s, color=INK2, linewidth=1.6)
+    for i in range(len(geo) - 1):
+        (a0, a1, at, ab), (b0, b1, bt, bb) = geo[i], geo[i + 1]
+        if (i + 1) % ncols:  # same row: straight arrow at a fixed height
+            yy = at - 1.75 * s
+            ax.add_patch(FancyArrowPatch((a1 - 0.02, yy), (b0 + 0.02, yy), **arrow))
+        else:  # row break: elbow from the bottom of the last band to the top of the next row's first band
+            ymid = bt + row_gap / 2 + 0.05
+            xa = (a0 + a1) / 2
+            xb = (b0 + b1) / 2
+            ya = at - ab - (badge_h + 0.3 * s if stages[i][4] else 0)
+            ax.plot([xa, xa, xb], [ya - 0.05, ymid, ymid], color=INK2, linewidth=1.6, solid_capstyle="round")
+            ax.add_patch(FancyArrowPatch((xb, ymid), (xb, bt + 0.02), **arrow))
+    save(fig, name)
+
+
 if __name__ == "__main__":
+    fig_flowchart()
     if (RES / "xai_shares.csv").exists():
         fig_xai()
     fig_summary_card()
