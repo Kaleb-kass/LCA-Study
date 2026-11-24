@@ -1,0 +1,6 @@
+system,ipcc_min,ipcc_median,ipcc_max
+gas,410,490,650
+wind,7.0,11,56
+pv,18,48,180
+# IPCC AR5 WGIII (2014) Annex III, Table A.III.2: life-cycle emissions, g CO2eq/kWh (min / median / max).
+# Rows: Gas - Combined Cycle; Wind onshore; Solar PV - utility. Literature harmonised to circa-2010 technology and global conditions.

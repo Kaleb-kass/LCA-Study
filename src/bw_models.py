@@ -50,7 +50,7 @@ def build(p: dict) -> None:
         _act(BG, "polymer", "polymers (generic)", "kilogram", [{"input": CO2, "amount": p["ef_polymer"], "type": "biosphere"}]),
         _act(BG, "elec_cn", "electricity, grid, China (Ember, life cycle)", "kilowatt hour", [{"input": CO2, "amount": p["grid_cn"], "type": "biosphere"}]),
         _act(BG, "gas_supply", "natural gas supply chain (IEA)", "megajoule", [{"input": CO2, "amount": p["ef_gas_upstream"], "type": "biosphere"}]),
-        _act(BG, "gas_burned", "natural gas, burned (combustion + supply)", "megajoule",
+        _act(BG, "gas_burned", "natural gas, combustion", "megajoule",
              [{"input": CO2, "amount": p["ef_gas_comb"], "type": "biosphere"}, _tech("gas_supply", 1.0)]),
     ])
     if BG in bd.databases:
@@ -118,7 +118,7 @@ def run(p: dict) -> pd.DataFrame:
         # contribution by background activity (direct CO2e of each process, summed over the supply chain)
         char = lca.characterized_inventory.sum(axis=0).A1
         for (key, idx) in lca.dicts.activity.items():
-            if abs(char[idx]) > 0:
+            if abs(char[idx]) > 1e-9 * abs(lca.score):
                 a = bd.get_activity(key)
                 rows.append({"system": system, "process": a["name"], "database": a["database"],
                              "kg_CO2e_per_kWh": char[idx]})

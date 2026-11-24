@@ -1,0 +1,4 @@
+system,ipcc_min,ipcc_median,ipcc_max,this_study_median,this_study_p2.5,this_study_p97.5,median_ratio
+gas,410,490,650,473,435,516,0.966
+wind,7,11,56,14.8,9.69,21.1,1.35
+pv,18,48,180,25.2,18.1,38.4,0.526
