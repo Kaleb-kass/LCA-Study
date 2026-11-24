@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italy kWh Carbon Explorer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.34.0/plotly.min.js"></script>
+<script src="explorer_data.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3ef; --surface: #fcfcfb; --card: #ffffff; --line: #e4e3df;
+  --ink: #0b0b0b; --ink2: #52514e; --muted: #8a8984;
+  --gas: #2a78d6; --wind: #eb6834; --pv: #1baf7a; --gap: #6250d6;
+  --hero-a: #0d1b2a; --hero-b: #1b3a4b; --hero-ink: #f5f4ef; --hero-ink2: #b9c4cc;
+  --ok: #008300;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --card: #20201f; --line: #33332f;
+    --ink: #f0efec; --ink2: #c3c2b7; --muted: #8f8e87;
+    --gas: #3987e5; --wind: #d95926; --pv: #199e70; --gap: #9085e9;
+    --hero-a: #070d14; --hero-b: #10232e; --ok: #0ca30c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --card: #20201f; --line: #33332f;
+  --ink: #f0efec; --ink2: #c3c2b7; --muted: #8f8e87;
+  --gas: #3987e5; --wind: #d95926; --pv: #199e70; --gap: #9085e9;
+  --hero-a: #070d14; --hero-b: #10232e; --ok: #0ca30c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+header.hero { color: var(--hero-ink); padding: 56px 0 40px; position: relative; overflow: hidden;
+  background: radial-gradient(1200px 500px at 85% -10%, #2a78d633, transparent 60%),
+              radial-gradient(900px 400px at 0% 110%, #1baf7a2e, transparent 60%),
+              linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--hero-ink2); }
+h1 { font-size: clamp(28px, 4.4vw, 48px); line-height: 1.08; margin: 10px 0 12px; max-width: 900px; }
+.lede { color: var(--hero-ink2); max-width: 760px; font-size: 17px; margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.tile { background: #ffffff10; border: 1px solid #ffffff22; border-radius: 14px; padding: 18px 20px;
+  backdrop-filter: blur(6px); position: relative; overflow: hidden; }
+.tile::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--c); }
+.tile .name { color: var(--hero-ink2); font-size: 14px; }
+.tile .num { font-size: clamp(40px, 6vw, 64px); font-weight: 800; line-height: 1; margin: 8px 0 4px;
+  font-variant-numeric: proportional-nums; }
+.tile .unit { color: var(--hero-ink2); font-size: 13px; }
+.badge { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; font-size: 13px;
+  color: var(--hero-ink2); }
+.badge b { color: var(--hero-ink); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; }
+section { padding: 44px 0 8px; }
+h2 { font-size: 26px; margin: 0 0 6px; }
+.sub { color: var(--ink2); margin: 0 0 18px; max-width: 820px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.grid-what { display: grid; grid-template-columns: 360px 1fr; gap: 16px; }
+.plot { width: 100%; height: 460px; }
+.sliders .group { margin-bottom: 14px; }
+.sliders .gtitle { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+  margin: 4px 0 6px; display: flex; align-items: center; gap: 8px; }
+.sliders .gtitle i { width: 14px; height: 3px; border-radius: 2px; background: var(--c); display: inline-block; }
+.srow { margin: 8px 0 12px; }
+.srow label { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--ink); }
+.srow label span.v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.srow input[type=range] { width: 100%; accent-color: var(--c); }
+.srow .src { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.live { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.live .k { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; position: relative; }
+.live .k::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;
+  border-radius: 0 3px 3px 0; background: var(--c); }
+.live .k .n { font-size: 30px; font-weight: 800; }
+.live .k .l { font-size: 13px; color: var(--ink2); }
+.live .k .d { font-size: 12px; color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+button, select { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.note { font-size: 13px; color: var(--ink2); }
+.callout { border-left: 3px solid var(--gap); padding: 8px 12px; background: var(--surface); border-radius: 0 8px 8px 0;
+  font-size: 14px; margin-top: 12px; }
+footer { color: var(--ink2); font-size: 13px; padding: 36px 0 60px; }
+footer a { color: inherit; }
+.theme { position: absolute; top: 16px; right: 16px; background: #ffffff14; color: var(--hero-ink);
+  border-color: #ffffff33; }
+@media (max-width: 900px) {
+  .tiles, .live { grid-template-columns: 1fr; }
+  .grid2, .grid-what { grid-template-columns: 1fr; }
+  .plot { height: 380px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="theme" id="themeBtn" type="button">Toggle theme</button>
+  <div class="wrap">
+    <div class="eyebrow">Open-data life-cycle assessment · Italy · Brightway + Monte Carlo + Sobol</div>
+    <h1>What does a kilowatt-hour really cost the climate?</h1>
+    <p class="lede">Gas, onshore wind and utility-scale solar in Italy, from mine to grid. Every number comes
+      from open sources and 10,000 correlated simulations. Move the sliders, click the map, and watch the
+      footprint change.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="badge" id="badge"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Italy's sun, site by site</h2>
+    <p class="sub">527 PVGIS sites across Italy. Colour shows the life-cycle footprint of solar power at each
+      site, with all other parameters at their central values. <b>Click a site</b> to load its sunshine into
+      the what-if model below.</p>
+    <div class="grid2">
+      <div class="card"><div id="map" class="plot" role="img" aria-label="Map of Italy with PV footprint by site"></div></div>
+      <div class="card">
+        <div id="siteInfo" class="note"></div>
+        <div id="regionPlot" class="plot" style="height:380px" role="img" aria-label="PV footprint by region"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What if…?</h2>
+    <p class="sub">Each slider spans the parameter's own uncertainty range from the study. The three
+      systems are recomputed live in your browser with the same equations as the Python model.</p>
+    <div class="grid-what">
+      <div class="card sliders" id="sliders"></div>
+      <div class="card">
+        <div class="live" id="live"></div>
+        <div class="row"><button type="button" id="reset">Reset to central values</button>
+          <span class="note">Grey bands: IPCC AR5 literature range · line: IPCC median</span></div>
+        <div id="whatif" class="plot" style="height:360px" role="img" aria-label="Live results against IPCC ranges"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How certain are we?</h2>
+    <p class="sub">10,000 Monte Carlo runs. All three systems share each run's background factors (steel,
+      aluminium, grids), so the comparison between them is like-for-like. Wind comes out below solar in
+      <b id="pwind"></b> of runs.</p>
+    <div class="card">
+      <div class="row" id="scaleBtns">
+        <button type="button" data-scale="log" aria-pressed="true">All three (log scale)</button>
+        <button type="button" data-scale="linear" aria-pressed="false">Wind vs PV (linear)</button>
+      </div>
+      <div id="dist" class="plot" role="img" aria-label="Monte Carlo distributions"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What drives the uncertainty?</h2>
+    <p class="sub">Sobol total-order indices: the share of output variance each parameter is involved in.
+      Switch to <b>PV minus wind</b> to see which uncertainties actually matter for the comparison.</p>
+    <div class="card">
+      <div class="row"><label for="sobolSel" class="note">Result:</label>
+        <select id="sobolSel">
+          <option value="pv">Utility-scale PV</option><option value="wind">Onshore wind</option>
+          <option value="pv_minus_wind" selected>PV minus wind (the comparison)</option><option value="gas">Natural-gas CCGT</option>
+        </select></div>
+      <div id="sobol" class="plot" role="img" aria-label="Sobol indices"></div>
+      <div class="callout" id="callout"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><b>Method.</b> Functional unit: 1 kWh delivered to the grid in Italy. Climate change (GWP100, IPCC AR6).
+    Parametric models built in Brightway and verified against a NumPy implementation; Monte Carlo with shared
+    background draws; Sobol indices (Saltelli/Jansen, validated on the Ishigami function); wind non-material burdens
+    calibrated on three public Vestas LCAs (leave-one-out error within 6%).</p>
+  <p><b>Data.</b> IEA PVPS (2020) inventories and methodology guidelines; PVGIS 5.3 (EU JRC); Eurostat; Ember;
+    ISPRA; IEA (2026) LNG report; worldsteel; International Aluminium Institute; International Copper Association;
+    Vestas public LCAs; IPCC AR5 Annex III (benchmark). Full list, licences and processing:
+    <code>docs/data-sources.md</code> and <code>data/raw-manifest.csv</code>.</p>
+  <p><b>Limitations.</b> Simplified open-data model; 2018–2020 PV technology; a dated, heavy PV mounting
+    dataset; some background factors from secondary sources. No ISO critical review.</p>
+</footer>
+
+<script>
+(() => {
+  const D = window.LCA_DATA;
+  const C = D.central;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const SYS = [["gas", "Natural-gas CCGT"], ["pv", "Utility-scale PV"], ["wind", "Onshore wind"]];
+  const fmt = v => v >= 100 ? v.toFixed(0) : v.toFixed(1);
+
+  // ---------- model (same equations as src/model.py) ----------
+  function gas(p) { return 3.6 / p.eta_gas * (p.ef_gas_comb + p.ef_gas_upstream); }
+  function wind(p) {
+    const m = D.windMaterialsPerMW, up = 1 + p.uplift_wind;
+    const kwh = p.cf_wind * 8760 * p.lifetime_wind * 1000;
+    const s = m.steel * p.ef_steel + m.concrete / 1000 / p.concrete_density * p.ef_concrete
+      + m.glass_fibre * p.ef_glass_fibre + m.polymer * p.ef_polymer
+      + m.aluminium * p.ef_aluminium + m.copper * p.ef_copper;
+    return s * up / kwh;
+  }
+  function pv(p) {
+    const cell = p.cell_per_panel, wafer = cell * p.wafer_per_cell, ingot = wafer * p.si_per_wafer;
+    const sog = ingot * D.sogPerIngot, mgsi = sog * p.mgsi_per_sogsi;
+    const elec = mgsi * p.elec_mgsi + sog * p.elec_sogsi + ingot * p.elec_ingot + wafer * p.elec_wafer
+      + cell * p.elec_cell + p.elec_panel;
+    const gasMJ = sog * p.heat_sogsi + ingot * p.gas_ingot;
+    const kwp = p.module_power, L = p.lifetime_pv, d = p.degradation;
+    const kwhM2 = kwp * p.irradiation * p.performance_ratio * (L - d * L * L / 2);
+    const bos = (p.steel_inverter * p.ef_steel + p.al_inverter * p.ef_aluminium + p.cu_inverter * p.ef_copper)
+      * p.inverter_replacement + p.cu_cable * p.ef_copper + p.polymer_cable * p.ef_polymer;
+    const burden = elec * p.grid_cn + gasMJ * (p.ef_gas_comb + p.ef_gas_upstream) + mgsi * p.co2_mgsi
+      + p.glass_panel * p.ef_glass + p.al_panel * p.ef_aluminium + p.cu_panel * p.ef_copper
+      + p.polymer_panel * p.ef_polymer + p.steel_mount * p.ef_steel + p.concrete_mount * p.ef_concrete + bos * kwp;
+    return burden / kwhM2;
+  }
+  const totals = p => ({ gas: gas(p) * 1000, wind: wind(p) * 1000, pv: pv(p) * 1000 });
+
+  // self-check against Python
+  const t0 = totals(C);
+  const ok = ["gas", "wind", "pv"].every(k => Math.abs(t0[k] - D.check[k]) < 1e-6 * D.check[k]);
+
+  // ---------- hero ----------
+  const tiles = document.getElementById("tiles");
+  SYS.forEach(([k, name]) => {
+    const s = D.summary[k];
+    const el = document.createElement("div");
+    el.className = "tile"; el.style.setProperty("--c", `var(--${k})`);
+    const n = document.createElement("div"); n.className = "name"; n.textContent = name;
+    const v = document.createElement("div"); v.className = "num"; v.textContent = "0";
+    const u = document.createElement("div"); u.className = "unit";
+    u.textContent = `g CO₂e per kWh (median) · 95% interval ${fmt(s["2.5%"])}–${fmt(s["97.5%"])}`;
+    el.append(n, v, u); tiles.append(el);
+    const target = s["50%"], t1 = performance.now();
+    const step = now => { const f = Math.min(1, (now - t1) / 1200), e = 1 - Math.pow(1 - f, 3);
+      v.textContent = fmt(target * e); if (f < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  const badge = document.getElementById("badge");
+  const dot = document.createElement("span"); dot.className = "dot";
+  if (!ok) dot.style.background = "#e34948";
+  const bt = document.createElement("span");
+  bt.innerHTML = ok ? "<b>Model check passed</b> · browser model matches the Python/Brightway results"
+                    : "<b>Model check failed</b> · browser and Python results differ";
+  badge.append(dot, bt);
+  document.getElementById("pwind").textContent = (D.pWindLtPv * 100).toFixed(1) + "%";
+
+  // ---------- plot theme ----------
+  const base = () => ({
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif", color: css("--ink2"), size: 12.5 },
+    margin: { l: 60, r: 20, t: 20, b: 50 },
+    xaxis: { gridcolor: css("--line"), zerolinecolor: css("--line"), linecolor: css("--line") },
+    yaxis: { gridcolor: css("--line"), zerolinecolor: css("--line"), linecolor: css("--line") },
+    hoverlabel: { bgcolor: css("--card"), bordercolor: css("--line"), font: { color: css("--ink") } },
+  });
+  const cfg = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["lasso2d", "select2d"] };
+
+  // ---------- what-if state ----------
+  const state = Object.assign({}, C);
+  const NICE = {
+    cf_wind: "Wind capacity factor", lifetime_wind: "Wind plant lifetime", ef_steel: "Steel emission factor",
+    steel_mount: "PV mounting steel", performance_ratio: "PV performance ratio", lifetime_pv: "PV plant lifetime",
+    grid_cn: "Chinese grid (PV manufacturing)", eta_gas: "Gas plant efficiency",
+    ef_gas_upstream: "Gas supply-chain emissions", irradiation: "PV site irradiation",
+  };
+  const GROUPS = [["Wind", "wind", ["cf_wind", "lifetime_wind"]],
+                  ["Solar PV", "pv", ["irradiation", "performance_ratio", "lifetime_pv", "steel_mount", "grid_cn"]],
+                  ["Gas", "gas", ["eta_gas", "ef_gas_upstream"]],
+                  ["Shared by all", "gap", ["ef_steel"]]];
+  const showVal = (k, v) => {
+    const u = D.sliders[k].unit;
+    if (k === "ef_gas_upstream") return (v * 1000).toFixed(1) + " g CO₂e/MJ";
+    if (k === "grid_cn") return (v * 1000).toFixed(0) + " g/kWh";
+    if (u === "-") return v.toFixed(3);
+    return (v >= 100 ? v.toFixed(0) : v.toFixed(2)) + " " + u;
+  };
+  const inputs = {};
+  const sl = document.getElementById("sliders");
+  GROUPS.forEach(([title, colorKey, keys]) => {
+    const g = document.createElement("div"); g.className = "group"; g.style.setProperty("--c", `var(--${colorKey})`);
+    const gt = document.createElement("div"); gt.className = "gtitle";
+    const i = document.createElement("i"); const tt = document.createElement("span"); tt.textContent = title;
+    gt.append(i, tt); g.append(gt);
+    keys.forEach(k => {
+      const [lo, hi] = D.sliders[k].range;
+      const row = document.createElement("div"); row.className = "srow";
+      const lab = document.createElement("label"); lab.htmlFor = "s_" + k;
+      const nm = document.createElement("span"); nm.textContent = NICE[k];
+      const vv = document.createElement("span"); vv.className = "v";
+      lab.append(nm, vv);
+      const inp = document.createElement("input");
+      Object.assign(inp, { type: "range", id: "s_" + k, min: lo, max: hi, step: (hi - lo) / 200, value: C[k] });
+      const src = document.createElement("div"); src.className = "src"; src.textContent = D.sliders[k].source;
+      row.append(lab, inp, src); g.append(row);
+      inp.addEventListener("input", () => { state[k] = +inp.value; vv.textContent = showVal(k, state[k]); update(); });
+      vv.textContent = showVal(k, C[k]);
+      inputs[k] = { inp, vv };
+    });
+    sl.append(g);
+  });
+  const setParam = (k, v) => { state[k] = v; inputs[k].inp.value = v; inputs[k].vv.textContent = showVal(k, v); };
+  document.getElementById("reset").addEventListener("click", () => {
+    Object.keys(inputs).forEach(k => setParam(k, C[k])); update(); });
+
+  const live = document.getElementById("live");
+  const liveEls = {};
+  SYS.forEach(([k, name]) => {
+    const el = document.createElement("div"); el.className = "k"; el.style.setProperty("--c", `var(--${k})`);
+    const n = document.createElement("div"); n.className = "n";
+    const l = document.createElement("div"); l.className = "l"; l.textContent = name + " · g CO₂e/kWh";
+    const d = document.createElement("div"); d.className = "d";
+    el.append(n, l, d); live.append(el); liveEls[k] = { n, d };
+  });
+
+  function drawWhatIf(t) {
+    const y = SYS.map(s => s[1]);
+    const shapes = [], traces = [];
+    SYS.forEach(([k], i) => {
+      const b = D.ipcc[k];
+      shapes.push({ type: "rect", xref: "x", yref: "y", x0: b.ipcc_min, x1: b.ipcc_max, y0: i - 0.3, y1: i + 0.3,
+                    fillcolor: css("--line"), opacity: 0.7, line: { width: 0 }, layer: "below" });
+      shapes.push({ type: "line", x0: b.ipcc_median, x1: b.ipcc_median, y0: i - 0.3, y1: i + 0.3,
+                    line: { color: css("--muted"), width: 2 } });
+    });
+    traces.push({ type: "scatter", mode: "markers+text", x: SYS.map(s => t[s[0]]), y,
+      marker: { size: 22, color: SYS.map(s => css("--" + s[0])), line: { color: css("--card"), width: 3 } },
+      text: SYS.map(s => fmt(t[s[0]])), textposition: "top center", textfont: { size: 15, color: css("--ink") },
+      hovertemplate: "%{y}: <b>%{x:.1f}</b> g CO₂e/kWh<extra></extra>" });
+    const lay = Object.assign(base(), { shapes, showlegend: false, margin: { l: 130, r: 20, t: 30, b: 50 } });
+    lay.xaxis = Object.assign(lay.xaxis, { type: "log", range: [Math.log10(4), Math.log10(900)],
+      tickvals: [5, 10, 20, 50, 100, 200, 500], title: { text: "g CO₂e per kWh (log scale)" } });
+    lay.yaxis = Object.assign(lay.yaxis, { type: "category", categoryarray: y, showgrid: false,
+      tickfont: { size: 13, color: css("--ink") } });
+    Plotly.react("whatif", traces, lay, cfg);
+  }
+
+  function update() {
+    const t = totals(state);
+    SYS.forEach(([k]) => {
+      liveEls[k].n.textContent = fmt(t[k]);
+      const delta = (t[k] / t0[k] - 1) * 100;
+      liveEls[k].d.textContent = Math.abs(delta) < 0.05 ? "central case"
+        : `${delta > 0 ? "+" : ""}${delta.toFixed(1)}% vs central case`;
+    });
+    drawWhatIf(t);
+  }
+
+  // ---------- map ----------
+  const P = D.pvgis;
+  const pvAt = irr => pv(Object.assign({}, C, { irradiation: irr })) * 1000;
+  const pvSite = P.irr.map(pvAt);
+  function drawMap(sel) {
+    const tr = [{ type: "scattergeo", lat: P.lat, lon: P.lon, mode: "markers",
+      marker: { size: 7.5, color: pvSite, colorscale: [[0, "#cdeee0"], [0.5, "#1baf7a"], [1, "#0b4f37"]],
+                line: { width: 0 },
+                colorbar: { title: { text: "g CO₂e/kWh", side: "right" }, thickness: 12, len: 0.8,
+                            tickfont: { color: css("--ink2") } } },
+      text: P.region, customdata: P.irr,
+      hovertemplate: "<b>%{marker.color:.1f}</b> g CO₂e/kWh<br>%{text}<br>%{customdata:.0f} kWh/m²·yr in-plane<extra></extra>" }];
+    if (sel !== undefined) tr.push({ type: "scattergeo", lat: [P.lat[sel]], lon: [P.lon[sel]], mode: "markers",
+      marker: { size: 18, color: "rgba(0,0,0,0)", line: { color: css("--ink"), width: 2.5 } }, hoverinfo: "skip" });
+    const lay = Object.assign(base(), { margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false,
+      geo: { scope: "europe", resolution: 50, projection: { type: "mercator" },
+             lonaxis: { range: [6, 19.2] }, lataxis: { range: [36.2, 47.3] },
+             showland: true, landcolor: css("--surface"), showocean: true, oceancolor: css("--bg"),
+             showcountries: true, countrycolor: css("--line"), coastlinecolor: css("--muted"),
+             bgcolor: "rgba(0,0,0,0)", showlakes: false } });
+    Plotly.react("map", tr, lay, cfg);
+  }
+  function siteInfo(i) {
+    const el = document.getElementById("siteInfo");
+    el.textContent = "";
+    const b = document.createElement("b");
+    if (i === undefined) { b.textContent = "Click any site on the map."; el.append(b); return; }
+    b.textContent = `${P.region[i]} (${P.lat[i].toFixed(2)}°N, ${P.lon[i].toFixed(2)}°E): `;
+    el.append(b, document.createTextNode(
+      `${fmt(pvSite[i])} g CO₂e/kWh at ${P.irr[i].toFixed(0)} kWh/m²·yr. Loaded into the what-if model.`));
+  }
+  function drawRegions() {
+    const by = {};
+    const short = r => r.replace("Provincia Autonoma di ", "P.A. ").replace("Valle d'Aosta/Vallée d'Aoste", "Valle d'Aosta");
+    P.region.forEach((r, i) => (by[short(r)] = by[short(r)] || []).push(pvSite[i]));
+    const rows = Object.entries(by).map(([r, v]) => [r, v.reduce((a, b) => a + b, 0) / v.length])
+      .sort((a, b) => b[1] - a[1]);
+    const lay = Object.assign(base(), { margin: { l: 130, r: 40, t: 30, b: 40 },
+      title: { text: "Average PV footprint by region", x: 0, font: { size: 14, color: css("--ink") } } });
+    lay.xaxis.title = { text: "g CO₂e/kWh" };
+    lay.yaxis = Object.assign(lay.yaxis, { showgrid: false, tickfont: { size: 11, color: css("--ink") } });
+    Plotly.react("regionPlot", [{ type: "bar", orientation: "h", y: rows.map(r => r[0]), x: rows.map(r => r[1]),
+      marker: { color: css("--pv") }, text: rows.map(r => r[1].toFixed(1)), textposition: "outside", cliponaxis: false,
+      hovertemplate: "%{y}: <b>%{x:.1f}</b> g CO₂e/kWh<extra></extra>" }], lay, cfg);
+  }
+
+  // ---------- distributions ----------
+  let scale = "log";
+  // Histograms computed here (log-spaced bins on the log view) and drawn as filled step lines,
+  // because Plotly's histogram trace bins in linear space even on a log axis.
+  function bins(values, log, n) {
+    const tf = log ? Math.log10 : (v => v), inv = log ? (v => Math.pow(10, v)) : (v => v);
+    const t = values.map(tf), lo = Math.min(...t), hi = Math.max(...t), w = (hi - lo) / n;
+    const counts = new Array(n).fill(0);
+    t.forEach(v => counts[Math.min(n - 1, Math.floor((v - lo) / w))]++);
+    return { x: counts.map((_, i) => inv(lo + (i + 0.5) * w)), y: counts,
+             lo: counts.map((_, i) => inv(lo + i * w)), hi: counts.map((_, i) => inv(lo + (i + 1) * w)) };
+  }
+  function drawDist() {
+    const log = scale === "log";
+    const keys = log ? ["gas", "pv", "wind"] : ["pv", "wind"];
+    const tr = keys.map(k => {
+      const h = bins(D.mc[k], log, 40);
+      return { type: "scatter", mode: "lines", x: h.x, y: h.y, name: SYS.find(s => s[0] === k)[1],
+        line: { color: css("--" + k), width: 2, shape: "hvh" }, fill: "tozeroy",
+        fillcolor: css("--" + k) + "b0", customdata: h.lo.map((l, i) => [l, h.hi[i]]),
+        hovertemplate: "%{customdata[0]:.1f}–%{customdata[1]:.1f} g/kWh<br><b>%{y}</b> runs<extra>%{fullData.name}</extra>" };
+    });
+    const lay = Object.assign(base(), { legend: { orientation: "h", y: 1.1 }, hovermode: "closest" });
+    lay.xaxis = Object.assign(lay.xaxis, log
+      ? { type: "log", tickvals: [5, 10, 20, 50, 100, 200, 500], range: [Math.log10(5), Math.log10(700)],
+          title: { text: "g CO₂e per kWh (log scale)" } }
+      : { type: "linear", title: { text: "g CO₂e per kWh" } });
+    lay.yaxis.title = { text: "runs (of a 4,000-run sample)" };
+    Plotly.react("dist", tr, lay, cfg);
+  }
+  document.querySelectorAll("#scaleBtns button").forEach(b => b.addEventListener("click", () => {
+    scale = b.dataset.scale;
+    document.querySelectorAll("#scaleBtns button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    drawDist();
+  }));
+
+  // ---------- sobol ----------
+  const PNICE = Object.assign({}, NICE, { ef_steel: "Steel emission factor (shared)", wind_model: "Wind turbine model",
+    uplift_wind: "Wind non-material burdens", ef_polymer: "Polymer factor (shared)", ef_aluminium: "Aluminium factor (shared)",
+    cell_per_panel: "Cell area per panel", si_per_wafer: "Silicon per wafer", ef_gas_comb: "Gas combustion factor",
+    ef_concrete: "Concrete factor (shared)", ef_glass_fibre: "Glass-fibre factor", elec_wafer: "Wafer electricity",
+    ef_copper: "Copper factor (shared)", ef_glass: "Glass factor (shared)" });
+  function drawSobol() {
+    const t = document.getElementById("sobolSel").value;
+    const s = D.sobol[t];
+    const n = Math.min(10, s.parameter.length);
+    const idx = [...Array(n).keys()].reverse();
+    const colorKey = { pv: "--pv", wind: "--wind", gas: "--gas", pv_minus_wind: "--gap" }[t];
+    const lay = Object.assign(base(), { margin: { l: 220, r: 30, t: 20, b: 50 }, showlegend: false });
+    lay.xaxis = Object.assign(lay.xaxis, { range: [0, 1], title: { text: "Sobol total-order index" } });
+    lay.yaxis = Object.assign(lay.yaxis, { showgrid: false, tickfont: { size: 12, color: css("--ink") } });
+    Plotly.react("sobol", [{ type: "bar", orientation: "h", y: idx.map(i => PNICE[s.parameter[i]] || s.parameter[i]),
+      x: idx.map(i => s.ST[i]), marker: { color: css(colorKey) },
+      error_x: { type: "data", symmetric: false, array: idx.map(i => s.ST_hi[i] - s.ST[i]),
+                 arrayminus: idx.map(i => s.ST[i] - s.ST_lo[i]), color: css("--ink"), thickness: 1 },
+      text: idx.map(i => s.ST[i].toFixed(2)), textposition: "auto", insidetextanchor: "end", cliponaxis: false,
+      insidetextfont: { color: "#ffffff" }, outsidetextfont: { color: css("--ink2") },
+      hovertemplate: "%{y}<br>total-order <b>%{x:.3f}</b><extra></extra>" }], lay, cfg);
+    const st = name => { const j = D.sobol[name].parameter.indexOf("ef_steel"); return j < 0 ? 0 : D.sobol[name].ST[j]; };
+    document.getElementById("callout").textContent =
+      `The shared steel factor explains ${(st("wind") * 100).toFixed(0)}% of wind's variance and ` +
+      `${(st("pv") * 100).toFixed(0)}% of PV's, but only ${(st("pv_minus_wind") * 100).toFixed(0)}% of the ` +
+      `difference between them: it moves both technologies together, so it cancels in the comparison.`;
+  }
+  document.getElementById("sobolSel").addEventListener("change", drawSobol);
+
+  // ---------- wiring ----------
+  let selected;
+  function drawAll() { drawMap(selected); drawRegions(); update(); drawDist(); drawSobol(); }
+  siteInfo();
+  drawAll();
+  document.getElementById("map").on("plotly_click", ev => {
+    const pt = ev.points.find(p => p.curveNumber === 0);
+    if (!pt) return;
+    selected = pt.pointIndex;
+    setParam("irradiation", P.irr[selected]);
+    siteInfo(selected); drawMap(selected); update();
+  });
+  const btn = document.getElementById("themeBtn");
+  btn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("lca-theme", root.dataset.theme); } catch (e) {}
+    drawAll();
+  });
+  try { const t = localStorage.getItem("lca-theme"); if (t) { document.documentElement.dataset.theme = t; drawAll(); } } catch (e) {}
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+})();
+</script>
+</body>
+</html>

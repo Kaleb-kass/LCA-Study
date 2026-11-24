@@ -40,6 +40,19 @@ and writes tidy tables to `data/processed/`. Add `--no-fetch` to reprocess an ex
 ```
 Sources, licences and processing rules: [`docs/data-sources.md`](docs/data-sources.md).
 
+## Run the study and make the figures
+```powershell
+.\env\Scripts\python.exe src\calibrate_wind.py     # wind non-material uplift from Vestas LCAs
+.\env\Scripts\python.exe src\bw_models.py          # Brightway baseline + contribution, verified vs NumPy
+.\env\Scripts\python.exe src\analysis.py           # Monte Carlo, Sobol indices
+.\env\Scripts\python.exe src\surrogates.py         # ML surrogate stress-test (slow)
+.\env\Scripts\python.exe src\figures.py            # figures/fig0-fig4 (PNG 300 dpi + PDF)
+.\env\Scripts\python.exe src\export_explorer.py    # data for the interactive explorer
+```
+**Interactive explorer:** open `figures/explorer.html` in a browser (needs internet once, for the
+Plotly library). It has a clickable map of Italy, live what-if sliders that re-run the model in the
+browser, uncertainty and sensitivity charts, light/dark mode. It is a local file: nothing is published.
+
 ## Layout
 ```
 src/            code (lca_env.py keeps Brightway inside the project; smoke_test.py checks the setup)
