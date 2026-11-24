@@ -73,14 +73,24 @@ established in the LCA literature \citep{groen2017,qin2018}. Second, machine-lea
 explanations, for example SHAP \citep{lundberg2017shap}, are increasingly used to explore LCA uncertainty, but are
 rarely checked against an exact answer.
 
-This study addresses both issues with a deliberately compact, fully open model of three technologies for
-Italy. Its contributions are: (i)~an application of dependent sampling to gas, wind and PV in Italy with open
-data only, and a Sobol decomposition of the \emph{difference} between technologies, which quantifies how shared
-uncertainties cancel; (ii)~a stress-test of four ML surrogates inside and outside their training range,
-including whether they reproduce the exact sensitivity indices; and (iii)~to our knowledge (from a
-non-exhaustive search), the first grading of SHAP and permutation importance against exact Sobol indices in an
-LCA model. All results are reproducible from the project repository, and an interactive explorer allows readers
-to vary the key assumptions themselves.
+Dependent sampling has been shown to matter in comparative LCA \citep{henriksson2015,gregory2016,mendoza2018},
+and sensitivity analyses aimed at the comparison rather than at each alternative have been proposed
+\citep{gregory2016,ravikumar2018,marchese2018}. Parameterised models with Sobol analysis are available as open
+tools \citep{jolivet2021,cucurachi2021,douziech2021}, and Kim et al.\ \citep{kim2025} recently combined correlated sampling
+with gradient-boosted trees and SHAP to rank the inputs of large LCA models. To our knowledge, none of these
+studies checks how faithfully ML-based importance measures reproduce exact variance-based indices, or how far ML
+surrogates can be trusted outside their training range.
+
+This study addresses these gaps with a deliberately compact, fully open model of three technologies for Italy in
+which the exact answer is always available. Its contributions are: (i)~a joint-sampling case study of gas, wind
+and PV in Italy with open data only, including a Sobol decomposition of the \emph{difference} between
+technologies that quantifies, parameter by parameter, how much of the importance of a shared uncertainty
+disappears in the comparison; (ii)~a controlled test of how faithfully SHAP and permutation importance reproduce
+exact Sobol shares, motivated by the recent use of SHAP for LCA sensitivity analysis \citep{kim2025}; and
+(iii)~a stress-test of four ML surrogates inside and outside their training range. These claims rest on a
+documented but single-index literature search (protocol in the project repository). All results are
+reproducible from the project repository, and an interactive explorer allows readers to vary the key
+assumptions themselves.
 
 %% ------------------------------------------------------------------------------------------------
 \section{Goal, scope and data}

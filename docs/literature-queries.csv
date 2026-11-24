@@ -1,0 +1,13 @@
+query_id,query,from_date,returned,total_matches,searched_on,index
+Q1,comparative life cycle assessment uncertainty correlated Monte Carlo,2005-01-01,25,7755,2026-11-24,OpenAlex
+Q2,life cycle assessment global sensitivity analysis Sobol indices,2005-01-01,25,1372,2026-11-24,OpenAlex
+Q3,life cycle assessment SHAP explainable machine learning,2005-01-01,25,9038,2026-11-24,OpenAlex
+Q4,life cycle assessment machine learning surrogate model uncertainty,2005-01-01,25,10388,2026-11-24,OpenAlex
+Q5,life cycle assessment value of information decision uncertainty,2005-01-01,25,266463,2026-11-24,OpenAlex
+Q6,life cycle assessment ranking robustness rank acceptability,2005-01-01,25,13569,2026-11-24,OpenAlex
+Q7,sensitivity analysis of the difference between alternatives life cycle assessment shared parameters,2005-01-01,25,106655,2026-11-24,OpenAlex
+Q8,life cycle assessment electricity generation uncertainty photovoltaic wind natural gas Monte Carlo comparison,2005-01-01,25,1837,2026-11-24,OpenAlex
+Q9,Shapley effects dependent inputs global sensitivity life cycle assessment,2005-01-01,25,2290,2026-11-24,OpenAlex
+Q10,parameterized life cycle assessment Sobol Brightway,2005-01-01,10,10,2026-11-24,OpenAlex
+Q11,surrogate model extrapolation Sobol sensitivity indices machine learning accuracy,2005-01-01,25,384,2026-11-24,OpenAlex
+Q12,SHAP versus Sobol sensitivity indices comparison explainable machine learning,2005-01-01,25,311,2026-11-24,OpenAlex
