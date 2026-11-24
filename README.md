@@ -8,7 +8,8 @@ shared without the author's explicit approval.** Full plan: [`docs/BRIEF.md`](do
 
 ## Status
 - Folder, isolated environment and Brightway verified (`src/smoke_test.py` passes).
-- No inventory data downloaded yet. Open decisions are listed in `docs/BRIEF.md`, section 12.
+- Open-data route (no ecoinvent); gas, wind and PV in Italy. Data pipeline and GWP100 method built;
+  system models not yet built. Decisions: `docs/decision-log.md`.
 
 ## Run anything in the project environment
 From this folder (PowerShell), call the environment's Python directly:
@@ -25,6 +26,19 @@ Never run `pip` with the global Python. Rebuild the environment from the lock fi
 python -m venv env
 .\env\Scripts\python.exe -m pip install -r requirements.lock
 ```
+
+## Rebuild the data and the Brightway foundation
+Each script fetches its raw data into `data/raw/` (git-ignored, recorded in `data/raw-manifest.csv`)
+and writes tidy tables to `data/processed/`. Add `--no-fetch` to reprocess an existing download
+(Ember, PVGIS).
+
+```powershell
+.\env\Scripts\python.exe src\bw_foundation.py   # Brightway project, biosphere, GWP100 (IPCC AR6) method
+.\env\Scripts\python.exe src\data\eurostat.py   # Italian wind/PV capacity factors
+.\env\Scripts\python.exe src\data\ember.py      # grid CO2 intensity (PV manufacturing countries)
+.\env\Scripts\python.exe src\data\pvgis.py      # PV yield grid over Italy (~10-15 min)
+```
+Sources, licences and processing rules: [`docs/data-sources.md`](docs/data-sources.md).
 
 ## Layout
 ```

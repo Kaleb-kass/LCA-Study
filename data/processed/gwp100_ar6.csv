@@ -1,0 +1,10 @@
+code,name,formula,gwp100,note
+co2_fossil,"Carbon dioxide, fossil",CO2,1,
+ch4_fossil,"Methane, fossil",CH4,29.8,"Fugitive fossil methane (gas supply chain leaks, venting). Includes the oxidation-to-CO2 effect"
+ch4_nonfossil,"Methane, non-fossil",CH4,27.0,"Methane from combustion and all other sources: carbon already counted in CO2, so no oxidation effect (avoids double counting)"
+n2o,Dinitrogen monoxide,N2O,273,
+sf6,Sulfur hexafluoride,SF6,24300,
+nf3,Nitrogen trifluoride,NF3,17400,
+cf4,"Tetrafluoromethane (PFC-14)",CF4,7380,
+c2f6,"Hexafluoroethane (PFC-116)",C2F6,12400,
+# Source: GHG Protocol (2024) "Global Warming Potential Values" (August 2024), AR6 column, which cites IPCC AR6 WG1 Ch. 7 (Smith et al. 2021, Supplementary Material; Tables 7.15 and 7.SM.6). Raw file: data/raw/ghgp-gwp-2024/. Retrieved 2026-11-24.,,,,

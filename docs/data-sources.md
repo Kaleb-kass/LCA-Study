@@ -132,7 +132,19 @@ These are shared across systems and sampled once per Monte Carlo run (section 2)
 | ISPRA 413/2025 report | "Riproduzione autorizzata citando la fonte" | Usable; Table 1.2 = natural-gas CO2 factor per TJ |
 | JEC WTW v5 | "All rights reserved unless otherwise indicated" (repository) | Read the PDF's front matter; numbers can still be cited as facts, but the tables must not be redistributed |
 
-## 7. Next actions (in priority order)
+## 7. Pipeline status (2026-11-24)
+
+| Script | Source | Output in `data/processed/` | Status |
+|---|---|---|---|
+| `src/bw_foundation.py` | GHG Protocol AR6 GWP table | Brightway biosphere + GWP100 method (from `gwp100_ar6.csv`) | Done, self-test passes |
+| `src/data/eurostat.py` | Eurostat `nrg_inf_epcrw`, `nrg_bal_peh` | `eurostat_it_capacity_factors.csv` (wind, PV, by year, mid-year capacity) | Done |
+| `src/data/ember.py` | Ember yearly global CSV | `ember_grid_co2_intensity.csv` (China, Italy, World and others) | Done; direct vs life cycle still to confirm |
+| `src/data/pvgis.py` | PVGIS 5.3 + GISCO NUTS-2 | `pvgis_it_yield.csv` (0.25-degree grid, loss = 0) | Running |
+
+**PV source decision:** the IEA PVPS **2020** report (T12-19:2020) replaces the 2026 edition, whose
+licence forbids text- and data-mining. See `decision-log.md`.
+
+## 8. Next actions (in priority order)
 
 1. Extract text from the downloaded IEA PVPS 2026 report and the ISPRA 413/2025 report: licence pages,
    ecoinvent linkage, inventory tables, CCGT efficiency table. Needs a PDF text extractor in the venv
