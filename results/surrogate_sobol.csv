@@ -1,0 +1,109 @@
+target,model,n_train,rep,max_abs_ST_error,spearman_ST,top3_match
+pv,linear,100,0,0.1587,0.5755,1.0000
+pv,random forest,100,0,0.2394,0.6371,1.0000
+pv,gradient boosting,100,0,0.1835,0.6089,1.0000
+pv,gaussian process,100,0,0.1256,0.7709,1.0000
+pv,linear,100,1,0.2008,0.5238,1.0000
+pv,random forest,100,1,0.5203,0.3519,0.6667
+pv,gradient boosting,100,1,0.4278,0.4787,0.6667
+pv,gaussian process,100,1,0.2037,0.5033,1.0000
+pv,linear,100,2,0.1684,0.5216,1.0000
+pv,random forest,100,2,0.4366,0.4608,1.0000
+pv,gradient boosting,100,2,0.2657,0.5466,1.0000
+pv,gaussian process,100,2,0.1012,0.3589,1.0000
+pv,linear,300,0,0.1162,0.8087,1.0000
+pv,random forest,300,0,0.2802,0.5810,1.0000
+pv,gradient boosting,300,0,0.1223,0.7064,1.0000
+pv,gaussian process,300,0,0.1037,0.7027,1.0000
+pv,linear,300,1,0.1619,0.7141,1.0000
+pv,random forest,300,1,0.2030,0.5381,1.0000
+pv,gradient boosting,300,1,0.1128,0.8101,1.0000
+pv,gaussian process,300,1,0.1256,0.6961,1.0000
+pv,linear,300,2,0.1694,0.8592,1.0000
+pv,random forest,300,2,0.2293,0.6771,1.0000
+pv,gradient boosting,300,2,0.1581,0.8233,1.0000
+pv,gaussian process,300,2,0.1233,0.7049,1.0000
+pv,linear,1000,0,0.1368,0.9058,1.0000
+pv,random forest,1000,0,0.2402,0.8262,1.0000
+pv,gradient boosting,1000,0,0.1338,0.9216,1.0000
+pv,gaussian process,1000,0,0.1445,0.9106,1.0000
+pv,linear,1000,1,0.1401,0.8974,1.0000
+pv,random forest,1000,1,0.1975,0.7394,1.0000
+pv,gradient boosting,1000,1,0.1320,0.8977,1.0000
+pv,gaussian process,1000,1,0.1438,0.9091,1.0000
+pv,linear,1000,2,0.1333,0.8919,1.0000
+pv,random forest,1000,2,0.2400,0.6481,1.0000
+pv,gradient boosting,1000,2,0.1226,0.7804,1.0000
+pv,gaussian process,1000,2,0.1385,0.9043,1.0000
+wind,linear,100,0,0.0650,0.7939,0.6667
+wind,random forest,100,0,0.1245,0.7939,0.6667
+wind,gradient boosting,100,0,0.0593,0.8424,0.6667
+wind,gaussian process,100,0,0.0731,0.6970,0.6667
+wind,linear,100,1,0.0612,0.6000,0.6667
+wind,random forest,100,1,0.1054,0.5879,0.6667
+wind,gradient boosting,100,1,0.0786,0.8424,0.6667
+wind,gaussian process,100,1,0.0822,0.6970,0.6667
+wind,linear,100,2,0.0627,0.5515,0.6667
+wind,random forest,100,2,0.1482,0.7576,0.6667
+wind,gradient boosting,100,2,0.0766,0.8909,0.6667
+wind,gaussian process,100,2,0.0508,0.8061,0.6667
+wind,linear,300,0,0.0591,0.7818,0.6667
+wind,random forest,300,0,0.1269,0.8788,0.6667
+wind,gradient boosting,300,0,0.0772,0.9758,0.6667
+wind,gaussian process,300,0,0.0612,0.8303,0.6667
+wind,linear,300,1,0.0711,0.8182,0.6667
+wind,random forest,300,1,0.1239,0.8909,0.6667
+wind,gradient boosting,300,1,0.0673,0.8909,0.6667
+wind,gaussian process,300,1,0.0640,0.7333,0.6667
+wind,linear,300,2,0.0611,0.9152,0.6667
+wind,random forest,300,2,0.1017,0.9394,0.6667
+wind,gradient boosting,300,2,0.0521,0.9758,1.0000
+wind,gaussian process,300,2,0.0332,0.9879,1.0000
+wind,linear,1000,0,0.0610,0.7939,0.6667
+wind,random forest,1000,0,0.0867,0.8667,0.6667
+wind,gradient boosting,1000,0,0.0297,0.9515,1.0000
+wind,gaussian process,1000,0,0.0469,0.9030,0.6667
+wind,linear,1000,1,0.0624,0.6970,0.6667
+wind,random forest,1000,1,0.0891,0.9030,0.6667
+wind,gradient boosting,1000,1,0.0291,0.9758,1.0000
+wind,gaussian process,1000,1,0.0540,0.9030,0.6667
+wind,linear,1000,2,0.0579,0.8909,0.6667
+wind,random forest,1000,2,0.0788,0.9152,0.6667
+wind,gradient boosting,1000,2,0.0257,0.9758,1.0000
+wind,gaussian process,1000,2,0.0583,0.8909,0.6667
+pv_minus_wind,linear,100,0,0.1697,0.3909,0.6667
+pv_minus_wind,random forest,100,0,0.2669,0.1605,0.6667
+pv_minus_wind,gradient boosting,100,0,0.2215,0.3065,0.6667
+pv_minus_wind,gaussian process,100,0,0.1253,0.5443,1.0000
+pv_minus_wind,linear,100,1,0.0811,0.1313,1.0000
+pv_minus_wind,random forest,100,1,0.2272,0.5849,1.0000
+pv_minus_wind,gradient boosting,100,1,0.1378,0.2293,1.0000
+pv_minus_wind,gaussian process,100,1,0.0576,0.4991,1.0000
+pv_minus_wind,linear,100,2,0.1332,0.4832,1.0000
+pv_minus_wind,random forest,100,2,0.4893,0.3006,1.0000
+pv_minus_wind,gradient boosting,100,2,0.3224,0.4630,1.0000
+pv_minus_wind,gaussian process,100,2,0.1212,0.4542,1.0000
+pv_minus_wind,linear,300,0,0.0872,0.7255,1.0000
+pv_minus_wind,random forest,300,0,0.2344,0.4628,1.0000
+pv_minus_wind,gradient boosting,300,0,0.1124,0.7245,1.0000
+pv_minus_wind,gaussian process,300,0,0.1503,0.5505,1.0000
+pv_minus_wind,linear,300,1,0.1297,0.6977,1.0000
+pv_minus_wind,random forest,300,1,0.3468,0.6771,1.0000
+pv_minus_wind,gradient boosting,300,1,0.1623,0.7435,1.0000
+pv_minus_wind,gaussian process,300,1,0.0954,0.6897,1.0000
+pv_minus_wind,linear,300,2,0.1065,0.6354,1.0000
+pv_minus_wind,random forest,300,2,0.2950,0.6764,1.0000
+pv_minus_wind,gradient boosting,300,2,0.1284,0.7236,1.0000
+pv_minus_wind,gaussian process,300,2,0.0718,0.7487,1.0000
+pv_minus_wind,linear,1000,0,0.0814,0.8525,1.0000
+pv_minus_wind,random forest,1000,0,0.1874,0.8058,1.0000
+pv_minus_wind,gradient boosting,1000,0,0.0704,0.8732,1.0000
+pv_minus_wind,gaussian process,1000,0,0.0703,0.8390,1.0000
+pv_minus_wind,linear,1000,1,0.1196,0.7707,1.0000
+pv_minus_wind,random forest,1000,1,0.2235,0.6954,1.0000
+pv_minus_wind,gradient boosting,1000,1,0.1002,0.8834,1.0000
+pv_minus_wind,gaussian process,1000,1,0.1240,0.7854,1.0000
+pv_minus_wind,linear,1000,2,0.1198,0.7665,1.0000
+pv_minus_wind,random forest,1000,2,0.2093,0.7494,1.0000
+pv_minus_wind,gradient boosting,1000,2,0.1233,0.8907,1.0000
+pv_minus_wind,gaussian process,1000,2,0.1285,0.7923,1.0000

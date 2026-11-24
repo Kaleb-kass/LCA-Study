@@ -1,89 +1,108 @@
-\documentclass[11pt,a4paper]{article}
+%% Manuscript in Elsevier journal format (elsarticle), formatted for the Journal of Cleaner Production.
+%% All numbers are macros generated from results/ by src/report_numbers.py.
+\documentclass[3p,times,twocolumn]{elsarticle}
+
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[margin=2.4cm]{geometry}
-\usepackage{microtype}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
-\usepackage{caption}
-\usepackage{xcolor}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage{rotating}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 \graphicspath{{../figures/}}
 \input{generated/numbers.tex}
 \newcommand{\gwp}{g\,CO$_2$-eq/kWh}
-\captionsetup{font=small,labelfont=bf}
-
-\title{\textbf{Life-cycle carbon footprint of electricity from gas, wind and solar in Italy:\\
-an open-data assessment with joint uncertainty analysis and a stress-test of machine-learning surrogates}}
-\author{Kaleb Kassa\\[2pt]\small M.Sc.\ Energy Engineering, University of Padova}
-\date{\small Working paper, \today}
+\journal{Journal of Cleaner Production}
 
 \begin{document}
-\maketitle
+
+\begin{frontmatter}
+
+\title{Joint uncertainty analysis of the life-cycle carbon footprint of gas, wind and solar electricity in Italy: an open-data assessment with a stress-test of machine-learning surrogates}
+
+\author[unipd]{Kaleb Kassa}
+\affiliation[unipd]{organization={University of Padova, M.Sc.\ Energy Engineering},
+  city={Padova},
+  country={Italy}}
 
 \begin{abstract}
-\noindent
-We estimate the life-cycle greenhouse-gas (GHG) emissions of 1\,kWh delivered to the Italian grid by a
-natural-gas combined-cycle plant (CCGT), onshore wind and utility-scale photovoltaics (PV), using only open
-data and a transparent parametric model built in Brightway. The three systems are sampled
-\emph{jointly}: each Monte Carlo run draws shared background factors (steel, aluminium, grids) once for
-all systems. Median results are \gasMedian\ (95\,\% interval \gasLo--\gasHi), \pvMedian\ (\pvLo--\pvHi)
-and \windMedian\ (\windLo--\windHi)~\gwp\ for gas, PV and wind; all three fall inside the IPCC AR5
-literature ranges. Wind is below PV in \pWindLtPv\ of runs, but this certainty depends on a dated
-PV mounting-structure dataset. Sobol indices of the \emph{difference} between PV and wind show that a
-shared uncertainty can dominate each system yet cancel in the comparison: the steel emission factor has
-a total-order index of \stWindSteel\ for wind and \stPvSteel\ for PV, but only \stPvMinuswindSteel\ for
-their difference. Finally, we grade machine-learning surrogates and their explanations against the exact
-model: SHAP and permutation importance identify the right top drivers (Spearman
-$\rho=\xaiRhoMin$--$\xaiRhoMax$) but misstate their weights by up to \xaiMaxErrGbm\ in variance share.
+We estimate the life-cycle greenhouse-gas emissions of 1\,kWh delivered to the Italian grid by a natural-gas
+combined-cycle plant, onshore wind and utility-scale photovoltaics (PV), using only open data and a
+transparent parametric model built in Brightway. The three systems are sampled \emph{jointly}: each of
+10{,}000 Monte Carlo runs draws shared background factors (steel, aluminium, electricity grids) once for all
+systems. Median results are \gasMedian\ (95\,\% interval \gasLo--\gasHi), \pvMedian\ (\pvLo--\pvHi) and
+\windMedian\ (\windLo--\windHi)~\gwp\ for gas, PV and wind, all inside the IPCC AR5 literature ranges. Wind is
+below PV in \pWindLtPv\ of runs, but this depends on a dated PV mounting-structure inventory: with a
+structure four times lighter the figure falls to \pWindLtPvQuarterMount. Sobol indices computed for the
+\emph{difference} between PV and wind show that a shared uncertainty can dominate each result yet cancel in
+the comparison: the steel emission factor has a total-order index of \stWindSteel\ for wind and \stPvSteel\ for
+PV, but only \stPvMinuswindSteel\ for their difference. We then use the exact model as ground truth for
+machine learning. Four surrogates of the PV model reach at best $R^2=\surBestRsqIn$ with 1{,}000 training runs
+and lose accuracy outside their training range, most for the flexible models. SHAP and permutation
+importance identify the right top drivers (Spearman $\rho=\xaiRhoMin$--$\xaiRhoMax$) but misstate their
+variance shares by up to \xaiMaxErrGbm. An interactive explorer accompanies the paper as supplementary
+material.
 \end{abstract}
 
+\begin{graphicalabstract}
+\includegraphics[width=0.96\textwidth]{fig_graphical_abstract.pdf}
+\end{graphicalabstract}
+
+\begin{highlights}
+\item Open-data LCA of gas, wind and PV in Italy with a joint Monte Carlo of 10,000 runs
+\item Shared steel uncertainty drives each system but cancels in the PV--wind comparison
+\item Wind beats PV in \pWindLtPv\ of runs; a lighter PV mounting structure narrows this to \pWindLtPvQuarterMount
+\item SHAP and permutation importance rank drivers well but misjudge their true weights
+\item Flexible ML surrogates degrade outside their training range; the linear one does not
+\end{highlights}
+
+\begin{keyword}
+life cycle assessment \sep electricity generation \sep uncertainty analysis \sep global sensitivity analysis \sep machine-learning surrogate \sep explainable machine learning
+\end{keyword}
+
+\end{frontmatter}
+
+%% ------------------------------------------------------------------------------------------------
 \section{Introduction}
 Comparisons of electricity technologies are among the most common uses of life-cycle assessment (LCA).
-Two methodological issues limit how much such comparisons can be trusted. First, the technologies share
-background processes; sampling them independently misrepresents the uncertainty of the comparison, a
-point established in the LCA literature \citep{groen2017,qin2018}. Second, machine-learning (ML)
-surrogates and their explanations (e.g.\ SHAP \citep{lundberg2017shap}) are increasingly used to
-explore LCA uncertainty, but are rarely checked against an exact answer.
+Two methodological issues limit how far such comparisons can be trusted. First, the technologies share
+background processes, and sampling them independently misrepresents the uncertainty of the comparison, as
+established in the LCA literature \citep{groen2017,qin2018}. Second, machine-learning (ML) surrogates and their
+explanations, for example SHAP \citep{lundberg2017shap}, are increasingly used to explore LCA uncertainty, but are
+rarely checked against an exact answer.
 
-This study addresses both issues with a deliberately compact, fully open model of three technologies
-for Italy. Its contributions are:
-(i)~an application of dependent sampling to gas, wind and PV in Italy with open data only, and a Sobol
-decomposition of the \emph{difference} between technologies, which quantifies how shared uncertainties
-cancel;
-(ii)~a stress-test of four ML surrogates inside and outside their training range, including whether
-they reproduce the exact sensitivity indices; and
-(iii)~to our knowledge (based on a non-exhaustive search), the first grading of SHAP and permutation
-importance against exact Sobol indices in an LCA model.
-Everything is reproducible from the project repository with one command per step.
+This study addresses both issues with a deliberately compact, fully open model of three technologies for
+Italy. Its contributions are: (i)~an application of dependent sampling to gas, wind and PV in Italy with open
+data only, and a Sobol decomposition of the \emph{difference} between technologies, which quantifies how shared
+uncertainties cancel; (ii)~a stress-test of four ML surrogates inside and outside their training range,
+including whether they reproduce the exact sensitivity indices; and (iii)~to our knowledge (from a
+non-exhaustive search), the first grading of SHAP and permutation importance against exact Sobol indices in an
+LCA model. All results are reproducible from the project repository, and an interactive explorer allows readers
+to vary the key assumptions themselves.
 
-\section{Goal and scope}
-The study follows the structure of ISO 14040/44 \citep{iso14040,iso14044}; no critical review was
-performed. The functional unit is 1\,kWh delivered to the Italian grid (plant gate; transmission losses
-excluded). Systems: a natural-gas CCGT representative of Italian main-activity electricity-only plants;
-an onshore wind plant; a ground-mounted crystalline-silicon PV plant. The impact category is climate
-change, GWP100 with IPCC AR6 factors (fossil methane for fugitive emissions, non-fossil methane for
-combustion methane) \citep{ghgp2024gwp}. End of life follows the cut-off approach (no recycling credits).
-Out of scope: other impact categories, grid integration (storage, back-up), prospective scenarios.
+%% ------------------------------------------------------------------------------------------------
+\section{Goal, scope and data}
+The study follows the structure of ISO 14040/44 \citep{iso14040,iso14044}; no critical review was performed. The
+functional unit is 1\,kWh delivered to the Italian grid (plant gate; transmission losses excluded). The systems
+are a natural-gas combined-cycle plant (CCGT) representative of Italian main-activity electricity-only plants,
+an onshore wind plant, and a ground-mounted crystalline-silicon PV plant. The impact category is climate
+change, GWP100 with IPCC AR6 factors (fossil methane for fugitive emissions, non-fossil methane for combustion
+methane) \citep{ghgp2024gwp}. End of life follows the cut-off approach (no recycling credits). Other impact
+categories, grid integration (storage, back-up) and prospective scenarios are out of scope.
 
-\section{Data}
-No licensed database (e.g.\ ecoinvent) was used. Each of the \nParams\ model parameters is recorded with
-its distribution and source (Appendix~\ref{app:params}); every raw file is logged with URL, retrieval
-date, checksum and licence. Licences were checked before any automated processing; one candidate source
-(IEA PVPS 2026 inventories) was rejected because its licence prohibits text and data mining.
-Table~\ref{tab:sources} lists the main sources.
+No licensed database (e.g.\ ecoinvent) was used. Each of the \nParams\ model parameters is recorded with its
+distribution and source (\ref{app:params}), and every raw file is logged with URL, retrieval date, checksum and
+licence. Licences were checked before any automated processing; one candidate source (the 2026 IEA PVPS
+inventories) was rejected because its licence prohibits text and data mining. Table~\ref{tab:sources} lists
+the main sources.
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\small
-\caption{Main data sources (all open or freely available; licences in \texttt{data/raw-manifest.csv}).}
+\caption{Main data sources. All are open or freely available; licences are recorded in the project's raw-data manifest.}
 \label{tab:sources}
-\begin{tabular}{p{3.6cm}p{11cm}}
+\begin{tabular}{p{3.3cm}p{13.2cm}}
 \toprule
 Item & Source and processing \\
 \midrule
@@ -91,189 +110,227 @@ PV silicon chain, panel, BOS & IEA PVPS 2020 unit-process inventories, Chinese s
 PV lifetime, degradation, PR & IEA PVPS methodology guidelines \citep{ieapvps2020guide} \\
 PV site irradiation & PVGIS 5.3, \nSites-point grid over Italy, optimal tilt, in-plane irradiation \irrMin--\irrMax\ kWh/m$^2$/yr \citep{pvgis} \\
 Wind materials & Three public, ISO-reviewed Vestas LCAs (V162-6.2, V150-6.0, V163-4.5) \citep{vestas2023v162,vestas2023v150,vestas2025v163} \\
-Wind capacity factor & Eurostat, Italian fleet 2015--2024 (\cfWindMin--\cfWindMax), mid-year capacity \citep{eurostat} \\
-Gas plant efficiency & Eurostat energy balances, gross output/fuel input of main-activity electricity-only plants, 2015--2024 (\etaMin--\etaMax) \citep{eurostat} \\
-Gas combustion, supply & ISPRA national CO$_2$ factor \citep{ispra2025}; IEA supply-chain intensities \citep{iea2026lng} \\
-Grid, PV manufacturing & Ember life-cycle grid intensity, China, 2015--2024 \citep{ember} \\
+Wind capacity factor & Eurostat, Italian fleet 2015--2024 (\cfWindMin--\cfWindMax), computed on mid-year capacity \citep{eurostat} \\
+Gas plant efficiency & Eurostat energy balances: gross output over fuel input of main-activity electricity-only plants, 2015--2024 (\etaMin--\etaMax) \citep{eurostat} \\
+Gas combustion and supply & ISPRA national CO$_2$ factor \citep{ispra2025}; IEA supply-chain intensities \citep{iea2026lng} \\
+Grid for PV manufacturing & Ember life-cycle grid intensity, China, 2015--2024 \citep{ember} \\
 Materials & worldsteel \citep{worldsteel2023}, IAI \citep{iai2023}, ICA \citep{ica2023}, Taha et al.\ \citep{taha2025}; concrete, glass and PET from EPD and eco-profile listings \\
 Benchmark & IPCC AR5 Annex III, Table A.III.2 \citep{ipcc2014annex3} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
+%% ------------------------------------------------------------------------------------------------
 \section{Methods}
-Figure~\ref{fig:method} summarises the pipeline, from open data to verified and explained results.
+Fig.~\ref{fig:method} summarises the pipeline, from open data to verified and explained results.
 
-\begin{figure}[p]
-\centering\includegraphics[width=0.86\linewidth]{fig_methodology_report.pdf}
+\begin{sidewaysfigure*}
+\centering\includegraphics[width=0.97\textheight]{fig_methodology_journal.pdf}
 \caption{Study pipeline. Green badges mark the verification and validation checks.}
 \label{fig:method}
-\end{figure}
+\end{sidewaysfigure*}
 
 \subsection{Parametric models}
 Each system is one equation (all quantities per kWh delivered):
 \begin{align}
 \mathrm{GWP}_{\mathrm{gas}} &= \frac{3.6}{\eta}\,\bigl(EF_{\mathrm{comb}} + EF_{\mathrm{supply}}\bigr),\\
 \mathrm{GWP}_{\mathrm{wind}} &= \frac{(1+u)\sum_m M_m\,EF_m}{CF\cdot 8760\cdot L\cdot 1000},\\
-\mathrm{GWP}_{\mathrm{PV}} &= \frac{E\,I_{\mathrm{CN}} + Q\,EF_{\mathrm{gas}} + C_{\mathrm{MG}} + \sum_m M_m EF_m + B}{P\,H\,PR\,\bigl(L - dL^2/2\bigr)},
+\mathrm{GWP}_{\mathrm{PV}} &= \frac{B_{\mathrm{chain}} + B_{\mathrm{mat}} + B_{\mathrm{BOS}}}{P\,H\,PR\,\bigl(L - dL^2/2\bigr)},\\
+B_{\mathrm{chain}} &= E\,I_{\mathrm{CN}} + Q\,EF_{\mathrm{gas}} + C_{\mathrm{MG}},\quad B_{\mathrm{mat}}=\sum_m M_m EF_m,
 \end{align}
-where $\eta$ is plant efficiency; $M_m$ material masses per MW (wind) or per m$^2$ of panel (PV);
-$CF$ capacity factor; $L$ lifetime; $E$ and $Q$ electricity and heat along the silicon chain
-(metallurgical silicon $\rightarrow$ solar-grade silicon $\rightarrow$ ingot $\rightarrow$ wafer
-$\rightarrow$ cell $\rightarrow$ panel); $I_{\mathrm{CN}}$ the Chinese grid intensity; $C_{\mathrm{MG}}$
-process CO$_2$ of silicon reduction; $B$ mounting and balance of system; $P$ module power per m$^2$;
-$H$ in-plane irradiation; $PR$ performance ratio; $d$ linear degradation (integrated over the
-lifetime). Background factors are cradle-to-gate CO$_2$-eq per unit.
+where $\eta$ is plant efficiency; $M_m$ material masses per MW (wind) or per m$^2$ of panel (PV); $CF$ capacity
+factor; $L$ lifetime; $E$ and $Q$ electricity and heat along the silicon chain (metallurgical silicon
+$\rightarrow$ solar-grade silicon $\rightarrow$ ingot $\rightarrow$ wafer $\rightarrow$ cell $\rightarrow$
+panel); $I_{\mathrm{CN}}$ the Chinese grid intensity; $C_{\mathrm{MG}}$ the process CO$_2$ of silicon reduction;
+$B_{\mathrm{BOS}}$ mounting and balance of system; $P$ module power per m$^2$; $H$ in-plane irradiation; $PR$
+performance ratio; $d$ linear degradation, integrated over the lifetime. Background factors are cradle-to-gate
+CO$_2$-eq per unit.
 
-The models are implemented twice: in Brightway \citep{mutel2017brightway} with a project-owned
-biosphere and GWP100 method, used for the baseline and contribution analysis, and in vectorised NumPy for
-the uncertainty analyses. The two agree to machine precision at the baseline and on random parameter sets.
+The models are implemented twice: in Brightway \citep{mutel2017brightway} with a project-owned biosphere and
+GWP100 method, used for the baseline and contribution analysis, and in vectorised NumPy for the uncertainty
+analyses. The two agree to machine precision at the baseline and on random parameter sets.
 
 \subsection{Wind calibration}
-Open material factors miss manufacturing energy, transport, installation and electronics. Run with each
-Vestas plant's own capacity factor and lifetime, our materials-only wind model gives \oursOverVestas\ of
-the manufacturer's result without end-of-life credit. We therefore calibrate an uplift
-$u = \text{Vestas}/\text{ours} - 1$ (\upliftMin--\upliftMax\ across the three plants) and sample it
-empirically. Calibrating on two plants predicts the third within \looMax\ (leave-one-out).
+Open material factors miss manufacturing energy, transport, installation and electronics. Run with each Vestas
+plant's own capacity factor and lifetime, our materials-only wind model gives \oursOverVestas\ of the
+manufacturer's result without end-of-life credit. We therefore calibrate an uplift $u=\text{Vestas}/\text{ours}-1$
+(\upliftMin--\upliftMax\ across the three plants) and sample it empirically. Calibrating on two plants predicts
+the third within \looMax\ (leave-one-out).
 
 \subsection{Joint Monte Carlo and global sensitivity}
-Parameters are sampled once per run and shared by every system that uses them (10{,}000 runs).
-Variance-based sensitivity uses Saltelli sampling \citep{saltelli2010} with the first-order estimator of
-\citet{saltelli2010} and the total-order estimator of \citet{jansen1999} (8{,}192 base samples, bootstrap
-confidence intervals, outputs centred). The implementation reproduces the analytic indices of the
-Ishigami function \citep{ishigami1990} within 0.02. Indices are computed for each system and for the
-difference PV\,$-$\,wind.
+Parameters are sampled once per run and shared by every system that uses them (10{,}000 runs). Variance-based
+sensitivity uses Saltelli sampling with the first-order estimator of Saltelli et al.\ \citep{saltelli2010} and the total-order
+estimator of Jansen \citep{jansen1999} (8{,}192 base samples, bootstrap confidence intervals, outputs centred). The
+implementation reproduces the analytic indices of the Ishigami function \citep{ishigami1990} within 0.02. Indices
+are computed for each system and for the difference PV$-$wind.
 
 \subsection{Surrogate stress-test and explainable ML}
-Four surrogates (linear regression, random forest \citep{breiman2001rf}, gradient boosting, Gaussian
-process; scikit-learn \citep{pedregosa2011sklearn}) are trained on 100--1{,}000 runs and tested
-(a)~inside the training range, (b)~outside it (trained on the central 80\,\% of every parameter's
-quantile range, tested where at least one parameter lies outside), and (c)~on the Sobol indices they
-imply. Separately, gradient-boosting and random-forest surrogates are explained with TreeSHAP
-\citep{lundberg2020tree} (mean $|$SHAP$|$ and SHAP variance share) and permutation importance
-\citep{breiman2001rf}, and each explanation is graded against the exact Sobol total-order shares.
+Four surrogates (linear regression, random forest \citep{breiman2001rf}, gradient boosting and Gaussian process;
+scikit-learn \citep{pedregosa2011sklearn}) are trained on 100--1{,}000 runs and tested (a)~inside the training
+range, (b)~outside it (trained on the central 80\,\% of every parameter's quantile range, tested where at least
+one parameter lies outside), and (c)~on the Sobol indices they imply. Separately, gradient-boosting and
+random-forest surrogates are explained with TreeSHAP \citep{lundberg2020tree} (mean $|$SHAP$|$ and SHAP variance
+share) and permutation importance, and each explanation is graded against the exact Sobol total-order shares.
 
-\section{Results}
+\subsection{Interactive explorer}
+Results are also provided as a self-contained interactive page (Supplementary material~S1,
+Fig.~\ref{fig:explorer}). It contains a clickable map of the \nSites\ PVGIS sites, live what-if sliders for ten
+key parameters (each spanning the parameter's own uncertainty range), and the Monte Carlo, Sobol and
+explainable-ML views. The model equations are re-implemented in JavaScript; on load the page checks its
+results against the Python/Brightway values.
+
+%% ------------------------------------------------------------------------------------------------
+\section{Results and discussion}
 \subsection{Baseline and contributions}
-At central parameter values the model gives \gasCentral, \pvCentral\ and \windCentral~\gwp\ for gas, PV
-and wind (Figure~\ref{fig:contrib}). Combustion is \gasCombShare\ of the gas total. Steel is the largest
-source for both renewables: \windSteelShare\ for wind and \pvSteelShare\ for PV, followed for PV by
-Chinese grid electricity in the silicon chain (\pvGridShare).
+At central parameter values the model gives \gasCentral, \pvCentral\ and \windCentral~\gwp\ for gas, PV and wind
+(Fig.~\ref{fig:contrib}). Combustion is \gasCombShare\ of the gas total. Steel is the largest source for both
+renewables: \windSteelShare\ for wind and \pvSteelShare\ for PV, followed for PV by Chinese grid electricity in
+the silicon chain (\pvGridShare).
 
-\begin{figure}[h]
-\centering\includegraphics[width=\linewidth]{fig2_contributions.pdf}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.9\textwidth]{fig2_contributions.pdf}
 \caption{Contributions by source at central parameter values (Brightway contribution analysis).}
 \label{fig:contrib}
-\end{figure}
+\end{figure*}
 
 \subsection{Uncertainty and comparison}
-Table~\ref{tab:results} and Figure~\ref{fig:dist} summarise the joint Monte Carlo. Gas emits about
-\gasOverPv\ times more than PV and \gasOverWind\ times more than wind (medians). Wind is below PV in
-\pWindLtPv\ of runs; the PV-to-wind ratio has a median of \pvOverWind. Shared background factors
-correlate the PV and wind results ($r=\corrPvWind$). All three medians fall inside the IPCC AR5 ranges;
-PV is below the IPCC median, consistent with Italy's high irradiation, and wind is above it,
-consistent with the low capacity factor of the Italian fleet.
+Table~\ref{tab:results} and Fig.~\ref{fig:dist} summarise the joint Monte Carlo. Gas emits about \gasOverPv\ times
+more than PV and \gasOverWind\ times more than wind (medians). Wind is below PV in \pWindLtPv\ of runs, and the
+PV-to-wind ratio has a median of \pvOverWind. Shared background factors correlate the PV and wind results
+($r=\corrPvWind$). All three medians fall inside the IPCC AR5 ranges; PV is below the IPCC median, consistent with
+Italy's high irradiation, and wind is above it, consistent with the low capacity factor of the Italian fleet.
 
-\begin{table}[h]
-\centering\small
-\caption{Life-cycle GHG intensity (\gwp): this study (joint Monte Carlo, 10{,}000 runs) vs IPCC AR5.}
+\begin{table}[b]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Life-cycle GHG intensity (\gwp): this study (joint Monte Carlo, 10{,}000 runs) and IPCC AR5.}
 \label{tab:results}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 \toprule
-System & Median & 95\,\% interval & IPCC median (range) & Ratio to IPCC median \\
+System & Median & 95\,\% interval & IPCC AR5 \\
 \midrule
-Natural-gas CCGT & \gasMedian & \gasLo--\gasHi & \gasIpccMedian\ (\gasIpccRange) & \gasIpccRatio \\
-Utility-scale PV & \pvMedian & \pvLo--\pvHi & \pvIpccMedian\ (\pvIpccRange) & \pvIpccRatio \\
-Onshore wind & \windMedian & \windLo--\windHi & \windIpccMedian\ (\windIpccRange) & \windIpccRatio \\
+Gas CCGT & \gasMedian & \gasLo--\gasHi & \gasIpccMedian\ (\gasIpccRange) \\
+Utility PV & \pvMedian & \pvLo--\pvHi & \pvIpccMedian\ (\pvIpccRange) \\
+Onshore wind & \windMedian & \windLo--\windHi & \windIpccMedian\ (\windIpccRange) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[h]
-\centering\includegraphics[width=\linewidth]{fig1_distributions.pdf}
-\caption{Joint Monte Carlo distributions on a common log scale, with IPCC AR5 ranges.}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.88\textwidth]{fig1_distributions.pdf}
+\caption{Joint Monte Carlo distributions on a common log scale, with IPCC AR5 ranges (grey bands) and medians (grey lines).}
 \label{fig:dist}
-\end{figure}
+\end{figure*}
 
-\paragraph{Mounting-structure what-if.} The only open ground-mount inventory is a heavy, dated structure.
-Scaling its steel and concrete to 25\,\% lowers the PV median to \pvMedianQuarterMount~\gwp\ and the
-probability that wind beats PV to \pWindLtPvQuarterMount\ (\pWindLtPvHalfMount\ at 50\,\%). The ranking
-holds, but its certainty depends on this dataset.
+\paragraph{Mounting-structure what-if.} The only open ground-mount inventory describes a heavy, dated structure.
+Scaling its steel and concrete to 25\,\% lowers the PV median to \pvMedianQuarterMount~\gwp\ and the probability
+that wind beats PV to \pWindLtPvQuarterMount\ (\pWindLtPvHalfMount\ at 50\,\%). The ranking holds, but its
+certainty depends on this dataset.
 
 \subsection{What drives the uncertainty}
-Gas uncertainty is dominated by supply-chain emissions (total-order index \stGasGasUp). For wind, plant
-lifetime (\stWindWindLife) and the steel factor (\stWindSteel) dominate; for PV, mounting steel
-(\stPvMount), site irradiation (\stPvIrr) and the steel factor (\stPvSteel). Figure~\ref{fig:sobol} shows
-the key comparative result: the steel factor, important for each renewable on its own, explains only
-\stPvMinuswindSteel\ of the variance of their difference, because a single draw moves both systems in
-the same direction. The comparison is instead driven by PV mounting steel (\stPvMinuswindMount), PV
-irradiation (\stPvMinuswindIrr) and wind lifetime (\stPvMinuswindWindLife). Independent per-technology
-studies cannot show this.
+Gas uncertainty is dominated by supply-chain emissions (total-order index \stGasGasUp). For wind, plant lifetime
+(\stWindWindLife) and the steel factor (\stWindSteel) dominate; for PV, mounting steel (\stPvMount), site
+irradiation (\stPvIrr) and the steel factor (\stPvSteel). Fig.~\ref{fig:sobol} shows the key comparative result:
+the steel factor, important for each renewable on its own, explains only \stPvMinuswindSteel\ of the variance of
+their difference, because a single draw moves both systems in the same direction. The comparison is instead
+driven by PV mounting steel (\stPvMinuswindMount), PV irradiation (\stPvMinuswindIrr) and wind lifetime
+(\stPvMinuswindWindLife). Independent per-technology studies cannot show this.
 
-\begin{figure}[h]
-\centering\includegraphics[width=\linewidth]{fig3_sobol.pdf}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.88\textwidth]{fig3_sobol.pdf}
 \caption{Sobol total-order indices for wind, PV and their difference.}
 \label{fig:sobol}
-\end{figure}
+\end{figure*}
 
 \subsection{Surrogate stress-test}
-For PV with 1{,}000 training runs, the relative prediction error inside the training range is
-\surLinIn\ (linear), \surRfIn\ (random forest), \surGbIn\ (gradient boosting) and \surGpIn\ (Gaussian
-process); outside the training range it is \surLinOut, \surRfOut, \surGbOut\ and \surGpOut. The largest
-error in total-order indices implied by each surrogate is \surLinStErr, \surRfStErr, \surGbStErr\ and
-\surGpStErr\ respectively (Figure~\ref{fig:surr}).
+With 1{,}000 training runs on the 32-parameter PV model, no surrogate exceeded $R^2=\surBestRsqIn$ inside the
+training range (Fig.~\ref{fig:surr}); the relative RMSE was \surGbIn\ for gradient boosting, \surGpIn\ for the
+Gaussian process, \surLinIn\ for linear regression and \surRfIn\ for random forest. Outside the training range
+the flexible models lost most: $R^2$ fell from \surGbRsqIn\ to \surGbRsqOut\ (gradient boosting), from \surRfRsqIn\ to
+\surRfRsqOut\ (random forest) and from \surGpRsqIn\ to \surGpRsqOut\ (Gaussian process), whereas the linear model
+changed little (\surLinRsqIn\ to \surLinRsqOut). The largest error in a total-order index implied by a surrogate
+ranged from \surGbStErr\ (gradient boosting) to \surRfStErr\ (random forest). A surrogate-derived sensitivity
+analysis is therefore only as reliable as the surrogate itself, and the near-linear structure of the model
+explains why the linear baseline is hard to beat.
 
-\IfFileExists{../figures/fig4_surrogates.pdf}{%
-\begin{figure}[h]
-\centering\includegraphics[width=\linewidth]{fig4_surrogates.pdf}
-\caption{Surrogate prediction error inside and outside the training range, and sensitivity-index fidelity (PV).}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{fig4_surrogates.pdf}
+\caption{Surrogate prediction error inside and outside the training range, and fidelity of the implied sensitivity indices (PV).}
 \label{fig:surr}
-\end{figure}}{\label{fig:surr}}
+\end{figure*}
 
 \subsection{Explainable ML against exact sensitivity}
-With gradient boosting trained on 1{,}000 runs, all three explanation methods recover the top-three
-drivers (\xaiTopThree\ agreement) and rank parameters similarly to Sobol (Spearman
-$\rho=\xaiRhoMin$--$\xaiRhoMax$; permutation importance $\geq\xaiPermRhoMin$). Their importance
-\emph{shares}, however, deviate by up to \xaiMaxErrGbm\ (\xaiMaxErrAll\ across all surrogates), and they
-systematically overstate PV mounting steel and understate irradiation (Figure~\ref{fig:xai}). They do
-detect the cancellation of the steel factor in the PV\,$-$\,wind comparison, ranking it
-\xaiSteelRankMin th--\xaiSteelRankMax th against an exact rank of \xaiSteelRankExact.
+With gradient boosting trained on 1{,}000 runs, all three explanation methods recover the top-three drivers
+(\xaiTopThree\ agreement) and rank parameters similarly to Sobol (Spearman $\rho=\xaiRhoMin$--$\xaiRhoMax$;
+permutation importance $\geq\xaiPermRhoMin$). Their importance \emph{shares}, however, deviate by up to
+\xaiMaxErrGbm\ (\xaiMaxErrAll\ across all surrogates), and they systematically overstate PV mounting steel and
+understate irradiation (Fig.~\ref{fig:xai}). They do detect the cancellation of the steel factor in the
+PV$-$wind comparison, ranking it \xaiSteelRankMin th--\xaiSteelRankMax th against an exact rank of
+\xaiSteelRankExact. In practice, ML explanations are suitable for deciding \emph{which} parameters to
+investigate, but not for stating \emph{how much} of the uncertainty each one explains.
 
-\begin{figure}[h]
-\centering\includegraphics[width=\linewidth]{fig5_xai.pdf}
-\caption{Importance shares from SHAP and permutation importance vs exact Sobol total-order shares.}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{fig5_xai.pdf}
+\caption{Importance shares from SHAP and permutation importance compared with exact Sobol total-order shares.}
 \label{fig:xai}
-\end{figure}
+\end{figure*}
 
-\section{Discussion and limitations}
-The study trades completeness for transparency: one equation per system and open data only. Its main
-limitations are: (i)~PV inventories describe 2018--2020 technology; current modules are more efficient
-and manufactured with less energy, so the PV result is likely conservative; (ii)~the ground-mount
-dataset is heavy and dated, and it is the largest single PV driver; (iii)~several background factors are
-single values from industry associations or secondary listings (concrete, glass, PET), given an assumed
-$\pm20\,\%$ triangular spread when no range was available; (iv)~the wind uplift is calibrated on one
-manufacturer's LCAs; (v)~the Italian wind capacity factor is a fleet average, conservative for new
-plants; (vi)~process chemicals, metallisation pastes, transport in the silicon chain and gas-plant
-construction are cut off; (vii)~Italy's LNG share is not modelled separately. None of these change the
-gas-versus-renewables conclusion; (ii) affects the certainty of the PV-versus-wind ranking.
+\subsection{Interactive explorer}
+The explorer (Fig.~\ref{fig:explorer}) lets readers test the conclusions against their own assumptions. For
+example, moving the site-irradiation slider (or clicking a site on the map) shows the PV footprint ranging by
+about a quarter across Italy's regions, and lowering the mounting steel shows how the PV result approaches the
+wind result.
 
+\begin{figure*}[t]
+\centering\includegraphics[width=0.62\textwidth]{fig_explorer_screenshot.png}
+\caption{Interactive explorer (Supplementary material~S1). Top: PV footprint at the \nSites\ PVGIS sites, coloured by value, with regional averages. Bottom: what-if sliders and live results for the three systems against the IPCC ranges.}
+\label{fig:explorer}
+\end{figure*}
+
+\subsection{Limitations}
+The study trades completeness for transparency: one equation per system and open data only. Its main limitations
+are: (i)~PV inventories describe 2018--2020 technology; current modules are more efficient and made with less
+energy, so the PV result is likely conservative; (ii)~the ground-mount dataset is heavy and dated, and it is the
+largest single PV driver; (iii)~several background factors are single values from industry associations or
+secondary listings (concrete, glass, PET), given an assumed $\pm20\,\%$ triangular spread when no range was
+available; (iv)~the wind uplift is calibrated on one manufacturer's LCAs; (v)~the Italian wind capacity factor
+is a fleet average, conservative for new plants; (vi)~process chemicals, metallisation pastes, transport in the
+silicon chain and gas-plant construction are cut off; (vii)~Italy's LNG share is not modelled separately. None
+of these changes the gas-versus-renewables conclusion; (ii) affects the certainty of the PV-versus-wind ranking.
+
+%% ------------------------------------------------------------------------------------------------
 \section{Conclusions}
-With open data alone, a compact parametric LCA reproduces the IPCC ranges for gas, wind and PV in Italy
-and shows that renewables emit one to two orders of magnitude less than gas under all sampled
-uncertainty. Sampling the technologies jointly reveals that uncertainties shared between them can
-dominate each result yet barely affect the comparison, which is what decisions depend on. ML surrogates
-and their explanations are useful for ranking drivers but should not be trusted for the size of their
-contributions without an exact check.
+With open data alone, a compact parametric LCA reproduces the IPCC ranges for gas, wind and PV in Italy and shows
+that renewables emit one to two orders of magnitude less than gas under all sampled uncertainty. Sampling the
+technologies jointly reveals that uncertainties shared between them can dominate each result yet barely affect
+the comparison, which is what decisions depend on. ML surrogates and their explanations are useful for ranking
+drivers but should not be trusted for the size of their contributions, or outside their training range, without
+an exact check.
 
-\section*{Reproducibility and data availability}
-All code, processed data, figures and this report are generated by scripts in the project repository
-(\texttt{src/}); raw files are listed with URL, date, checksum and licence in
-\texttt{data/raw-manifest.csv}. Numbers in this document are inserted automatically from the result
-files (\texttt{src/report\_numbers.py}). No licensed data were used.
+\section*{CRediT authorship contribution statement}
+\textbf{Kaleb Kassa}: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation,
+Visualization, Writing -- original draft, Writing -- review \& editing.
 
-\bibliographystyle{plainnat}
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to
+influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+All code, processed data, figures and this manuscript are generated by scripts in the project repository
+(\texttt{src/}); raw files are listed with URL, date, checksum and licence in \texttt{data/raw-manifest.csv}.
+Numbers in this manuscript are inserted automatically from the result files. No licensed data were used.
+
+\section*{Supplementary material}
+S1: interactive explorer (\texttt{figures/explorer.html}, with \texttt{explorer\_data.js} and the bundled
+Plotly library; opens in any browser, works offline). S2: parameter table with distributions and sources
+(\texttt{data/processed/parameters.csv}).
+
+\bibliographystyle{elsarticle-num}
 \bibliography{refs}
 
+\onecolumn
 \appendix
 \section{Model parameters}\label{app:params}
 \footnotesize
@@ -284,4 +341,5 @@ Parameter & System & Unit & Distribution & Source \\
 \midrule\endhead
 \input{generated/parameters_table.tex}
 \end{longtable}
+
 \end{document}

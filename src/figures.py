@@ -220,10 +220,17 @@ def fig_surrogates():
     panels = [("interpolation", "Inside the training range"), ("extrapolation", "Outside the training range")]
     for ax, (setting, title) in zip(axes[:2], panels):
         g = perf[(perf.target == "pv") & (perf.setting == setting)].groupby(["model", "n_train"]).rel_RMSE.mean() * 100
+        ends = []
         for m in models:
             s = g.loc[m]
             ax.plot(s.index, s.values, "-o", color=mcol[m], linewidth=2, markersize=6, markeredgecolor=SURFACE)
-            ax.text(s.index[-1] * 1.08, s.values[-1], f"{s.values[-1]:.1f}%", va="center", fontsize=8.5, color=INK2)
+            ends.append([s.values[-1], f"{s.values[-1]:.1f}%", mcol[m]])
+        ends.sort(key=lambda e: e[0])
+        ypos = [e[0] for e in ends]
+        for k in range(1, len(ypos)):  # keep end labels at least 0.9 percentage points apart
+            ypos[k] = max(ypos[k], ypos[k - 1] + 0.9)
+        for (v, txt, col), yp in zip(ends, ypos):
+            ax.text(1000 * 1.1, yp, txt, va="center", fontsize=8.5, color=INK2)
         ax.set_title(title, fontsize=10.5)
         ax.set_ylabel("prediction error (relative RMSE, %)")
         ax.set_ylim(bottom=0)
@@ -241,7 +248,7 @@ def fig_surrogates():
         ax.set_xlabel("training runs")
         ax.spines["left"].set_visible(True)
     axes[2].legend(fontsize=8.5, loc="upper right")
-    headline(fig, "ML surrogates interpolate well but some break outside their training data",
+    headline(fig, "Flexible surrogates lose the most outside their training range; the linear one barely changes",
              "Utility PV: four surrogates trained on 100–1000 model runs, tested against the exact model "
              "(mean of 3 repetitions)")
     fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -334,6 +341,7 @@ def fig_flowchart():
     # wide, one row (portfolio / explorer) and compact, two rows of three (report page width)
     _draw_flow(stages, ncols=6, s=1.0, name="fig_methodology")
     _draw_flow(stages, ncols=3, s=1.15, name="fig_methodology_report", heading=False)
+    _draw_flow(stages, ncols=6, s=1.0, name="fig_methodology_journal", heading=False)
 
 
 def _draw_flow(stages, ncols, s, name, heading=True):
@@ -406,8 +414,58 @@ def _draw_flow(stages, ncols, s, name, heading=True):
     save(fig, name)
 
 
+# ---------------------------------------------------------------- Graphical abstract (13 x 5 cm ratio)
+def fig_graphical_abstract():
+    mc = pd.read_csv(RES / "mc_totals.csv")
+    sw = pd.read_csv(RES / "sobol_wind.csv").set_index("parameter").ST
+    sp = pd.read_csv(RES / "sobol_pv.csv").set_index("parameter").ST
+    sg = pd.read_csv(RES / "sobol_pv_minus_wind.csv").set_index("parameter").ST
+    xs = pd.read_csv(RES / "xai_summary.csv")
+    xs = xs[(xs.model == "gradient boosting") & (xs.n_train == 1000)]
+    fig, axes = plt.subplots(1, 3, figsize=(10.4, 4.0), gridspec_kw={"width_ratios": [1.15, 1, 0.9]})
+    ax = axes[0]
+    for i, k in enumerate(SYSTEMS):
+        y = len(SYSTEMS) - 1 - i
+        lo, med, hi = np.percentile(mc[k], [2.5, 50, 97.5])
+        ax.plot([lo, hi], [y, y], color=COL[k], linewidth=7, solid_capstyle="round", alpha=0.35)
+        ax.plot(med, y, "o", color=COL[k], markersize=13, markeredgecolor=SURFACE, markeredgewidth=2)
+        ax.text(med, y + 0.27, f"{med:.0f}", ha="center", fontsize=14, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xlim(8, 700)
+    ax.set_xticks([10, 30, 100, 300], ["10", "30", "100", "300"])
+    ax.set_yticks(range(len(SYSTEMS)), [LABEL[k] for k in SYSTEMS[::-1]], fontsize=9.5, color=INK)
+    ax.set_ylim(-0.6, 2.7)
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("g CO\u2082e per kWh (median, 95% interval)", fontsize=8.5)
+    ax.set_title("1  Open-data LCA, Italy", fontsize=10.5)
+    ax = axes[1]
+    vals = [sw["ef_steel"], sp["ef_steel"], sg["ef_steel"]]
+    cols = [COL["wind"], COL["pv"], COL["pv_minus_wind"]]
+    ax.bar(range(3), vals, color=cols, width=0.62)
+    for i, v in enumerate(vals):
+        ax.text(i, v + 0.012, f"{v:.0%}", ha="center", fontsize=13, fontweight="bold")
+    ax.set_xticks(range(3), ["wind", "PV", "PV \u2212 wind"], fontsize=9.5, color=INK)
+    ax.set_ylim(0, 0.52)
+    ax.set_yticks([])
+    ax.grid(visible=False)
+    ax.set_title("2  Steel factor: share of variance\n(cancels in the comparison)", fontsize=10.5)
+    ax = axes[2]
+    ax.axis("off")
+    ax.set_title("3  ML explanations", fontsize=10.5)
+    ax.text(0.02, 0.78, "right drivers", fontsize=13, fontweight="bold", color="#008300", transform=ax.transAxes)
+    ax.text(0.02, 0.66, f"rank agreement \u03c1 = {xs.spearman.min():.2f}\u2013{xs.spearman.max():.2f}", fontsize=9.5,
+            color=INK2, transform=ax.transAxes)
+    ax.text(0.02, 0.40, "wrong weights", fontsize=13, fontweight="bold", color="#e34948", transform=ax.transAxes)
+    ax.text(0.02, 0.28, f"shares off by up to\n{xs.max_abs_share_error.max():.2f} of total variance", fontsize=9.5,
+            color=INK2, transform=ax.transAxes, linespacing=1.3)
+    fig.tight_layout()
+    save(fig, "fig_graphical_abstract")
+
+
 if __name__ == "__main__":
     fig_flowchart()
+    fig_graphical_abstract()
     if (RES / "xai_shares.csv").exists():
         fig_xai()
     fig_summary_card()

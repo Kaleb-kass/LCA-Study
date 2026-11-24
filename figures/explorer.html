@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Italy kWh Carbon Explorer</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.34.0/plotly.min.js"></script>
+<script src="plotly.min.js"></script>
+<script>window.Plotly || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.34.0/plotly.min.js"><\/script>')</script>
 <script src="explorer_data.js"></script>
 <style>
 :root {
@@ -404,7 +405,7 @@ footer a { color: inherit; }
   }
   function drawRegions() {
     const by = {};
-    const short = r => r.replace("Provincia Autonoma di ", "P.A. ").replace("Valle d'Aosta/Vallée d'Aoste", "Valle d'Aosta");
+    const short = r => r.replace("Provincia Autonoma di ", "P.A. ").replace(/^Valle d.Aosta.*$/, "Valle d'Aosta");
     P.region.forEach((r, i) => (by[short(r)] = by[short(r)] || []).push(pvSite[i]));
     const rows = Object.entries(by).map(([r, v]) => [r, v.reduce((a, b) => a + b, 0) / v.length])
       .sort((a, b) => b[1] - a[1]);
